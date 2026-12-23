@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>単位変換 | MottoTools - もっと便利に。もっと手軽に。</title>
+  <meta name="description" content="長さ・重さ・面積・体積・温度などの単位を変換します。">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232563eb' rx='8'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='20' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#ffffff">
+</head>
+<body data-tool-id="unit-converter">
+
+  <!-- ヘッダー（全ページ共通） -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="../index.html" class="header__brand" aria-label="MottoTools ホーム">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="header__title">MottoTools</div>
+          <div class="header__tagline">もっと便利に。もっと手軽に。</div>
+        </div>
+      </a>
+      <div class="header__actions">
+        <button type="button" class="icon-button" data-action="toggle-theme" aria-label="ダークモードに切り替え" title="テーマ切り替え">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ナビゲーション（全ページ共通） -->
+  <nav class="nav" aria-label="メインナビゲーション">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__link">🏠 ホーム</a>
+      <a href="../tools.html" class="nav__link">📋 ツール一覧</a>
+      <a href="../categories.html" class="nav__link">📂 カテゴリー</a>
+      <a href="../favorites.html" class="nav__link">❤️ お気に入り</a>
+      <a href="../recent.html" class="nav__link">⏱️ 最近使用</a>
+      <a href="../about.html" class="nav__link">ℹ️ サイトについて</a>
+      <a href="../privacy.html" class="nav__link">🛡️ プライバシーポリシー</a>
+    </div>
+  </nav>
+
+  <!-- メインコンテンツ -->
+  <main class="main">
+
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="../index.html">ホーム</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <a href="../tools.html">ツール一覧</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page" data-tool-name>単位変換</span>
+    </nav>
+
+    <div class="tool-header">
+      <div class="tool-header__main">
+        <span class="tool-header__icon" aria-hidden="true" data-tool-icon>📏</span>
+        <div>
+          <h1 class="tool-header__title" data-tool-title>単位変換</h1>
+          <p class="tool-header__description" data-tool-description>長さ・重さ・面積・体積・温度などの単位を変換します。</p>
+        </div>
+      </div>
+      <button type="button" class="btn--favorite tool-header__favorite" id="tool-favorite" data-action="toggle-favorite" data-tool-id="unit-converter" aria-label="お気に入りに追加" title="お気に入りに追加" aria-pressed="false"></button>
+    </div>
+
+    <div class="tool-layout">
+      <div class="tool-layout__main">
+        <div class="card">
+          <div class="card__body">
+            <div class="field-row" style="max-width: 420px;">
+              <div class="form-group">
+                <label for="uc-category" class="form-label">カテゴリー</label>
+                <select id="uc-category" class="form-control">
+                  <option value="length" selected>長さ</option>
+                  <option value="weight">重さ</option>
+                  <option value="area">面積</option>
+                  <option value="volume">体積</option>
+                  <option value="temperature">温度</option>
+                  <option value="time">時間</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="form-group">
+                <label for="uc-value" class="form-label">変換する値</label>
+                <input type="number" id="uc-value" class="form-control" inputmode="decimal" step="any" value="1">
+              </div>
+              <div class="form-group">
+                <label for="uc-from" class="form-label">変換元の単位</label>
+                <select id="uc-from" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label for="uc-to" class="form-label">変換先の単位</label>
+                <select id="uc-to" class="form-control"></select>
+              </div>
+            </div>
+
+            <div class="action-bar" style="margin-bottom: 0.5rem;">
+              <button type="button" class="btn btn--secondary btn--sm" id="uc-swap">⇄ 入れ替え</button>
+            </div>
+
+            <div id="uc-error" class="mb-2" aria-live="assertive"></div>
+
+            <div class="output-header">
+              <h2 class="output-header__title">変換結果</h2>
+            </div>
+            <p id="uc-placeholder" class="tool-placeholder">値を入力すると、リアルタイムで変換結果が表示されます。</p>
+
+            <div id="uc-result-box" hidden>
+              <p class="result-label">結果</p>
+              <div class="result-value"><span id="uc-result-value"></span><span class="result-unit" id="uc-result-unit"></span></div>
+              <p class="result-sub" id="uc-detail"></p>
+            </div>
+
+            <textarea id="uc-copy-text" class="visually-hidden" readonly tabindex="-1" aria-hidden="true"></textarea>
+
+            <div class="action-bar" style="margin: 1rem 0 0;">
+              <button type="button" class="btn btn--secondary" id="uc-copy" data-action="copy-to-clipboard" data-target="uc-copy-text" disabled>📋 結果をコピー</button>
+              <button type="button" class="btn btn--secondary" data-action="tool-reset">🔄 リセット</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="tool-sidebar" aria-label="使い方と補足">
+        <div class="card">
+          <div class="card__body">
+            <h2 class="tool-sidebar__title">📖 使い方</h2>
+            <ol class="tool-sidebar__list">
+              <li>変換するカテゴリー（長さ・重さなど）を選択します。</li>
+              <li>数値と、変換元・変換先の単位を選択します。</li>
+              <li>リアルタイムで変換結果が表示されます。</li>
+              <li>「⇄ 入れ替え」で変換元と変換先を逆にして計算できます。</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__body">
+            <h2 class="tool-sidebar__title">💡 補足</h2>
+<p class="tool-sidebar__note">
+              ・長さ・重さ・面積・体積・温度・時間の6カテゴリーに対応しています。<br>
+              ・温度は摂氏（℃）・華氏（℉）・ケルビン（K）を相互変換します。絶対零度より低い値はエラーになります。<br>
+              ・1インチ = 2.54 cm、1ポンド = 0.45359237 kg などの国際的な定義に基づいて計算します。<br>
+              ・1坪 = 400/121 m²（約3.3058 m²）、1ガロン = 3.785411784 L（米ガロン）として計算します。<br>
+              ・計算結果は誤差を抑えるため有効数字12桁に丸めて表示します。
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- フッター（全ページ共通） -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="footer__title">MottoTools</div>
+          <div class="footer__subtitle">もっと便利に。もっと手軽に。</div>
+        </div>
+      </div>
+      <div class="footer__links">
+        <a href="../index.html" class="footer__link">ホーム</a>
+        <a href="../tools.html" class="footer__link">ツール一覧</a>
+        <a href="../categories.html" class="footer__link">カテゴリー</a>
+        <a href="../favorites.html" class="footer__link">お気に入り</a>
+        <a href="../recent.html" class="footer__link">最近使用</a>
+        <a href="../about.html" class="footer__link">サイトについて</a>
+        <a href="../privacy.html" class="footer__link">プライバシーポリシー</a>
+      </div>
+      <p class="footer__copyright">&copy; 2026 MottoTools. 無料で利用できる便利ツール集。</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/tool-common.js"></script>
+  <script>
+    (() => {
+      const ERROR_ID = "uc-error";
+      const categoryEl = document.getElementById("uc-category");
+      const valueEl = document.getElementById("uc-value");
+      const fromEl = document.getElementById("uc-from");
+      const toEl = document.getElementById("uc-to");
+      const swapBtn = document.getElementById("uc-swap");
+      const placeholderEl = document.getElementById("uc-placeholder");
+      const resultBox = document.getElementById("uc-result-box");
+      const resultValueEl = document.getElementById("uc-result-value");
+      const resultUnitEl = document.getElementById("uc-result-unit");
+      const detailEl = document.getElementById("uc-detail");
+      const copyBtn = document.getElementById("uc-copy");
+      const copyText = document.getElementById("uc-copy-text");
+
+      const CATEGORIES = {
+        length: {
+          name: "長さ",
+          base: "m",
+          units: [
+            { id: "m", name: "メートル", symbol: "m", factor: 1 },
+            { id: "km", name: "キロメートル", symbol: "km", factor: 1000 },
+            { id: "cm", name: "センチメートル", symbol: "cm", factor: 0.01 },
+            { id: "mm", name: "ミリメートル", symbol: "mm", factor: 0.001 },
+            { id: "in", name: "インチ", symbol: "in", factor: 0.0254 },
+            { id: "ft", name: "フィート", symbol: "ft", factor: 0.3048 },
+            { id: "yd", name: "ヤード", symbol: "yd", factor: 0.9144 },
+            { id: "mi", name: "マイル", symbol: "mi", factor: 1609.344 },
+          ],
+        },
+        weight: {
+          name: "重さ",
+          base: "g",
+          units: [
+            { id: "g", name: "グラム", symbol: "g", factor: 1 },
+            { id: "kg", name: "キログラム", symbol: "kg", factor: 1000 },
+            { id: "mg", name: "ミリグラム", symbol: "mg", factor: 0.001 },
+            { id: "t", name: "トン", symbol: "t", factor: 1000000 },
+            { id: "oz", name: "オンス", symbol: "oz", factor: 28.349523125 },
+            { id: "lb", name: "ポンド", symbol: "lb", factor: 453.59237 },
+          ],
+        },
+        area: {
+          name: "面積",
+          base: "m²",
+          units: [
+            { id: "m2", name: "平方メートル", symbol: "m²", factor: 1 },
+            { id: "km2", name: "平方キロメートル", symbol: "km²", factor: 1000000 },
+            { id: "cm2", name: "平方センチメートル", symbol: "cm²", factor: 0.0001 },
+            { id: "a", name: "アール", symbol: "a", factor: 100 },
+            { id: "ha", name: "ヘクタール", symbol: "ha", factor: 10000 },
+            { id: "tsubo", name: "坪", symbol: "坪", factor: 400 / 121 },
+            { id: "sqft", name: "平方フィート", symbol: "ft²", factor: 0.09290304 },
+            { id: "sqin", name: "平方インチ", symbol: "in²", factor: 0.00064516 },
+            { id: "acre", name: "エーカー", symbol: "acre", factor: 4046.8564224 },
+            { id: "sqmi", name: "平方マイル", symbol: "mi²", factor: 2589988.110336 },
+          ],
+        },
+        volume: {
+          name: "体積",
+          base: "L",
+          units: [
+            { id: "l", name: "リットル", symbol: "L", factor: 1 },
+            { id: "ml", name: "ミリリットル", symbol: "mL", factor: 0.001 },
+            { id: "m3", name: "立方メートル", symbol: "m³", factor: 1000 },
+            { id: "cm3", name: "立方センチメートル", symbol: "cm³", factor: 0.001 },
+            { id: "kl", name: "キロリットル", symbol: "kL", factor: 1000 },
+            { id: "gal", name: "ガロン（米）", symbol: "gal", factor: 3.785411784 },
+            { id: "qt", name: "クォート（米）", symbol: "qt", factor: 0.946352946 },
+            { id: "pt", name: "パイント（米）", symbol: "pt", factor: 0.473176473 },
+            { id: "cup", name: "カップ（米）", symbol: "cup", factor: 0.2365882365 },
+            { id: "floz", name: "液量オンス（米）", symbol: "fl oz", factor: 0.0295735295625 },
+          ],
+        },
+        temperature: {
+          name: "温度",
+          base: "℃",
+          units: [
+            { id: "c", name: "摂氏", symbol: "℃", toBase: (v) => v, fromBase: (v) => v, min: -273.15 },
+            { id: "f", name: "華氏", symbol: "℉", toBase: (v) => (v - 32) * 5 / 9, fromBase: (v) => v * 9 / 5 + 32, min: -459.67 },
+            { id: "k", name: "ケルビン", symbol: "K", toBase: (v) => v - 273.15, fromBase: (v) => v + 273.15, min: 0 },
+          ],
+        },
+        time: {
+          name: "時間",
+          base: "秒",
+          units: [
+            { id: "s", name: "秒", symbol: "秒", factor: 1 },
+            { id: "ms", name: "ミリ秒", symbol: "ms", factor: 0.001 },
+            { id: "min", name: "分", symbol: "分", factor: 60 },
+            { id: "h", name: "時間", symbol: "時間", factor: 3600 },
+            { id: "day", name: "日", symbol: "日", factor: 86400 },
+            { id: "week", name: "週間", symbol: "週間", factor: 604800 },
+          ],
+        },
+      };
+
+      const getUnit = (cat, unitId) => {
+        const list = CATEGORIES[cat].units;
+        return list.find((u) => u.id === unitId) || list[0];
+      };
+
+      const fillSelect = (selectEl, cat, selectedId) => {
+        const list = CATEGORIES[cat].units;
+        selectEl.textContent = "";
+        for (const unit of list) {
+          const opt = document.createElement("option");
+          opt.value = unit.id;
+          opt.textContent = unit.name + "（" + unit.symbol + "）";
+          selectEl.appendChild(opt);
+        }
+        selectEl.value = list.some((u) => u.id === selectedId) ? selectedId : list[0].id;
+      };
+
+      const formatNumber = (n) => {
+        if (!Number.isFinite(n)) return null;
+        const abs = Math.abs(n);
+        if (abs !== 0 && (abs < 1e-9 || abs >= 1e15)) {
+          return n.toExponential(6).replace(/\.?0+e/, "e");
+        }
+        let rounded = Number(n.toPrecision(12));
+        if (Object.is(rounded, -0)) rounded = 0;
+        return rounded.toLocaleString("ja-JP", { maximumFractionDigits: 10 });
+      };
+
+      const clearResult = () => {
+        resultBox.hidden = true;
+        placeholderEl.hidden = false;
+        resultValueEl.textContent = "";
+        resultUnitEl.textContent = "";
+        detailEl.textContent = "";
+        copyText.value = "";
+        copyBtn.disabled = true;
+      };
+
+      const fail = (message) => {
+        clearResult();
+        MottoTools.hideError(ERROR_ID);
+        MottoTools.showError(ERROR_ID, message);
+      };
+
+      const update = () => {
+        MottoTools.hideError(ERROR_ID);
+        const cat = categoryEl.value;
+        const raw = valueEl.value.trim();
+        if (raw === "") {
+          clearResult();
+          return;
+        }
+        const num = Number(raw);
+        if (!Number.isFinite(num)) {
+          fail("数値を入力してください。");
+          return;
+        }
+        const conf = CATEGORIES[cat];
+        const fromUnit = getUnit(cat, fromEl.value);
+        const toUnit = getUnit(cat, toEl.value);
+
+        let result;
+        if (cat === "temperature") {
+          if (num < fromUnit.min - 1e-9) {
+            fail("絶対零度より低い温度は変換できません。（" + fromUnit.name + "の下限は " + fromUnit.min + fromUnit.symbol + " です）");
+            return;
+          }
+          const baseValue = fromUnit.toBase(num);
+          result = toUnit.fromBase(baseValue);
+        } else {
+          const baseValue = num * fromUnit.factor;
+          result = baseValue / toUnit.factor;
+        }
+
+        const display = formatNumber(result);
+        if (display === null || !Number.isFinite(result)) {
+          fail("計算結果が大きすぎるか、無限大になりました。");
+          return;
+        }
+
+        const inputDisplay = formatNumber(num);
+        const line = inputDisplay + " " + fromUnit.symbol + " = " + display + " " + toUnit.symbol;
+        resultValueEl.textContent = display;
+        resultUnitEl.textContent = toUnit.symbol;
+        detailEl.textContent = line;
+        placeholderEl.hidden = true;
+        resultBox.hidden = false;
+        copyText.value = line;
+        copyBtn.disabled = false;
+      };
+
+      const DEFAULT_TO = { length: "cm", weight: "kg", area: "tsubo", volume: "ml", temperature: "f", time: "min" };
+
+      const resetSelectsForCategory = (cat) => {
+        const list = CATEGORIES[cat].units;
+        fillSelect(fromEl, cat, list[0].id);
+        const preferred = DEFAULT_TO[cat];
+        fillSelect(toEl, cat, list.some((u) => u.id === preferred) ? preferred : (list[1] ? list[1].id : list[0].id));
+      };
+
+      categoryEl.addEventListener("change", () => {
+        resetSelectsForCategory(categoryEl.value);
+        update();
+      });
+      valueEl.addEventListener("input", update);
+      fromEl.addEventListener("change", update);
+      toEl.addEventListener("change", update);
+
+      swapBtn.addEventListener("click", () => {
+        const from = fromEl.value;
+        fromEl.value = toEl.value;
+        toEl.value = from;
+        update();
+      });
+
+      MottoToolPage.setup({
+        onReady: () => {
+          resetSelectsForCategory(categoryEl.value);
+          update();
+        },
+        onReset: () => {
+          categoryEl.value = "length";
+          valueEl.value = "1";
+          resetSelectsForCategory("length");
+          update();
+          valueEl.focus();
+        },
+      });
+    })();
+  </script>
+</body>
+</html>
