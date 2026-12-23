@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Base64変換 | MottoTools - もっと便利に。もっと手軽に。</title>
+  <meta name="description" content="文字列をBase64エンコード・デコードします。">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232563eb' rx='8'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='20' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#ffffff">
+</head>
+<body data-tool-id="base64-converter">
+
+  <!-- ヘッダー（全ページ共通） -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="../index.html" class="header__brand" aria-label="MottoTools ホーム">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="header__title">MottoTools</div>
+          <div class="header__tagline">もっと便利に。もっと手軽に。</div>
+        </div>
+      </a>
+      <div class="header__actions">
+        <button type="button" class="icon-button" data-action="toggle-theme" aria-label="ダークモードに切り替え" title="テーマ切り替え">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ナビゲーション（全ページ共通） -->
+  <nav class="nav" aria-label="メインナビゲーション">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__link">🏠 ホーム</a>
+      <a href="../tools.html" class="nav__link">📋 ツール一覧</a>
+      <a href="../categories.html" class="nav__link">📂 カテゴリー</a>
+      <a href="../favorites.html" class="nav__link">❤️ お気に入り</a>
+      <a href="../recent.html" class="nav__link">⏱️ 最近使用</a>
+      <a href="../about.html" class="nav__link">ℹ️ サイトについて</a>
+      <a href="../privacy.html" class="nav__link">🛡️ プライバシーポリシー</a>
+    </div>
+  </nav>
+
+  <!-- メインコンテンツ -->
+  <main class="main">
+
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="../index.html">ホーム</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <a href="../tools.html">ツール一覧</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page" data-tool-name>Base64変換</span>
+    </nav>
+
+    <div class="tool-header">
+      <div class="tool-header__main">
+        <span class="tool-header__icon" aria-hidden="true" data-tool-icon>🔣</span>
+        <div>
+          <h1 class="tool-header__title" data-tool-title>Base64変換</h1>
+          <p class="tool-header__description" data-tool-description>文字列をBase64エンコード・デコードします。</p>
+        </div>
+      </div>
+      <button type="button" class="btn--favorite tool-header__favorite" id="tool-favorite" data-action="toggle-favorite" data-tool-id="base64-converter" aria-label="お気に入りに追加" title="お気に入りに追加" aria-pressed="false"></button>
+    </div>
+
+    <div class="tool-layout">
+      <div class="tool-layout__main">
+        <div class="card">
+          <div class="card__body">
+            <div class="form-group">
+              <label for="b64-input" class="form-label">変換する文字列</label>
+              <textarea id="b64-input" class="form-control" rows="6" placeholder="例: こんにちは世界 / 5pelkOOBmeOBkeOBqeOBhuS4lueVjA==" spellcheck="false"></textarea>
+              <p class="form-hint">エンコードはUTF-8のテキスト、デコードはBase64文字列を入力してください。</p>
+            </div>
+
+            <div id="b64-error" class="mb-2" aria-live="assertive"></div>
+
+            <div class="action-bar">
+              <button type="button" class="btn btn--primary" id="b64-encode">エンコード</button>
+              <button type="button" class="btn btn--outline" id="b64-decode">デコード</button>
+              <button type="button" class="btn btn--secondary" id="b64-copy" data-action="copy-to-clipboard" data-target="b64-output" disabled>📋 結果をコピー</button>
+              <button type="button" class="btn btn--secondary" data-action="tool-reset">🔄 リセット</button>
+            </div>
+
+            <div class="output-header">
+              <label for="b64-output" class="output-header__title">変換結果</label>
+              <span id="b64-meta" class="form-hint" style="margin: 0;"></span>
+            </div>
+            <textarea id="b64-output" class="form-control output-textarea" rows="6" readonly placeholder="ここに変換結果が表示されます" spellcheck="false"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <aside class="tool-sidebar" aria-label="使い方と補足">
+        <div class="card">
+          <div class="card__body">
+            <h2 class="tool-sidebar__title">📖 使い方</h2>
+            <ol class="tool-sidebar__list">
+              <li>変換したい文字列を入力します。</li>
+              <li>「エンコード」または「デコード」を押します。</li>
+              <li>「結果をコピー」で変換結果をコピーできます。</li>
+              <li>「リセット」で入力と結果を初期状態に戻します。</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__body">
+            <h2 class="tool-sidebar__title">💡 補足</h2>
+<p class="tool-sidebar__note">
+              ・日本語や絵文字などのUnicode文字をUTF-8として正しく変換します。<br>
+              ・デコード時は改行・空白を無視し、URLセーフ形式（<code>-</code> と <code>_</code>）にも対応します。<br>
+              ・デコード結果がUTF-8として不正なデータの場合はエラーを表示します。<br>
+              ・入力内容はブラウザ内だけで処理され、外部に送信されません。
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- フッター（全ページ共通） -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="footer__title">MottoTools</div>
+          <div class="footer__subtitle">もっと便利に。もっと手軽に。</div>
+        </div>
+      </div>
+      <div class="footer__links">
+        <a href="../index.html" class="footer__link">ホーム</a>
+        <a href="../tools.html" class="footer__link">ツール一覧</a>
+        <a href="../categories.html" class="footer__link">カテゴリー</a>
+        <a href="../favorites.html" class="footer__link">お気に入り</a>
+        <a href="../recent.html" class="footer__link">最近使用</a>
+        <a href="../about.html" class="footer__link">サイトについて</a>
+        <a href="../privacy.html" class="footer__link">プライバシーポリシー</a>
+      </div>
+      <p class="footer__copyright">&copy; 2026 MottoTools. 無料で利用できる便利ツール集。</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/tool-common.js"></script>
+  <script>
+    (() => {
+      const ERROR_ID = "b64-error";
+      const inputEl = document.getElementById("b64-input");
+      const outputEl = document.getElementById("b64-output");
+      const copyBtn = document.getElementById("b64-copy");
+      const metaEl = document.getElementById("b64-meta");
+
+      const encoder = new TextEncoder();
+      const decoder = new TextDecoder("utf-8", { fatal: true });
+
+      const clearOutput = () => {
+        outputEl.value = "";
+        copyBtn.disabled = true;
+        metaEl.textContent = "";
+      };
+
+      const fail = (message) => {
+        clearOutput();
+        MottoTools.hideError(ERROR_ID);
+        MottoTools.showError(ERROR_ID, message);
+      };
+
+      const encode = (text) => {
+        const bytes = encoder.encode(text);
+        let binary = "";
+        const chunkSize = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunkSize) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+        }
+        return btoa(binary);
+      };
+
+      const decode = (text) => {
+        let base64 = text.replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
+        if (base64 === "") {
+          throw new Error("デコードするBase64文字列を入力してください。");
+        }
+        if (!/^[A-Za-z0-9+/]*={0,2}$/.test(base64)) {
+          throw new Error("Base64文字列として認識できない文字が含まれています。");
+        }
+        if (base64.length % 4 === 1) {
+          throw new Error("Base64文字列の長さが正しくありません。");
+        }
+        // 末尾の「=」が不足している場合は補う
+        while (base64.length % 4 !== 0) base64 += "=";
+        let binary;
+        try {
+          binary = atob(base64);
+        } catch (err) {
+          throw new Error("Base64文字列をデコードできませんでした。形式を確認してください。");
+        }
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        try {
+          return decoder.decode(bytes);
+        } catch (err) {
+          throw new Error("デコード結果がUTF-8として正しい文字列ではありません。");
+        }
+      };
+
+      const run = (mode) => {
+        MottoTools.hideError(ERROR_ID);
+        const input = inputEl.value;
+        if (input === "") {
+          fail("変換する文字列を入力してください。");
+          return;
+        }
+        let result;
+        try {
+          result = mode === "encode" ? encode(input) : decode(input);
+        } catch (err) {
+          fail(err && err.message ? err.message : "変換できませんでした。");
+          return;
+        }
+        outputEl.value = result;
+        copyBtn.disabled = result === "";
+        metaEl.textContent = input.length.toLocaleString("ja-JP") + " 文字 → " + result.length.toLocaleString("ja-JP") + " 文字";
+      };
+
+      document.getElementById("b64-encode").addEventListener("click", () => run("encode"));
+      document.getElementById("b64-decode").addEventListener("click", () => run("decode"));
+
+      inputEl.addEventListener("input", () => {
+        clearOutput();
+        MottoTools.hideError(ERROR_ID);
+      });
+
+      MottoToolPage.setup({
+        onReset: () => {
+          inputEl.value = "";
+          clearOutput();
+          MottoTools.hideError(ERROR_ID);
+          inputEl.focus();
+        },
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>画像圧縮 | MottoTools - もっと便利に。もっと手軽に。</title>
+  <meta name="description" content="画像を圧縮し、ファイルサイズを削減してダウンロードできます。">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232563eb' rx='8'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='20' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#ffffff">
+</head>
+<body data-tool-id="image-compressor">
+
+  <!-- ヘッダー（全ページ共通） -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="../index.html" class="header__brand" aria-label="MottoTools ホーム">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="header__title">MottoTools</div>
+          <div class="header__tagline">もっと便利に。もっと手軽に。</div>
+        </div>
+      </a>
+      <div class="header__actions">
+        <button type="button" class="icon-button" data-action="toggle-theme" aria-label="ダークモードに切り替え" title="テーマ切り替え">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ナビゲーション（全ページ共通） -->
+  <nav class="nav" aria-label="メインナビゲーション">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__link">🏠 ホーム</a>
+      <a href="../tools.html" class="nav__link">📋 ツール一覧</a>
+      <a href="../categories.html" class="nav__link">📂 カテゴリー</a>
+      <a href="../favorites.html" class="nav__link">❤️ お気に入り</a>
+      <a href="../recent.html" class="nav__link">⏱️ 最近使用</a>
+      <a href="../about.html" class="nav__link">ℹ️ サイトについて</a>
+      <a href="../privacy.html" class="nav__link">🛡️ プライバシーポリシー</a>
+    </div>
+  </nav>
+
+  <!-- メインコンテンツ -->
+  <main class="main">
+
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="../index.html">ホーム</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <a href="../tools.html">ツール一覧</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page" data-tool-name>画像圧縮</span>
+    </nav>
+
+    <div class="tool-header">
+      <div class="tool-header__main">
+        <span class="tool-header__icon" aria-hidden="true" data-tool-icon>🗜️</span>
+        <div>
+          <h1 class="tool-header__title" data-tool-title>画像圧縮</h1>
+          <p class="tool-header__description" data-tool-description>画像を圧縮し、ファイルサイズを削減してダウンロードできます。</p>
+        </div>
+      </div>
+      <button type="button" class="btn--favorite tool-header__favorite" id="tool-favorite" data-action="toggle-favorite" data-tool-id="image-compressor" aria-label="お気に入りに追加" title="お気に入りに追加" aria-pressed="false"></button>
+    </div>
+
+    <div class="tool-layout">
+      <div class="tool-layout__main">
+        <div class="card">
+          <div class="card__body">
+            <div class="upload-box" id="ic-drop">
+              <span class="upload-box__icon" aria-hidden="true">🗜️</span>
+              <label class="upload-box__label" for="ic-file">画像を選択（クリックまたはドラッグ＆ドロップ）</label>
+              <input type="file" id="ic-file" accept="image/png,image/jpeg,image/webp,image/gif">
+              <p class="upload-box__hint">PNG / JPEG / WebP / GIF ・ 20MBまで</p>
+            </div>
+
+            <div id="ic-error" class="mb-2" aria-live="assertive"></div>
+
+            <div class="image-preview-grid">
+              <div class="image-preview-box">
+                <div class="image-preview-box__title">元の画像</div>
+                <img id="ic-original-img" alt="元の画像のプレビュー" hidden>
+                <p id="ic-original-empty" class="image-preview-box__placeholder">画像を選択するとここに表示されます</p>
+                <div class="image-stats" id="ic-original-stats" hidden></div>
+              </div>
+              <div class="image-preview-box">
+                <div class="image-preview-box__title">圧縮後の画像</div>
+                <img id="ic-result-img" alt="圧縮後の画像のプレビュー" hidden>
+                <p id="ic-result-empty" class="image-preview-box__placeholder">「画像を圧縮」を押すとここに表示されます</p>
+                <div class="image-stats" id="ic-result-stats" hidden></div>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="form-group">
+                <label for="ic-format" class="form-label">出力形式</label>
+                <select id="ic-format" class="form-control">
+                  <option value="image/jpeg" selected>JPEG（軽量・透過は白背景）</option>
+                  <option value="image/webp">WebP（高圧縮・透過対応）</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ic-max-width" class="form-label">最大幅（px・空欄で元の幅）</label>
+                <input type="number" id="ic-max-width" class="form-control" min="1" max="10000" step="1" inputmode="numeric" placeholder="例: 1200" disabled>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="ic-quality" class="form-label">画質</label>
+              <div class="range-control">
+                <input type="range" id="ic-quality" min="0.1" max="1" step="0.05" value="0.8">
+                <span class="range-value" id="ic-quality-value">80%</span>
+              </div>
+              <p class="form-hint">値を下げるとファイルサイズを小さくできます（10%〜100%）。</p>
+            </div>
+
+            <div class="action-bar" style="margin-bottom: 0;">
+              <button type="button" class="btn btn--primary" id="ic-run" disabled>🗜️ 画像を圧縮</button>
+              <button type="button" class="btn btn--secondary" id="ic-download" disabled>⬇️ ダウンロード</button>
+              <button type="button" class="btn btn--secondary" id="ic-copy" disabled>📋 画像をコピー</button>
+              <button type="button" class="btn btn--secondary" data-action="tool-reset">🔄 リセット</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="tool-sidebar" aria-label="使い方と補足">
+        <div class="card">
+          <div class="card__body">
+            <h2 class="tool-sidebar__title">📖 使い方</h2>
+            <ol class="tool-sidebar__list">
+              <li>PNG・JPEG・WebP・GIFの画像を選択（またはドラッグ＆ドロップ）します。</li>
+              <li>画質スライダーと、必要に応じて最大幅・出力形式（JPEG / WebP）を設定します。</li>
+              <li>「画像を圧縮」を押すと、圧縮結果と削減率が表示されます。</li>
+              <li>プレビューを確認して、ダウンロードまたは画像コピーをします。</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__body">
+            <h2 class="tool-sidebar__title">💡 補足</h2>
+<p class="tool-sidebar__note">
+              ・画像の読み込み・圧縮・書き出しはすべてブラウザ内（Canvas）で行われ、画像が外部に送信されることはありません。<br>
+              ・対応形式は PNG・JPEG・WebP・GIF（GIFは最初のフレームのみ）、ファイルサイズは20MBまでです。<br>
+              ・画質を下げるほどファイルサイズを小さくできますが、画質は劣化します。<br>
+              ・最大幅を指定すると、縦横比を保ったまま縮小します（元の幅より大きい値は指定できません）。<br>
+              ・JPEGで書き出す場合、透過部分は白背景になります。<br>
+              ・すでに圧縮済みの画像では、再エンコードによりサイズが逆に大きくなることがあります。削減率がマイナスの場合は画質や形式を調整してください。<br>
+              ・WebP書き出しに非対応のブラウザではエラーを表示します。その場合はJPEGを選んでください。
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- フッター（全ページ共通） -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="footer__title">MottoTools</div>
+          <div class="footer__subtitle">もっと便利に。もっと手軽に。</div>
+        </div>
+      </div>
+      <div class="footer__links">
+        <a href="../index.html" class="footer__link">ホーム</a>
+        <a href="../tools.html" class="footer__link">ツール一覧</a>
+        <a href="../categories.html" class="footer__link">カテゴリー</a>
+        <a href="../favorites.html" class="footer__link">お気に入り</a>
+        <a href="../recent.html" class="footer__link">最近使用</a>
+        <a href="../about.html" class="footer__link">サイトについて</a>
+        <a href="../privacy.html" class="footer__link">プライバシーポリシー</a>
+      </div>
+      <p class="footer__copyright">&copy; 2026 MottoTools. 無料で利用できる便利ツール集。</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/tool-common.js"></script>
+  <script>
+    (() => {
+      const ERROR_ID = "ic-error";
+      const ACCEPTED_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif"];
+      const MAX_FILE_SIZE = 20 * 1024 * 1024;
+      const MAX_PIXELS = 40000000;
+      const MAX_DIMENSION = 10000;
+      const MIME_LABEL = { "image/jpeg": "JPEG", "image/webp": "WebP" };
+      const MIME_EXT = { "image/jpeg": "jpg", "image/webp": "webp" };
+
+      const dropEl = document.getElementById("ic-drop");
+      const fileInput = document.getElementById("ic-file");
+      const originalImg = document.getElementById("ic-original-img");
+      const originalEmpty = document.getElementById("ic-original-empty");
+      const originalStats = document.getElementById("ic-original-stats");
+      const resultImg = document.getElementById("ic-result-img");
+      const resultEmpty = document.getElementById("ic-result-empty");
+      const resultStats = document.getElementById("ic-result-stats");
+      const formatEl = document.getElementById("ic-format");
+      const maxWidthEl = document.getElementById("ic-max-width");
+      const qualityEl = document.getElementById("ic-quality");
+      const qualityValueEl = document.getElementById("ic-quality-value");
+      const runBtn = document.getElementById("ic-run");
+      const downloadBtn = document.getElementById("ic-download");
+      const copyBtn = document.getElementById("ic-copy");
+
+      let sourceFile = null;
+      let sourceImage = null;
+      let sourceWidth = 0;
+      let sourceHeight = 0;
+      let originalUrl = "";
+      let resultUrl = "";
+      let resultBlob = null;
+      let resultExt = "jpg";
+      let resultWidth = 0;
+      let resultHeight = 0;
+
+      const fail = (message) => {
+        MottoTools.hideError(ERROR_ID);
+        MottoTools.showError(ERROR_ID, message);
+      };
+
+      const clearError = () => MottoTools.hideError(ERROR_ID);
+
+      const revoke = (url) => {
+        if (url) {
+          try { URL.revokeObjectURL(url); } catch (e) { /* 無視 */ }
+        }
+      };
+
+      const clearResult = () => {
+        if (resultUrl) {
+          revoke(resultUrl);
+          resultUrl = "";
+        }
+        resultBlob = null;
+        resultImg.hidden = true;
+        resultImg.removeAttribute("src");
+        resultEmpty.hidden = false;
+        resultStats.hidden = true;
+        resultStats.textContent = "";
+        downloadBtn.disabled = true;
+        copyBtn.disabled = true;
+      };
+
+      const clearAll = () => {
+        clearResult();
+        if (originalUrl) {
+          revoke(originalUrl);
+          originalUrl = "";
+        }
+        sourceFile = null;
+        sourceImage = null;
+        sourceWidth = 0;
+        sourceHeight = 0;
+        fileInput.value = "";
+        originalImg.hidden = true;
+        originalImg.removeAttribute("src");
+        originalEmpty.hidden = false;
+        originalStats.hidden = true;
+        originalStats.textContent = "";
+        maxWidthEl.value = "";
+        maxWidthEl.disabled = true;
+        runBtn.disabled = true;
+      };
+
+      const addStat = (container, text, cls) => {
+        const span = document.createElement("span");
+        span.className = "image-stat" + (cls ? " " + cls : "");
+        span.textContent = text;
+        container.appendChild(span);
+      };
+
+      const showOriginalStats = (file, w, h) => {
+        originalStats.textContent = "";
+        addStat(originalStats, w + " × " + h + " px");
+        addStat(originalStats, MottoToolPage.formatBytes(file.size));
+        originalStats.hidden = false;
+      };
+
+      const showResultStats = (blob, w, h) => {
+        resultStats.textContent = "";
+        addStat(resultStats, w + " × " + h + " px");
+        addStat(resultStats, MottoToolPage.formatBytes(sourceFile.size) + " → " + MottoToolPage.formatBytes(blob.size));
+        const reduction = (1 - blob.size / sourceFile.size) * 100;
+        if (blob.size < sourceFile.size) {
+          addStat(resultStats, "削減率 " + reduction.toFixed(1) + "%", "image-stat--success");
+        } else if (blob.size > sourceFile.size) {
+          addStat(resultStats, "元より " + MottoToolPage.formatBytes(blob.size - sourceFile.size) + " 増加", "image-stat--warning");
+        } else {
+          addStat(resultStats, "削減率 0.0%");
+        }
+        resultStats.hidden = false;
+      };
+
+      const loadFile = (file) => {
+        clearError();
+        clearAll();
+        if (!file) return;
+        if (ACCEPTED_TYPES.indexOf(file.type) === -1) {
+          fail("PNG・JPEG・WebP・GIF形式の画像を選択してください。");
+          return;
+        }
+        if (file.size === 0) {
+          fail("ファイルが空です。別の画像を選択してください。");
+          return;
+        }
+        if (file.size > MAX_FILE_SIZE) {
+          fail("ファイルサイズが大きすぎます。20MB以下の画像を選択してください。");
+          return;
+        }
+
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          if (!img.naturalWidth || !img.naturalHeight) {
+            revoke(url);
+            fail("画像のサイズを取得できませんでした。別の画像を選択してください。");
+            return;
+          }
+          sourceFile = file;
+          sourceImage = img;
+          sourceWidth = img.naturalWidth;
+          sourceHeight = img.naturalHeight;
+          originalUrl = url;
+          originalImg.src = url;
+          originalImg.hidden = false;
+          originalEmpty.hidden = true;
+          maxWidthEl.disabled = false;
+          runBtn.disabled = false;
+          showOriginalStats(file, sourceWidth, sourceHeight);
+        };
+        img.onerror = () => {
+          revoke(url);
+          fail("画像を読み込めませんでした。ファイルが壊れていないか、対応形式か確認してください。");
+        };
+        img.src = url;
+      };
+
+      const compress = () => {
+        clearError();
+        if (!sourceImage || !sourceFile) {
+          fail("先に画像を選択してください。");
+          return;
+        }
+
+        let outW = sourceWidth;
+        const maxRaw = maxWidthEl.value.trim();
+        if (maxRaw !== "") {
+          const maxW = Number(maxRaw);
+          if (!Number.isFinite(maxW) || !Number.isInteger(maxW)) {
+            clearResult();
+            fail("最大幅は整数で入力してください。");
+            return;
+          }
+          if (maxW < 1 || maxW > MAX_DIMENSION) {
+            clearResult();
+            fail("最大幅は1〜" + MAX_DIMENSION + "pxの範囲で入力してください。");
+            return;
+          }
+          outW = Math.min(maxW, sourceWidth);
+        }
+        const outH = Math.max(1, Math.round(sourceHeight * outW / sourceWidth));
+        if (outW * outH > MAX_PIXELS) {
+          clearResult();
+          fail("出力画像のサイズが大きすぎます。幅を小さくしてください。");
+          return;
+        }
+
+        const mime = formatEl.value;
+        const quality = Number(qualityEl.value);
+        const canvas = document.createElement("canvas");
+        canvas.width = outW;
+        canvas.height = outH;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          clearResult();
+          fail("このブラウザではCanvasを利用できないため処理できません。");
+          return;
+        }
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        if (mime === "image/jpeg") {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, outW, outH);
+        }
+        ctx.drawImage(sourceImage, 0, 0, outW, outH);
+
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            clearResult();
+            fail("画像の圧縮に失敗しました。設定を変えてもう一度お試しください。");
+            return;
+          }
+          if (blob.type !== mime) {
+            clearResult();
+            fail("このブラウザは" + (MIME_LABEL[mime] || mime) + "形式の書き出しに対応していません。JPEGを選んでください。");
+            return;
+          }
+          clearResult();
+          resultBlob = blob;
+          resultWidth = outW;
+          resultHeight = outH;
+          resultExt = MIME_EXT[mime] || "jpg";
+          resultUrl = URL.createObjectURL(blob);
+          resultImg.src = resultUrl;
+          resultImg.hidden = false;
+          resultEmpty.hidden = true;
+          showResultStats(blob, outW, outH);
+          downloadBtn.disabled = false;
+          copyBtn.disabled = false;
+          if (blob.size > sourceFile.size) {
+            MottoTools.showToast("元の画像より大きくなりました。画質や形式を調整してください。", "warning");
+          }
+        }, mime, quality);
+      };
+
+      formatEl.addEventListener("change", () => {
+        clearResult();
+        clearError();
+      });
+      maxWidthEl.addEventListener("input", () => {
+        clearResult();
+        clearError();
+      });
+      qualityEl.addEventListener("input", () => {
+        qualityValueEl.textContent = Math.round(Number(qualityEl.value) * 100) + "%";
+        clearResult();
+        clearError();
+      });
+
+      fileInput.addEventListener("change", () => {
+        loadFile(fileInput.files && fileInput.files[0]);
+      });
+
+      dropEl.addEventListener("dragover", (e) => {
+        e.preventDefault();
+      });
+      dropEl.addEventListener("drop", (e) => {
+        e.preventDefault();
+        const file = e.dataTransfer && e.dataTransfer.files ? e.dataTransfer.files[0] : null;
+        if (file) loadFile(file);
+      });
+
+      runBtn.addEventListener("click", compress);
+
+      downloadBtn.addEventListener("click", () => {
+        if (!resultBlob || !resultUrl) return;
+        const a = document.createElement("a");
+        a.href = resultUrl;
+        a.download = "compressed-" + resultWidth + "x" + resultHeight + "." + resultExt;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        MottoTools.showToast("圧縮した画像をダウンロードしました", "success");
+      });
+
+      copyBtn.addEventListener("click", async () => {
+        if (!resultBlob) return;
+        if (!navigator.clipboard || typeof navigator.clipboard.write !== "function" || typeof ClipboardItem === "undefined") {
+          MottoTools.showToast("このブラウザでは画像のコピーに対応していません。ダウンロードをご利用ください。", "warning");
+          return;
+        }
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ [resultBlob.type]: resultBlob })]);
+          MottoTools.showToast("画像をクリップボードにコピーしました", "success");
+        } catch (err) {
+          MottoTools.showToast("この環境では画像のコピーに対応していません。ダウンロードをご利用ください。", "warning");
+        }
+      });
+
+      MottoToolPage.setup({
+        onReady: () => {
+          qualityValueEl.textContent = Math.round(Number(qualityEl.value) * 100) + "%";
+        },
+        onReset: () => {
+          clearAll();
+          formatEl.value = "image/jpeg";
+          qualityEl.value = "0.8";
+          qualityValueEl.textContent = "80%";
+          clearError();
+          fileInput.focus();
+        },
+      });
+    })();
+  </script>
+</body>
+</html>
