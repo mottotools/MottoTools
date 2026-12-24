@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>カラーコード変換 | MottoTools - もっと便利に。もっと手軽に。</title>
+  <meta name="description" content="HEX・RGB・HSLカラーコードを相互変換し、プレビュー表示します。">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232563eb' rx='8'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='20' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#ffffff">
+</head>
+<body data-tool-id="color-converter">
+
+  <!-- ヘッダー（全ページ共通） -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="../index.html" class="header__brand" aria-label="MottoTools ホーム">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="header__title">MottoTools</div>
+          <div class="header__tagline">もっと便利に。もっと手軽に。</div>
+        </div>
+      </a>
+      <div class="header__actions">
+        <button type="button" class="icon-button" data-action="toggle-theme" aria-label="ダークモードに切り替え" title="テーマ切り替え">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ナビゲーション（全ページ共通） -->
+  <nav class="nav" aria-label="メインナビゲーション">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__link">🏠 ホーム</a>
+      <a href="../tools.html" class="nav__link">📋 ツール一覧</a>
+      <a href="../categories.html" class="nav__link">📂 カテゴリー</a>
+      <a href="../favorites.html" class="nav__link">❤️ お気に入り</a>
+      <a href="../recent.html" class="nav__link">⏱️ 最近使用</a>
+      <a href="../about.html" class="nav__link">ℹ️ サイトについて</a>
+      <a href="../privacy.html" class="nav__link">🛡️ プライバシーポリシー</a>
+    </div>
+  </nav>
+
+  <!-- メインコンテンツ -->
+  <main class="main">
+
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="../index.html">ホーム</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <a href="../tools.html">ツール一覧</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page" data-tool-name>カラーコード変換</span>
+    </nav>
+
+    <div class="tool-header">
+      <div class="tool-header__main">
+        <span class="tool-header__icon" aria-hidden="true" data-tool-icon>🎨</span>
+        <div>
+          <h1 class="tool-header__title" data-tool-title>カラーコード変換</h1>
+          <p class="tool-header__description" data-tool-description>HEX・RGB・HSLカラーコードを相互変換し、プレビュー表示します。</p>
+        </div>
+      </div>
+      <button type="button" class="btn--favorite tool-header__favorite" id="tool-favorite" data-action="toggle-favorite" data-tool-id="color-converter" aria-label="お気に入りに追加" title="お気に入りに追加" aria-pressed="false"></button>
+    </div>
+
+    <div class="tool-layout">
+      <div class="tool-layout__main">
+        <div class="card">
+          <div class="card__body">
+            <div id="color-preview" class="color-preview" role="img" aria-label="選択した色のプレビュー"></div>
+
+            <div class="field-row" style="max-width: 420px;">
+              <div class="form-group">
+                <label for="color-picker" class="form-label">カラーピッカーで選ぶ</label>
+                <input type="color" id="color-picker" class="color-picker" value="#2563eb" aria-label="カラーピッカー">
+              </div>
+            </div>
+
+            <div id="color-error" class="mb-2" aria-live="assertive"></div>
+
+            <div class="color-format">
+              <div class="color-format__header">
+                <label for="color-hex" class="color-format__label">HEX</label>
+                <button type="button" class="btn btn--secondary btn--sm" id="color-copy-hex">📋 コピー</button>
+              </div>
+              <div class="color-format__fields">
+                <div class="color-field color-field--hex">
+                  <input type="text" id="color-hex" class="form-control" value="#2563eb" spellcheck="false" autocomplete="off" placeholder="#2563eb">
+                </div>
+              </div>
+              <p class="form-hint">例: #2563eb（# は省略可、3桁形式 #fff も可）</p>
+            </div>
+
+            <div class="color-format">
+              <div class="color-format__header">
+                <span class="color-format__label">RGB</span>
+                <button type="button" class="btn btn--secondary btn--sm" id="color-copy-rgb">📋 コピー</button>
+              </div>
+              <div class="color-format__fields">
+                <label class="color-field">
+                  <span class="color-field__label">R</span>
+                  <input type="number" id="color-r" class="form-control" min="0" max="255" step="1" value="37" inputmode="numeric" aria-label="赤（0〜255）">
+                </label>
+                <label class="color-field">
+                  <span class="color-field__label">G</span>
+                  <input type="number" id="color-g" class="form-control" min="0" max="255" step="1" value="99" inputmode="numeric" aria-label="緑（0〜255）">
+                </label>
+                <label class="color-field">
+                  <span class="color-field__label">B</span>
+                  <input type="number" id="color-b" class="form-control" min="0" max="255" step="1" value="235" inputmode="numeric" aria-label="青（0〜255）">
+                </label>
+              </div>
+            </div>
+
+            <div class="color-format">
+              <div class="color-format__header">
+                <span class="color-format__label">HSL</span>
+                <button type="button" class="btn btn--secondary btn--sm" id="color-copy-hsl">📋 コピー</button>
+              </div>
+              <div class="color-format__fields">
+                <label class="color-field">
+                  <span class="color-field__label">H</span>
+                  <input type="number" id="color-h" class="form-control" min="0" max="360" step="1" value="221" inputmode="numeric" aria-label="色相（0〜360）">
+                </label>
+                <label class="color-field">
+                  <span class="color-field__label">S</span>
+                  <input type="number" id="color-s" class="form-control" min="0" max="100" step="1" value="83" inputmode="numeric" aria-label="彩度（0〜100）">
+                </label>
+                <label class="color-field">
+                  <span class="color-field__label">L</span>
+                  <input type="number" id="color-l" class="form-control" min="0" max="100" step="1" value="53" inputmode="numeric" aria-label="明度（0〜100）">
+                </label>
+              </div>
+              <p class="form-hint">H: 0〜360° / S・L: 0〜100%</p>
+            </div>
+
+            <div class="action-bar" style="margin: 1rem 0 0;">
+              <button type="button" class="btn btn--primary" id="color-copy-all">📋 すべてコピー</button>
+              <button type="button" class="btn btn--secondary" data-action="tool-reset">🔄 リセット</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="tool-sidebar" aria-label="使い方と補足">
+        <div class="card">
+          <div class="card__body">
+            <h2 class="tool-sidebar__title">📖 使い方</h2>
+            <ol class="tool-sidebar__list">
+              <li>カラーピッカーで色を選ぶか、HEX・RGB・HSLのいずれかを入力します。</li>
+              <li>入力に合わせて他の形式に自動変換され、プレビューが更新されます。</li>
+              <li>各形式の「コピー」ボタンで、その形式の文字列をコピーできます。</li>
+              <li>「すべてコピー」でHEX・RGB・HSLをまとめてコピーできます。</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__body">
+            <h2 class="tool-sidebar__title">💡 補足</h2>
+<p class="tool-sidebar__note">
+              ・HEXは <code>#2563eb</code> の6桁形式のほか、<code>#fff</code> のような3桁形式にも対応しています（入力すると6桁に展開されます）。<br>
+              ・RGBは R・G・B それぞれ 0〜255 の整数、HSLは H が 0〜360、S・L が 0〜100 の整数で指定します。<br>
+              ・RGBとHSLの相互変換では、小数点以下を四捨五入して整数で表示します。<br>
+              ・入力内容はブラウザ内だけで処理され、外部に送信されません。
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- フッター（全ページ共通） -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="footer__title">MottoTools</div>
+          <div class="footer__subtitle">もっと便利に。もっと手軽に。</div>
+        </div>
+      </div>
+      <div class="footer__links">
+        <a href="../index.html" class="footer__link">ホーム</a>
+        <a href="../tools.html" class="footer__link">ツール一覧</a>
+        <a href="../categories.html" class="footer__link">カテゴリー</a>
+        <a href="../favorites.html" class="footer__link">お気に入り</a>
+        <a href="../recent.html" class="footer__link">最近使用</a>
+        <a href="../about.html" class="footer__link">サイトについて</a>
+        <a href="../privacy.html" class="footer__link">プライバシーポリシー</a>
+      </div>
+      <p class="footer__copyright">&copy; 2026 MottoTools. 無料で利用できる便利ツール集。</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/tool-common.js"></script>
+  <script>
+    (() => {
+      const ERROR_ID = "color-error";
+      const previewEl = document.getElementById("color-preview");
+      const pickerEl = document.getElementById("color-picker");
+      const hexEl = document.getElementById("color-hex");
+      const rEl = document.getElementById("color-r");
+      const gEl = document.getElementById("color-g");
+      const bEl = document.getElementById("color-b");
+      const hEl = document.getElementById("color-h");
+      const sEl = document.getElementById("color-s");
+      const lEl = document.getElementById("color-l");
+      const copyHexBtn = document.getElementById("color-copy-hex");
+      const copyRgbBtn = document.getElementById("color-copy-rgb");
+      const copyHslBtn = document.getElementById("color-copy-hsl");
+      const copyAllBtn = document.getElementById("color-copy-all");
+
+      const DEFAULT_HEX = "#2563eb";
+      let state = { r: 37, g: 99, b: 235, h: 221, s: 83, l: 53, hex: DEFAULT_HEX };
+
+      const hex2 = (n) => n.toString(16).padStart(2, "0");
+
+      const rgbToHex = (r, g, b) => "#" + hex2(r) + hex2(g) + hex2(b);
+
+      const rgbToHsl = (r, g, b) => {
+        const rn = r / 255;
+        const gn = g / 255;
+        const bn = b / 255;
+        const max = Math.max(rn, gn, bn);
+        const min = Math.min(rn, gn, bn);
+        const d = max - min;
+        const l = (max + min) / 2;
+        let h = 0;
+        let s = 0;
+        if (d !== 0) {
+          s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+          if (max === rn) h = (gn - bn) / d + (gn < bn ? 6 : 0);
+          else if (max === gn) h = (bn - rn) / d + 2;
+          else h = (rn - gn) / d + 4;
+          h *= 60;
+        }
+        return { h: Math.round(h), s: Math.round(s * 100), l: Math.round(l * 100) };
+      };
+
+      const hslToRgb = (h, s, l) => {
+        const hn = ((h % 360) + 360) % 360;
+        const sn = s / 100;
+        const ln = l / 100;
+        const c = (1 - Math.abs(2 * ln - 1)) * sn;
+        const x = c * (1 - Math.abs((hn / 60) % 2 - 1));
+        const m = ln - c / 2;
+        let r1 = 0, g1 = 0, b1 = 0;
+        if (hn < 60) { r1 = c; g1 = x; b1 = 0; }
+        else if (hn < 120) { r1 = x; g1 = c; b1 = 0; }
+        else if (hn < 180) { r1 = 0; g1 = c; b1 = x; }
+        else if (hn < 240) { r1 = 0; g1 = x; b1 = c; }
+        else if (hn < 300) { r1 = x; g1 = 0; b1 = c; }
+        else { r1 = c; g1 = 0; b1 = x; }
+        const toByte = (v) => Math.max(0, Math.min(255, Math.round((v + m) * 255)));
+        return { r: toByte(r1), g: toByte(g1), b: toByte(b1) };
+      };
+
+      const parseHex = (raw) => {
+        let value = raw.trim().toLowerCase();
+        if (value.startsWith("#")) value = value.slice(1);
+        if (/^[0-9a-f]{3}$/.test(value)) {
+          value = value[0] + value[0] + value[1] + value[1] + value[2] + value[2];
+        }
+        if (!/^[0-9a-f]{6}$/.test(value)) return null;
+        return {
+          r: parseInt(value.slice(0, 2), 16),
+          g: parseInt(value.slice(2, 4), 16),
+          b: parseInt(value.slice(4, 6), 16),
+        };
+      };
+
+      const fail = (message) => {
+        MottoTools.hideError(ERROR_ID);
+        MottoTools.showError(ERROR_ID, message);
+      };
+
+      const clearError = () => MottoTools.hideError(ERROR_ID);
+
+      const rgbString = () => "rgb(" + state.r + ", " + state.g + ", " + state.b + ")";
+      const hslString = () => "hsl(" + state.h + ", " + state.s + "%, " + state.l + "%)";
+
+      const updatePreview = () => {
+        previewEl.style.backgroundColor = state.hex;
+        previewEl.setAttribute("aria-label", "選択した色のプレビュー: " + state.hex);
+        pickerEl.value = state.hex;
+      };
+
+      const setRgbState = (r, g, b) => {
+        state.r = r;
+        state.g = g;
+        state.b = b;
+        state.hex = rgbToHex(r, g, b);
+        const hsl = rgbToHsl(r, g, b);
+        state.h = hsl.h;
+        state.s = hsl.s;
+        state.l = hsl.l;
+      };
+
+      const applyHex = (raw, source) => {
+        const rgb = parseHex(raw);
+        if (!rgb) {
+          fail("HEXカラーコードは #2563eb のように6桁（または #fff のように3桁）で入力してください。");
+          return;
+        }
+        setRgbState(rgb.r, rgb.g, rgb.b);
+        if (source !== "hex") hexEl.value = state.hex;
+        else if (hexEl.value !== state.hex) hexEl.value = state.hex;
+        rEl.value = String(state.r);
+        gEl.value = String(state.g);
+        bEl.value = String(state.b);
+        hEl.value = String(state.h);
+        sEl.value = String(state.s);
+        lEl.value = String(state.l);
+        updatePreview();
+        clearError();
+      };
+
+      const applyRgb = (r, g, b) => {
+        setRgbState(r, g, b);
+        hexEl.value = state.hex;
+        hEl.value = String(state.h);
+        sEl.value = String(state.s);
+        lEl.value = String(state.l);
+        updatePreview();
+        clearError();
+      };
+
+      const applyHsl = (h, s, l) => {
+        const rgb = hslToRgb(h, s, l);
+        setRgbState(rgb.r, rgb.g, rgb.b);
+        state.h = h;
+        state.s = s;
+        state.l = l;
+        hexEl.value = state.hex;
+        rEl.value = String(state.r);
+        gEl.value = String(state.g);
+        bEl.value = String(state.b);
+        updatePreview();
+        clearError();
+      };
+
+      const parseBoundedInt = (el, min, max) => {
+        const raw = el.value.trim();
+        if (raw === "") return null;
+        const num = Number(raw);
+        if (!Number.isFinite(num) || !Number.isInteger(num) || num < min || num > max) return null;
+        return num;
+      };
+
+      hexEl.addEventListener("input", () => applyHex(hexEl.value, "hex"));
+
+      pickerEl.addEventListener("input", () => applyHex(pickerEl.value, "picker"));
+      pickerEl.addEventListener("change", () => applyHex(pickerEl.value, "picker"));
+
+      [rEl, gEl, bEl].forEach((el) => {
+        el.addEventListener("input", () => {
+          const r = parseBoundedInt(rEl, 0, 255);
+          const g = parseBoundedInt(gEl, 0, 255);
+          const b = parseBoundedInt(bEl, 0, 255);
+          if (r === null || g === null || b === null) {
+            fail("RGBはそれぞれ0〜255の整数で入力してください。");
+            return;
+          }
+          applyRgb(r, g, b);
+        });
+      });
+
+      [hEl, sEl, lEl].forEach((el) => {
+        el.addEventListener("input", () => {
+          const h = parseBoundedInt(hEl, 0, 360);
+          const s = parseBoundedInt(sEl, 0, 100);
+          const l = parseBoundedInt(lEl, 0, 100);
+          if (h === null || s === null || l === null) {
+            fail("HSLは H: 0〜360、S・L: 0〜100 の整数で入力してください。");
+            return;
+          }
+          applyHsl(h, s, l);
+        });
+      });
+
+      copyHexBtn.addEventListener("click", () => {
+        MottoTools.copyToClipboard(state.hex);
+      });
+      copyRgbBtn.addEventListener("click", () => {
+        MottoTools.copyToClipboard(rgbString());
+      });
+      copyHslBtn.addEventListener("click", () => {
+        MottoTools.copyToClipboard(hslString());
+      });
+      copyAllBtn.addEventListener("click", () => {
+        MottoTools.copyToClipboard("HEX: " + state.hex + "\nRGB: " + rgbString() + "\nHSL: " + hslString());
+      });
+
+      MottoToolPage.setup({
+        onReady: () => {
+          applyHex(DEFAULT_HEX, "init");
+        },
+        onReset: () => {
+          state = { r: 37, g: 99, b: 235, h: 221, s: 83, l: 53, hex: DEFAULT_HEX };
+          applyHex(DEFAULT_HEX, "init");
+          clearError();
+          hexEl.focus();
+        },
+      });
+    })();
+  </script>
+</body>
+</html>

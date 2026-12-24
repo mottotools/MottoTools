@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>テキスト行番号追加 | MottoTools</title>
+  <meta name="description" content="テキストの各行に番号を追加・削除します。">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232563eb' rx='8'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='20' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#ffffff">
+</head>
+<body data-tool-id="text-line-number">
+
+  <header class="header">
+    <div class="header__inner">
+      <a href="../index.html" class="header__brand" aria-label="MottoTools ホーム">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="header__title">MottoTools</div>
+          <div class="header__tagline">もっと便利に。もっと手軽に。</div>
+        </div>
+      </a>
+      <nav class="nav" aria-label="メインナビゲーション">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__link">🏠 ホーム</a>
+      <a href="../tools.html" class="nav__link">📋 ツール一覧</a>
+      <a href="../categories.html" class="nav__link">📂 カテゴリー</a>
+      <a href="../favorites.html" class="nav__link">❤️ お気に入り</a>
+      <a href="../recent.html" class="nav__link">⏱️ 最近使用</a>
+      <a href="../about.html" class="nav__link">ℹ️ サイトについて</a>
+      <a href="../privacy.html" class="nav__link">🛡️ プライバシーポリシー</a>
+    </div>
+  </nav>
+      <div class="header__actions">
+        <button type="button" class="btn--favorite tool-header__favorite" id="tool-favorite" data-action="toggle-favorite" data-tool-id="text-line-number" aria-label="お気に入りに追加" title="お気に入りに追加" aria-pressed="false"></button>
+        <button class="header__theme-toggle" data-action="toggle-theme" aria-label="テーマを切り替え">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 1 21 12.79"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="tool-section">
+      <h1 class="tool-title">テキスト行番号追加</h1>
+      <p class="tool-description">テキストの各行に番号を追加します。開始番号や区切り文字を指定できます。</p>
+
+      <div class="tool-form">
+        <div class="form-group">
+          <label for="input-text" class="form-label">入力テキスト</label>
+          <textarea id="input-text" class="form-textarea" rows="8" placeholder="番号を追加するテキストを入力してください"></textarea>
+        </div>
+
+        <div class="form-group">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="start-num" class="form-label">開始番号</label>
+              <input type="number" id="start-num" class="form-input" value="1" min="0">
+            </div>
+            <div class="form-field">
+              <label for="separator" class="form-label">区切り文字</label>
+              <input type="text" id="separator" class="form-input" value=". " placeholder=". ">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-checkbox">
+            <input type="checkbox" id="skip-empty"> 空行をスキップ
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button id="add-btn" class="btn btn--primary">番号を追加</button>
+          <button id="remove-btn" class="btn btn--secondary">番号を削除</button>
+          <button data-action="tool-reset" class="btn btn--secondary">リセット</button>
+        </div>
+      </div>
+
+      <div class="tool-result" id="result-section" style="display:none;">
+        <h2 class="result-title">結果</h2>
+        <div class="form-group">
+          <textarea id="output-text" class="form-textarea" rows="8" readonly></textarea>
+        </div>
+        <div class="form-actions">
+          <button id="copy-btn" class="btn btn--secondary">コピー</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logo" aria-hidden="true">M</span>
+        <div class="footer__text">
+          <div class="footer__title">MottoTools</div>
+          <div class="footer__tagline">もっと便利に。もっと手軽に。</div>
+        </div>
+      </div>
+      <nav class="footer__nav">
+        <a href="../index.html">ホーム</a>
+        <a href="../tools.html">ツール一覧</a>
+        <a href="../categories.html">カテゴリー</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">プライバシーポリシー</a>
+      </nav>
+      <div class="footer__note">無料・サーバーレス・ローカル保存。個人情報は外部に送信しません。</div>
+      <div class="footer__copyright">&copy; 2026 MottoTools</div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/tool-common.js"></script>
+  <script>
+    (() => {
+      const inputEl = document.getElementById("input-text");
+      const outputEl = document.getElementById("output-text");
+      const startNumEl = document.getElementById("start-num");
+      const separatorEl = document.getElementById("separator");
+      const skipEmptyEl = document.getElementById("skip-empty");
+      const addBtn = document.getElementById("add-btn");
+      const removeBtn = document.getElementById("remove-btn");
+      const copyBtn = document.getElementById("copy-btn");
+      const resultSection = document.getElementById("result-section");
+
+      addBtn.addEventListener("click", () => {
+        let lines = inputEl.value.split("\n");
+        const startNum = parseInt(startNumEl.value, 10) || 1;
+        const sep = separatorEl.value;
+        let num = startNum;
+
+        const result = lines.map((line) => {
+          if (skipEmptyEl.checked && line.trim() === "") return line;
+          const numbered = num + sep + line;
+          num++;
+          return numbered;
+        });
+
+        outputEl.value = result.join("\n");
+        resultSection.style.display = "block";
+      });
+
+      removeBtn.addEventListener("click", () => {
+        const lines = inputEl.value.split("\n");
+        const result = lines.map((line) => {
+          return line.replace(/^\d+[\s.:\-)]*\s*/, "");
+        });
+        outputEl.value = result.join("\n");
+        resultSection.style.display = "block";
+      });
+
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(outputEl.value);
+          MottoTools.showToast("コピーしました", "success");
+        } catch (e) {
+          MottoTools.showToast("コピーに失敗しました", "error");
+        }
+      });
+
+      MottoToolPage.setup({
+        onReady: () => {},
+        onReset: () => {
+          inputEl.value = "";
+          outputEl.value = "";
+          resultSection.style.display = "none";
+        },
+      });
+    })();
+  </script>
+</body>
+</html>

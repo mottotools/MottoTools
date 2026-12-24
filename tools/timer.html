@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>タイマー | MottoTools - もっと便利に。もっと手軽に。</title>
+  <meta name="description" content="指定時間で通知するタイマーです。">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232563eb' rx='8'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='20' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#ffffff">
+</head>
+<body data-tool-id="timer">
+
+  <!-- ヘッダー（全ページ共通） -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="../index.html" class="header__brand" aria-label="MottoTools ホーム">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="header__title">MottoTools</div>
+          <div class="header__tagline">もっと便利に。もっと手軽に。</div>
+        </div>
+      </a>
+      <div class="header__actions">
+        <button type="button" class="icon-button" data-action="toggle-theme" aria-label="ダークモードに切り替え" title="テーマ切り替え">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ナビゲーション（全ページ共通） -->
+  <nav class="nav" aria-label="メインナビゲーション">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__link">🏠 ホーム</a>
+      <a href="../tools.html" class="nav__link">📋 ツール一覧</a>
+      <a href="../categories.html" class="nav__link">📂 カテゴリー</a>
+      <a href="../favorites.html" class="nav__link">❤️ お気に入り</a>
+      <a href="../recent.html" class="nav__link">⏱️ 最近使用</a>
+      <a href="../about.html" class="nav__link">ℹ️ サイトについて</a>
+      <a href="../privacy.html" class="nav__link">🛡️ プライバシーポリシー</a>
+    </div>
+  </nav>
+
+  <!-- メインコンテンツ -->
+  <main class="main">
+
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="../index.html">ホーム</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <a href="../tools.html">ツール一覧</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page" data-tool-name>タイマー</span>
+    </nav>
+
+    <div class="tool-header">
+      <div class="tool-header__main">
+        <span class="tool-header__icon" aria-hidden="true" data-tool-icon>⏰</span>
+        <div>
+          <h1 class="tool-header__title" data-tool-title>タイマー</h1>
+          <p class="tool-header__description" data-tool-description>指定時間で通知するタイマーです。</p>
+        </div>
+      </div>
+      <button type="button" class="btn--favorite tool-header__favorite" id="tool-favorite" data-action="toggle-favorite" data-tool-id="timer" aria-label="お気に入りに追加" title="お気に入りに追加" aria-pressed="false"></button>
+    </div>
+
+    <div class="tool-layout">
+      <div class="tool-layout__main">
+        <div class="card">
+          <div class="card__body">
+            <div id="timer-display" class="time-display time-display--primary" role="timer" aria-live="off">00:00:00</div>
+            <p id="timer-status" class="time-status" aria-live="polite">時間をセットしてスタートしてください。</p>
+
+            <div class="timer-presets" aria-label="プリセット">
+              <button type="button" class="btn btn--secondary btn--sm" data-preset-minutes="1">1分</button>
+              <button type="button" class="btn btn--secondary btn--sm" data-preset-minutes="3">3分</button>
+              <button type="button" class="btn btn--secondary btn--sm" data-preset-minutes="5">5分</button>
+              <button type="button" class="btn btn--secondary btn--sm" data-preset-minutes="10">10分</button>
+              <button type="button" class="btn btn--secondary btn--sm" data-preset-minutes="25">25分</button>
+            </div>
+
+            <div class="field-row timer-inputs">
+              <div class="form-group">
+                <label for="timer-hours" class="form-label">時間</label>
+                <input type="number" id="timer-hours" class="form-control" min="0" max="99" step="1" value="0" inputmode="numeric">
+              </div>
+              <div class="form-group">
+                <label for="timer-minutes" class="form-label">分</label>
+                <input type="number" id="timer-minutes" class="form-control" min="0" max="59" step="1" value="0" inputmode="numeric">
+              </div>
+              <div class="form-group">
+                <label for="timer-seconds" class="form-label">秒</label>
+                <input type="number" id="timer-seconds" class="form-control" min="0" max="59" step="1" value="0" inputmode="numeric">
+              </div>
+            </div>
+
+            <div id="timer-error" class="mb-2" aria-live="assertive"></div>
+
+            <div class="action-bar" style="margin-bottom: 0;">
+              <button type="button" class="btn btn--primary" id="timer-start">▶ スタート</button>
+              <button type="button" class="btn btn--secondary" id="timer-pause" disabled>⏸ 一時停止</button>
+              <button type="button" class="btn btn--secondary" id="timer-stop" disabled>⏹ リセット</button>
+              <button type="button" class="btn btn--secondary" id="timer-copy" data-action="copy-to-clipboard" data-target="timer-display">📋 表示をコピー</button>
+              <button type="button" class="btn btn--secondary" data-action="tool-reset">🔄 入力クリア</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="tool-sidebar" aria-label="使い方と補足">
+        <div class="card">
+          <div class="card__body">
+            <h2 class="tool-sidebar__title">📖 使い方</h2>
+            <ol class="tool-sidebar__list">
+              <li>時間・分・秒を入力するか、プリセットボタンで時間をセットします。</li>
+              <li>「スタート」でカウントダウンを開始します。</li>
+              <li>「一時停止」「再開」で計測を中断・再開できます。</li>
+              <li>時間になると画面表示と通知音でお知らせします。</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__body">
+            <h2 class="tool-sidebar__title">💡 補足</h2>
+<p class="tool-sidebar__note">
+              ・時間は最大99時間、分・秒は最大59まで入力できます。<br>
+              ・終了時刻との差を <code>Date.now()</code> で計算するため、タブが非アクティブになってもずれにくい方式です。<br>
+              ・終了時はWeb Audio APIによるビープ音とトースト通知でお知らせします（ブラウザや端末によっては音が鳴らない場合があります）。<br>
+              ・タブを閉じるとタイマーは停止します。バックグラウンドでの通知は行いません。<br>
+              ・ブラウザ内だけで動作し、外部に通信しません。
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- フッター（全ページ共通） -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="footer__title">MottoTools</div>
+          <div class="footer__subtitle">もっと便利に。もっと手軽に。</div>
+        </div>
+      </div>
+      <div class="footer__links">
+        <a href="../index.html" class="footer__link">ホーム</a>
+        <a href="../tools.html" class="footer__link">ツール一覧</a>
+        <a href="../categories.html" class="footer__link">カテゴリー</a>
+        <a href="../favorites.html" class="footer__link">お気に入り</a>
+        <a href="../recent.html" class="footer__link">最近使用</a>
+        <a href="../about.html" class="footer__link">サイトについて</a>
+        <a href="../privacy.html" class="footer__link">プライバシーポリシー</a>
+      </div>
+      <p class="footer__copyright">&copy; 2026 MottoTools. 無料で利用できる便利ツール集。</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/tool-common.js"></script>
+  <script>
+    (() => {
+      const ERROR_ID = "timer-error";
+      const displayEl = document.getElementById("timer-display");
+      const statusEl = document.getElementById("timer-status");
+      const hoursEl = document.getElementById("timer-hours");
+      const minutesEl = document.getElementById("timer-minutes");
+      const secondsEl = document.getElementById("timer-seconds");
+      const startBtn = document.getElementById("timer-start");
+      const pauseBtn = document.getElementById("timer-pause");
+      const stopBtn = document.getElementById("timer-stop");
+      const presetBtns = document.querySelectorAll("[data-preset-minutes]");
+
+      const originalTitle = document.title;
+
+      // idle / running / paused
+      let state = "idle";
+      let totalMs = 0;
+      let remainingMs = 0;
+      let deadline = 0;
+      let intervalId = null;
+      let audioCtx = null;
+
+      const pad2 = (n) => String(n).padStart(2, "0");
+
+      const formatSeconds = (totalSeconds) => {
+        const s = Math.max(0, Math.floor(totalSeconds));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const sec = s % 60;
+        return pad2(h) + ":" + pad2(m) + ":" + pad2(sec);
+      };
+
+      const setDisplayFromMs = (ms) => {
+        // 残り時間は切り上げ表示にして、0になるまでカウントダウンが続くようにする
+        const sec = Math.max(0, Math.ceil(ms / 1000));
+        displayEl.textContent = formatSeconds(sec);
+      };
+
+      const setInputsDisabled = (disabled) => {
+        hoursEl.disabled = disabled;
+        minutesEl.disabled = disabled;
+        secondsEl.disabled = disabled;
+        presetBtns.forEach((btn) => { btn.disabled = disabled; });
+      };
+
+      const setButtons = () => {
+        if (state === "idle") {
+          startBtn.disabled = false;
+          startBtn.textContent = "▶ スタート";
+          pauseBtn.disabled = true;
+          pauseBtn.textContent = "⏸ 一時停止";
+          stopBtn.disabled = true;
+          setInputsDisabled(false);
+        } else if (state === "running") {
+          startBtn.disabled = true;
+          startBtn.textContent = "計測中…";
+          pauseBtn.disabled = false;
+          pauseBtn.textContent = "⏸ 一時停止";
+          stopBtn.disabled = false;
+          setInputsDisabled(true);
+        } else {
+          startBtn.disabled = false;
+          startBtn.textContent = "▶ 再開";
+          pauseBtn.disabled = true;
+          pauseBtn.textContent = "⏸ 一時停止";
+          stopBtn.disabled = false;
+          setInputsDisabled(true);
+        }
+      };
+
+      const clearIntervalIfNeeded = () => {
+        if (intervalId !== null) {
+          clearInterval(intervalId);
+          intervalId = null;
+        }
+      };
+
+      const restoreTitle = () => {
+        if (document.title !== originalTitle) document.title = originalTitle;
+      };
+
+      const playBeep = () => {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const now = audioCtx.currentTime;
+          [0, 0.3, 0.6].forEach((offset) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = 880;
+            gain.gain.setValueAtTime(0.0001, now + offset);
+            gain.gain.exponentialRampToValueAtTime(0.2, now + offset + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.2);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + offset);
+            osc.stop(now + offset + 0.22);
+          });
+        } catch (err) {
+          // 音声再生が利用できない環境では通知音なしで続行する
+        }
+      };
+
+      const ensureAudio = () => {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+        } catch (err) {
+          // 無視
+        }
+      };
+
+      const finish = () => {
+        clearIntervalIfNeeded();
+        remainingMs = 0;
+        totalMs = 0;
+        state = "idle";
+        displayEl.textContent = "00:00:00";
+        statusEl.textContent = "タイマーが終了しました！";
+        restoreTitle();
+        setButtons();
+        playBeep();
+        MottoTools.showToast("タイマーが終了しました", "success");
+        try {
+          document.title = "⏰ タイマー終了 | MottoTools";
+        } catch (err) {
+          // 無視
+        }
+      };
+
+      const tick = () => {
+        if (state !== "running") return;
+        const remaining = deadline - Date.now();
+        if (remaining <= 0) {
+          finish();
+          return;
+        }
+        remainingMs = remaining;
+        setDisplayFromMs(remaining);
+      };
+
+      const readDurationMs = () => {
+        const parseField = (el, name, max) => {
+          const raw = el.value.trim();
+          if (raw === "") return 0;
+          const num = Number(raw);
+          if (!Number.isFinite(num) || !Number.isInteger(num)) {
+            throw new Error(name + "は整数で入力してください。");
+          }
+          if (num < 0) throw new Error(name + "は0以上で入力してください。");
+          if (num > max) throw new Error(name + "は" + max + "以下で入力してください。");
+          return num;
+        };
+        const h = parseField(hoursEl, "時間", 99);
+        const m = parseField(minutesEl, "分", 59);
+        const s = parseField(secondsEl, "秒", 59);
+        const totalSeconds = h * 3600 + m * 60 + s;
+        if (totalSeconds <= 0) {
+          throw new Error("時間を1秒以上に設定してください。");
+        }
+        return totalSeconds * 1000;
+      };
+
+      const startTimer = () => {
+        MottoTools.hideError(ERROR_ID);
+        restoreTitle();
+        if (state === "paused") {
+          // 再開
+          deadline = Date.now() + remainingMs;
+          state = "running";
+          setButtons();
+          statusEl.textContent = "カウントダウン中です…";
+          intervalId = setInterval(tick, 100);
+          return;
+        }
+        let ms;
+        try {
+          ms = readDurationMs();
+        } catch (err) {
+          MottoTools.showError(ERROR_ID, err.message);
+          return;
+        }
+        ensureAudio();
+        totalMs = ms;
+        remainingMs = ms;
+        deadline = Date.now() + ms;
+        state = "running";
+        setButtons();
+        setDisplayFromMs(remainingMs);
+        statusEl.textContent = "カウントダウン中です…";
+        intervalId = setInterval(tick, 100);
+      };
+
+      const pauseTimer = () => {
+        if (state !== "running") return;
+        clearIntervalIfNeeded();
+        remainingMs = Math.max(0, deadline - Date.now());
+        state = "paused";
+        setDisplayFromMs(remainingMs);
+        setButtons();
+        statusEl.textContent = "一時停止中です。「再開」で続きから計測します。";
+      };
+
+      const stopTimer = (message) => {
+        clearIntervalIfNeeded();
+        restoreTitle();
+        state = "idle";
+        if (totalMs > 0) {
+          remainingMs = totalMs;
+          setDisplayFromMs(totalMs);
+        } else {
+          remainingMs = 0;
+          displayEl.textContent = "00:00:00";
+        }
+        setButtons();
+        statusEl.textContent = message || "停止しました。「スタート」で最初からやり直せます。";
+      };
+
+      startBtn.addEventListener("click", startTimer);
+      pauseBtn.addEventListener("click", pauseTimer);
+      stopBtn.addEventListener("click", () => {
+        MottoTools.hideError(ERROR_ID);
+        stopTimer();
+      });
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (state !== "idle") {
+            // 動作中のプリセット変更は停止してからセットする
+            clearIntervalIfNeeded();
+            state = "idle";
+            totalMs = 0;
+            remainingMs = 0;
+            restoreTitle();
+            setButtons();
+          }
+          MottoTools.hideError(ERROR_ID);
+          const minutes = Number(btn.getAttribute("data-preset-minutes")) || 0;
+          hoursEl.value = "0";
+          minutesEl.value = String(minutes);
+          secondsEl.value = "0";
+          totalMs = minutes * 60 * 1000;
+          remainingMs = totalMs;
+          setDisplayFromMs(remainingMs);
+          statusEl.textContent = "プリセット（" + minutes + "分）をセットしました。「スタート」で開始します。";
+          setButtons();
+        });
+      });
+
+      [hoursEl, minutesEl, secondsEl].forEach((el) => {
+        el.addEventListener("input", () => {
+          if (state !== "idle") return;
+          MottoTools.hideError(ERROR_ID);
+          try {
+            const raw = el.value.trim();
+            const num = raw === "" ? 0 : Number(raw);
+            if (!Number.isFinite(num) || num < 0) {
+              displayEl.textContent = "00:00:00";
+              return;
+            }
+            const h = Math.floor(Number(hoursEl.value) || 0);
+            const m = Math.floor(Number(minutesEl.value) || 0);
+            const s = Math.floor(Number(secondsEl.value) || 0);
+            const total = Math.max(0, h * 3600 + m * 60 + s);
+            totalMs = total * 1000;
+            remainingMs = totalMs;
+            setDisplayFromMs(remainingMs);
+            statusEl.textContent = "時間をセットしました。「スタート」で開始します。";
+          } catch (err) {
+            displayEl.textContent = "00:00:00";
+          }
+        });
+      });
+
+      MottoToolPage.setup({
+        onReady: () => {
+          state = "idle";
+          totalMs = 0;
+          remainingMs = 0;
+          displayEl.textContent = "00:00:00";
+          setButtons();
+        },
+        onReset: () => {
+          clearIntervalIfNeeded();
+          restoreTitle();
+          state = "idle";
+          totalMs = 0;
+          remainingMs = 0;
+          hoursEl.value = "0";
+          minutesEl.value = "0";
+          secondsEl.value = "0";
+          displayEl.textContent = "00:00:00";
+          statusEl.textContent = "時間をセットしてスタートしてください。";
+          setButtons();
+          MottoTools.hideError(ERROR_ID);
+          hoursEl.focus();
+        },
+      });
+    })();
+  </script>
+</body>
+</html>

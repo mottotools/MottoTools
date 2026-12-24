@@ -1,0 +1,66 @@
+{
+  "version": "1.0.0",
+  "description": "MottoTools ミッション定義",
+  "missions": [
+    {
+      "id": "mission_play_today",
+      "name": "今日のプレイ",
+      "description": "今日、どのゲームでも1回プレイしよう",
+      "type": "daily",
+      "icon": "📅",
+      "condition": { "type": "daily_play", "threshold": 1 },
+      "reward": 30,
+      "category": "daily"
+    },
+    {
+      "id": "mission_snake_play",
+      "name": "ヘビゲームプレイ",
+      "description": "ヘビゲームを1回プレイしよう",
+      "type": "normal",
+      "icon": "🐍",
+      "condition": { "type": "play_count", "gameId": "snake-game", "threshold": 1 },
+      "reward": 50,
+      "category": "game"
+    },
+    {
+      "id": "mission_snake_clear",
+      "name": "ヘビゲームクリア",
+      "description": "ヘビゲームを1回クリアしよう",
+      "type": "normal",
+      "icon": "🏆",
+      "condition": { "type": "clear_count", "gameId": "snake-game", "threshold": 1 },
+      "reward": 100,
+      "category": "game"
+    },
+    {
+      "id": "mission_earn_500",
+      "name": "ポイント稼ぎ",
+      "description": "累計500ポイントを獲得しよう",
+      "type": "normal",
+      "icon": "💎",
+      "condition": { "type": "earn_points", "threshold": 500 },
+      "reward": 100,
+      "category": "points"
+    },
+    {
+      "id": "mission_shop_visit",
+      "name": "ショップ訪問",
+      "description": "ショップページを1回訪問しよう",
+      "type": "daily",
+      "icon": "🛒",
+      "condition": { "type": "visit_shop", "threshold": 1 },
+      "reward": 20,
+      "category": "daily"
+    },
+    {
+      "id": "mission_inventory_check",
+      "name": "インベントリ確認",
+      "description": "インベントリページを1回訪問しよう",
+      "type": "daily",
+      "icon": "🎒",
+      "condition": { "type": "visit_inventory", "threshold": 1 },
+      "reward": 20,
+      "category": "daily"
+    }
+  ]
+}
