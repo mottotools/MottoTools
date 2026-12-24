@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSV・TSVビューアー | MottoTools</title>
+  <meta name="description" content="CSV・TSVファイルを読み込み、表形式で表示・編集・保存します。">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232563eb' rx='8'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='20' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#ffffff">
+</head>
+<body data-tool-id="csv-viewer">
+
+  <header class="header">
+    <div class="header__inner">
+      <a href="../index.html" class="header__brand" aria-label="MottoTools ホーム">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="header__title">MottoTools</div>
+          <div class="header__tagline">もっと便利に。もっと手軽に。</div>
+        </div>
+      </a>
+      <nav class="nav" aria-label="メインナビゲーション">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__link">🏠 ホーム</a>
+      <a href="../tools.html" class="nav__link">📋 ツール一覧</a>
+      <a href="../categories.html" class="nav__link">📂 カテゴリー</a>
+      <a href="../favorites.html" class="nav__link">❤️ お気に入り</a>
+      <a href="../recent.html" class="nav__link">⏱️ 最近使用</a>
+      <a href="../about.html" class="nav__link">ℹ️ サイトについて</a>
+      <a href="../privacy.html" class="nav__link">🛡️ プライバシーポリシー</a>
+    </div>
+  </nav>
+      <div class="header__actions">
+        <button type="button" class="btn--favorite tool-header__favorite" id="tool-favorite" data-action="toggle-favorite" data-tool-id="csv-viewer" aria-label="お気に入りに追加" title="お気に入りに追加" aria-pressed="false"></button>
+        <button class="header__theme-toggle" data-action="toggle-theme" aria-label="テーマを切り替え">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 1 21 12.79"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="tool-section">
+      <h1 class="tool-title">CSV・TSVビューアー</h1>
+      <p class="tool-description">CSV・TSVファイルを読み込み、表形式で表示・編集・保存できます。</p>
+
+      <div class="tool-form">
+        <div class="form-group">
+          <label for="file-input" class="form-label">ファイルを選択</label>
+          <input type="file" id="file-input" class="form-input" accept=".csv,.tsv,.txt">
+          <p style="font-size:0.8rem;color:var(--color-text-muted);margin-top:0.5rem;">対応形式: CSV, TSV, TXT（最大 5MB）</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">区切り文字</label>
+          <div class="form-row">
+            <select id="delimiter" class="form-select">
+              <option value=",">カンマ（CSV）</option>
+              <option value="\t">タブ（TSV）</option>
+              <option value=";">セミコロン</option>
+            </select>
+            <label class="form-checkbox">
+              <input type="checkbox" id="has-header" checked> 1行目をヘッダーとして扱う
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="text-input" class="form-label">またはテキストを貼り付け</label>
+          <textarea id="text-input" class="form-textarea" rows="6" placeholder="CSV/TSVデータを貼り付けてください"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button id="load-btn" class="btn btn--primary">表示</button>
+          <button id="add-row-btn" class="btn btn--secondary">行を追加</button>
+          <button id="add-col-btn" class="btn btn--secondary">列を追加</button>
+          <button data-action="tool-reset" class="btn btn--secondary">リセット</button>
+        </div>
+      </div>
+
+      <div class="tool-result" id="result-section" style="display:none;">
+        <h2 class="result-title">表表示</h2>
+        <div id="table-container" style="overflow-x:auto;margin-bottom:1rem;"></div>
+        <div class="form-actions">
+          <button id="save-csv-btn" class="btn btn--secondary">CSVで保存</button>
+          <button id="save-tsv-btn" class="btn btn--secondary">TSVで保存</button>
+          <button id="copy-btn" class="btn btn--secondary">コピー</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logo" aria-hidden="true">M</span>
+        <div class="footer__text">
+          <div class="footer__title">MottoTools</div>
+          <div class="footer__tagline">もっと便利に。もっと手軽に。</div>
+        </div>
+      </div>
+      <nav class="footer__nav">
+        <a href="../index.html">ホーム</a>
+        <a href="../tools.html">ツール一覧</a>
+        <a href="../categories.html">カテゴリー</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">プライバシーポリシー</a>
+      </nav>
+      <div class="footer__note">無料・サーバーレス・ローカル保存。個人情報は外部に送信しません。</div>
+      <div class="footer__copyright">&copy; 2026 MottoTools</div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/tool-common.js"></script>
+  <script>
+    (() => {
+      const fileInput = document.getElementById("file-input");
+      const delimiterEl = document.getElementById("delimiter");
+      const hasHeaderEl = document.getElementById("has-header");
+      const textInput = document.getElementById("text-input");
+      const loadBtn = document.getElementById("load-btn");
+      const addRowBtn = document.getElementById("add-row-btn");
+      const addColBtn = document.getElementById("add-col-btn");
+      const resultSection = document.getElementById("result-section");
+      const tableContainer = document.getElementById("table-container");
+      const saveCsvBtn = document.getElementById("save-csv-btn");
+      const saveTsvBtn = document.getElementById("save-tsv-btn");
+      const copyBtn = document.getElementById("copy-btn");
+
+      let data = []; // 2D array
+      let hasHeader = true;
+
+      function parseCSV(text, delim) {
+        const rows = [];
+        const lines = text.split(/\r?\n/);
+        for (const line of lines) {
+          if (line.trim() === "") continue;
+          const cells = [];
+          let current = "";
+          let inQuotes = false;
+          for (let i = 0; i < line.length; i++) {
+            const ch = line[i];
+            if (ch === '"') {
+              inQuotes = !inQuotes;
+            } else if (ch === delim && !inQuotes) {
+              cells.push(current);
+              current = "";
+            } else {
+              current += ch;
+            }
+          }
+          cells.push(current);
+          rows.push(cells);
+        }
+        return rows;
+      }
+
+      function renderTable() {
+        if (data.length === 0) {
+          tableContainer.innerHTML = "<p style='color:var(--color-text-muted);'>データがありません。</p>";
+          return;
+        }
+        const table = document.createElement("table");
+        table.style.cssText = "width:100%;border-collapse:collapse;font-size:0.9rem;";
+
+        data.forEach((row, ri) => {
+          const tr = document.createElement("tr");
+          row.forEach((cell, ci) => {
+            const td = document.createElement(ri === 0 && hasHeader ? "th" : "td");
+            td.style.cssText = "border:1px solid var(--color-border);padding:0.5rem;";
+            if (ri === 0 && hasHeader) {
+              td.style.background = "var(--color-bg-tertiary)";
+              td.style.fontWeight = "600";
+            }
+            const input = document.createElement("input");
+            input.type = "text";
+            input.value = cell;
+            input.style.cssText = "width:100%;border:none;background:transparent;color:var(--color-text);font-size:inherit;";
+            input.addEventListener("change", () => {
+              data[ri][ci] = input.value;
+            });
+            td.appendChild(input);
+            tr.appendChild(td);
+          });
+          // 削除ボタン
+          const delTd = document.createElement("td");
+          delTd.style.cssText = "border:1px solid var(--color-border);padding:0.25rem;text-align:center;";
+          const delBtn = document.createElement("button");
+          delBtn.textContent = "×";
+          delBtn.style.cssText = "background:none;border:none;color:var(--color-error);cursor:pointer;font-size:1.2rem;";
+          delBtn.addEventListener("click", () => {
+            data.splice(ri, 1);
+            renderTable();
+          });
+          delTd.appendChild(delBtn);
+          tr.appendChild(delTd);
+          table.appendChild(tr);
+        });
+
+        tableContainer.innerHTML = "";
+        tableContainer.appendChild(table);
+        resultSection.style.display = "block";
+      }
+
+      function toCSV(delim) {
+        return data.map((row) => {
+          return row.map((cell) => {
+            if (cell.includes(delim) || cell.includes('"') || cell.includes("\n")) {
+              return '"' + cell.replace(/"/g, '""') + '"';
+            }
+            return cell;
+          }).join(delim);
+        }).join("\n");
+      }
+
+      loadBtn.addEventListener("click", () => {
+        const text = textInput.value.trim();
+        const delim = delimiterEl.value === "\\t" ? "\t" : delimiterEl.value;
+        hasHeader = hasHeaderEl.checked;
+
+        if (text) {
+          data = parseCSV(text, delim);
+        } else if (fileInput.files.length > 0) {
+          const file = fileInput.files[0];
+          if (file.size > 5 * 1024 * 1024) {
+            MottoTools.showToast("ファイルサイズが5MBを超えています", "error");
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            data = parseCSV(e.target.result, delim);
+            renderTable();
+          };
+          reader.readAsText(file);
+          return;
+        } else {
+          MottoTools.showToast("データを入力またはファイルを選択してください", "error");
+          return;
+        }
+        renderTable();
+      });
+
+      fileInput.addEventListener("change", () => {
+        if (fileInput.files.length > 0) {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            textInput.value = e.target.result;
+          };
+          reader.readAsText(fileInput.files[0]);
+        }
+      });
+
+      addRowBtn.addEventListener("click", () => {
+        if (data.length === 0) {
+          data = [[]];
+        } else {
+          const colCount = data[0].length;
+          data.push(new Array(colCount).fill(""));
+        }
+        renderTable();
+      });
+
+      addColBtn.addEventListener("click", () => {
+        if (data.length === 0) {
+          data = [[""]];
+        } else {
+          data.forEach((row) => row.push(""));
+        }
+        renderTable();
+      });
+
+      saveCsvBtn.addEventListener("click", () => {
+        const csv = toCSV(",");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "data.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      saveTsvBtn.addEventListener("click", () => {
+        const tsv = toCSV("\t");
+        const blob = new Blob([tsv], { type: "text/tab-separated-values;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "data.tsv";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(toCSV(delimiterEl.value === "\\t" ? "\t" : delimiterEl.value));
+          MottoTools.showToast("コピーしました", "success");
+        } catch (e) {
+          MottoTools.showToast("コピーに失敗しました", "error");
+        }
+      });
+
+      MottoToolPage.setup({
+        onReady: () => {},
+        onReset: () => {
+          data = [];
+          textInput.value = "";
+          fileInput.value = "";
+          tableContainer.innerHTML = "";
+          resultSection.style.display = "none";
+        },
+      });
+    })();
+  </script>
+</body>
+</html>

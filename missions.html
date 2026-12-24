@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ミッション | MottoTools - もっと便利に。もっと手軽に。</title>
+  <meta name="description" content="MottoTools ミッション。日替わりミッションや通常ミッションを達成して報酬を獲得しよう。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232563eb' rx='8'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='20' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#ffffff">
+
+  <style>
+    /* ============================================================
+       ヘッダーポイント表示（共通）
+       ============================================================ */
+    .header__points {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-text);
+      padding: 0.3rem 0.7rem;
+      background: var(--color-bg-tertiary);
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .header__points-icon {
+      font-size: 1rem;
+    }
+
+    .header__points-value {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ============================================================
+       ミッション独自スタイル
+       ============================================================ */
+    .mis-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      background: var(--color-bg-secondary);
+      border-bottom: 1px solid var(--color-border);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .mis-stats {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .mis-stat {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--color-text-secondary);
+    }
+
+    .mis-stat--highlight {
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+
+    .mis-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .mis-card {
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .mis-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--color-card-shadow);
+    }
+
+    .mis-card--daily {
+      border-left: 4px solid var(--color-primary);
+    }
+
+    .mis-card--normal {
+      border-left: 4px solid var(--color-success);
+    }
+
+    .mis-card__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .mis-card__icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .mis-card__type {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .mis-type--daily {
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+      border: 1px solid var(--color-primary);
+    }
+
+    .mis-type--normal {
+      background: var(--color-success-bg);
+      color: var(--color-success-text);
+      border: 1px solid var(--color-success-border);
+    }
+
+    .mis-card__name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin: 0.25rem 0 0.5rem;
+      line-height: 1.3;
+    }
+
+    .mis-card__desc {
+      color: var(--color-text-secondary);
+      font-size: 0.85rem;
+      margin: 0 0 1rem;
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .mis-progress {
+      margin-bottom: 1rem;
+    }
+
+    .mis-progress-bar {
+      height: 8px;
+      background: var(--color-bg-tertiary);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 0.4rem;
+    }
+
+    .mis-progress-fill {
+      height: 100%;
+      background: var(--color-primary);
+      border-radius: 4px;
+      transition: width 0.3s;
+    }
+
+    .mis-progress-text {
+      font-size: 0.8rem;
+      color: var(--color-text-secondary);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .mis-card__reward {
+      font-weight: 700;
+      color: var(--color-warning);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 1rem;
+    }
+
+    .mis-card__actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn--claim {
+      flex: 1;
+      padding: 0.6rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--color-primary);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn--claim:hover:not(:disabled) {
+      background: var(--color-primary-hover);
+    }
+
+    .btn--claim:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .mis-status {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+
+    .mis-status--completed {
+      background: var(--color-success-bg);
+      color: var(--color-success-text);
+      border: 1px solid var(--color-success-border);
+    }
+
+    .mis-status--inprogress {
+      background: var(--color-info-bg);
+      color: var(--color-info-text);
+      border: 1px solid var(--color-info-border);
+    }
+
+    .mis-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--color-text-secondary);
+    }
+
+    /* レスポンシブ */
+    @media (max-width: 640px) {
+      .mis-header-bar {
+        padding: 1rem;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .mis-grid {
+        grid-template-columns: 1fr;
+        padding: 1.5rem 1rem 2rem;
+      }
+
+      .mis-card__actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="index.html" class="header__brand" aria-label="MottoTools ホーム">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="header__title">MottoTools</div>
+          <div class="header__tagline">もっと便利に。もっと手軽に。</div>
+        </div>
+      </a>
+
+      <nav class="header__nav">
+        <a href="index.html" class="header__nav__link">ホーム</a>
+        <a href="tools.html" class="header__nav__link">ツール一覧</a>
+        <a href="categories.html" class="header__nav__link">カテゴリー</a>
+        <a href="games.html" class="header__nav__link">ゲームセンター</a>
+        <a href="shop.html" class="header__nav__link">ショップ</a>
+        <a href="inventory.html" class="header__nav__link">インベントリ</a>
+        <a href="achievements.html" class="header__nav__link">実績</a>
+        <a href="missions.html" class="header__nav__link header__nav__link--active">ミッション</a>
+        <a href="favorites.html" class="header__nav__link">お気に入り</a>
+        <a href="recent.html" class="header__nav__link">最近使用</a>
+      </nav>
+
+      <div class="header__actions">
+        <div class="header__points" id="header-points">
+          <span class="header__points-icon" aria-hidden="true">💎</span>
+          <span id="header-points-value">0</span> pt
+        </div>
+        <button id="tool-theme-toggle" class="header__theme-toggle" data-action="toggle-theme" aria-label="テーマを切り替え">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 1 21 12.79"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ミッションヘッダー -->
+  <div class="mis-header-bar">
+    <div>
+      <h1 style="margin:0;font-size:1.5rem;font-weight:700;color:var(--color-text);">📋 ミッション</h1>
+      <p style="margin:0.25rem 0 0;color:var(--color-text-secondary);font-size:0.9rem;">ミッションを達成して報酬を獲得しよう</p>
+    </div>
+    <div class="mis-stats">
+      <div class="mis-stat">達成: <span class="mis-stat--highlight" id="mis-completed-num">0</span></div>
+      <div class="mis-stat">総数: <span id="mis-total-num">0</span></div>
+    </div>
+  </div>
+
+  <!-- メインコンテンツ -->
+  <main class="main">
+    <section>
+      <div class="mis-grid" id="mis-grid">
+        <!-- ミッションカードは JavaScript で動的生成 -->
+      </div>
+    </section>
+  </main>
+
+  <!-- フッター -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logo" aria-hidden="true">M</span>
+        <div class="footer__text">
+          <div class="footer__title">MottoTools</div>
+          <div class="footer__tagline">もっと便利に。もっと手軽に。</div>
+        </div>
+      </div>
+      <nav class="footer__nav">
+        <a href="index.html">ホーム</a>
+        <a href="tools.html">ツール一覧</a>
+        <a href="categories.html">カテゴリー</a>
+        <a href="games.html">ゲームセンター</a>
+        <a href="shop.html">ショップ</a>
+        <a href="inventory.html">インベントリ</a>
+        <a href="achievements.html">実績</a>
+        <a href="missions.html">ミッション</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+      </nav>
+      <div class="footer__note">
+        無料・サーバーレス・ローカル保存。個人情報は外部に送信しません。
+      </div>
+      <div class="footer__copyright">
+        &copy; 2026 MottoTools
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/game-common.js"></script>
+  <script>
+    (() => {
+      MottoGame.initialize();
+
+      const grid = document.getElementById("mis-grid");
+      const completedNumEl = document.getElementById("mis-completed-num");
+      const totalNumEl = document.getElementById("mis-total-num");
+
+      let missions = [];
+
+      // 今日の日付文字列 (YYYY-MM-DD)
+      function todayStr() {
+        const d = new Date();
+        return d.toISOString().slice(0, 10);
+      }
+
+      // 日替わりミッションのリセット処理
+      function resetDailyMissionsIfNeeded() {
+        const allMissions = MottoGame.getMissions();
+        let changed = false;
+        const today = todayStr();
+
+        missions.forEach((m) => {
+          if (m.type !== "daily") return;
+          const current = allMissions[m.id] || { progress: 0, completed: false, claimed: false };
+          if (current.lastResetDate !== today) {
+            current.progress = 0;
+            current.completed = false;
+            current.claimed = false;
+            current.lastResetDate = today;
+            changed = true;
+          }
+        });
+
+        if (changed) {
+          MottoGame.saveAllData(MottoGame.getAllData());
+        }
+      }
+
+      async function loadData() {
+        try {
+          const res = await fetch("data/missions.json");
+          if (!res.ok) throw new Error("missions.json の読み込みに失敗");
+          const data = await res.json();
+          missions = data.missions || [];
+        } catch (e) {
+          console.error("[Missions] loadData failed:", e);
+          missions = [];
+        }
+      }
+
+      function formatProgress(current, threshold) {
+        return `${current} / ${threshold}`;
+      }
+
+      function renderMission(mission) {
+        const allProgress = MottoGame.getMissions();
+        const current = allProgress[mission.id] || { progress: 0, completed: false, claimed: false, lastResetDate: todayStr() };
+
+        // 進行状況の正規化（claimed が undefined の場合は false）
+        if (current.claimed === undefined) current.claimed = false;
+
+        const pct = Math.min(100, Math.floor((current.progress / mission.condition.threshold) * 100));
+        const completed = current.progress >= mission.condition.threshold;
+        const canClaim = completed && !current.claimed;
+
+        const card = document.createElement("article");
+        card.className = `mis-card mis-card--${mission.type}`;
+
+        const rewardText = `+${mission.reward}pt`;
+
+        card.innerHTML = `
+          <div class="mis-card__header">
+            <span class="mis-card__icon">${mission.icon}</span>
+            <span class="mis-card__type mis-type--${mission.type}">${mission.type === "daily" ? "日替わり" : "通常"}</span>
+          </div>
+          <h3 class="mis-card__name">${MottoTools.escapeHtml(mission.name)}</h3>
+          <p class="mis-card__desc">${MottoTools.escapeHtml(mission.description)}</p>
+          <div class="mis-progress">
+            <div class="mis-progress-bar">
+              <div class="mis-progress-fill" style="width: ${pct}%"></div>
+            </div>
+            <div class="mis-progress-text">
+              <span>${formatProgress(current.progress, mission.condition.threshold)}</span>
+              <span class="mis-card__reward">${rewardText}</span>
+            </div>
+          </div>
+          <div class="mis-status ${completed ? "mis-status--completed" : "mis-status--inprogress"}">
+            ${completed ? (current.claimed ? "受取済み" : "達成・受取可能") : "進行中"}
+          </div>
+          <div class="mis-card__actions">
+            <button class="btn--claim" ${completed && !current.claimed ? "" : "disabled"}
+              data-mission-id="${MottoTools.escapeHtml(mission.id)}">
+              ${current.claimed ? "受取済み" : completed ? "受取" : "―"}
+            </button>
+          </div>
+        `;
+
+        const btn = card.querySelector(".btn--claim");
+        if (completed && !current.claimed) {
+          btn.addEventListener("click", () => claimReward(mission.id, mission.reward));
+        }
+
+        grid.appendChild(card);
+      }
+
+      function claimReward(missionId, reward) {
+        // 二重報酬防止：claimed フラグをチェック
+        const allProgress = MottoGame.getMissions();
+        const current = allProgress[missionId];
+        if (!current || current.claimed) return;
+
+        // 達成済みか再チェック
+        if (current.progress < (missions.find((m) => m.id === missionId)?.condition?.threshold || 0)) return;
+
+        // ポイント付与
+        const result = MottoGame.addPoints(reward, `ミッション達成報酬: ${missionId}`);
+        if (result.success) {
+          // claimed フラグを立てる
+          current.claimed = true;
+          MottoGame.saveAllData(MottoGame.getAllData());
+          // ミッション完了フラグも立てる
+          MottoGame.completeMission(missionId);
+          showToast(`ミッション報酬 ${reward}pt を獲得！`, "success");
+          updateHeaderPoints();
+          renderMissions();
+        } else {
+          showToast("報酬の受取に失敗しました", "error");
+        }
+      }
+
+      function showToast(message, type = "info") {
+        if (typeof MottoTools.showToast === "function") {
+          MottoTools.showToast(message, type);
+        } else {
+          const toast = document.createElement("div");
+          toast.textContent = message;
+          toast.style.cssText = "position:fixed;top:20px;left:50%;transform:translateX(-50%);padding:0.75rem 1.5rem;background:var(--color-primary);color:#fff;border-radius:8px;z-index:2000;font-size:0.9rem;";
+          document.body.appendChild(toast);
+          setTimeout(() => toast.remove(), 2500);
+        }
+      }
+
+      function renderMissions() {
+        grid.innerHTML = "";
+
+        if (!missions || missions.length === 0) {
+          grid.innerHTML = `<div class="mis-empty"><p>ミッションはありません。</p></div>`;
+          totalNumEl.textContent = "0";
+          completedNumEl.textContent = "0";
+          return;
+        }
+
+        resetDailyMissionsIfNeeded();
+
+        let completedCount = 0;
+        missions.forEach((m) => {
+          const allProgress = MottoGame.getMissions();
+          const current = allProgress[m.id] || { progress: 0, completed: false, claimed: false };
+          if (current.progress >= m.condition.threshold && !current.claimed) {
+            // 達成・未受取は「未完了」として扱う（受取待ち）
+          } else if (current.progress >= m.condition.threshold && current.claimed) {
+            completedCount++;
+          }
+          renderMission(m);
+        });
+
+        totalNumEl.textContent = missions.length;
+        completedNumEl.textContent = completedCount;
+      }
+
+      // ヘッダーポイント表示更新
+      function updateHeaderPoints() {
+        const el = document.getElementById("header-points-value");
+        if (el) el.textContent = MottoGame.getPoints().total.toLocaleString();
+      }
+
+      // 初期化
+      loadData().then(() => {
+        MottoGame.initialize();
+        updateHeaderPoints();
+        renderMissions();
+      }).catch((e) => {
+        console.error("[Missions] init failed:", e);
+        grid.innerHTML = `<div class="mis-empty"><p>ミッションデータの読み込みに失敗しました。</p></div>`;
+      });
+    })();
+  </script>
+</body>
+</html>
