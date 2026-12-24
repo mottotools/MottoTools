@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ゲームセンター | MottoTools - もっと便利に。もっと手軽に。</title>
+  <meta name="description" content="MottoTools ゲームセンター。スネークゲーム、マインスイーパー、パズルなど、無料で遊べるブラウザゲームをカテゴリー別に探せます。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232563eb' rx='8'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='20' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- ゲームセンター独自スタイル（style.css は変更しない） -->
+  <style>
+    /* ============================================================
+       ヘッダーポイント表示（共通）
+       ============================================================ */
+    .header__points {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-text);
+      padding: 0.3rem 0.7rem;
+      background: var(--color-bg-tertiary);
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .header__points-icon {
+      font-size: 1rem;
+    }
+
+    .header__points-value {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ============================================================
+       ゲームセンター独自スタイル
+       ============================================================ */
+
+    .games-hero {
+      padding: 2rem 1rem;
+      background: var(--color-bg-secondary);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .games-hero__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .games-hero__title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin: 0 0 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .games-hero__subtitle {
+      color: var(--color-text-secondary);
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .games-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .game-card {
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--color-card-shadow);
+      border-color: var(--color-primary);
+    }
+
+    .game-card--new::after {
+      content: "NEW";
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--color-success);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    .game-card__thumbnail {
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 1rem;
+      line-height: 1;
+    }
+
+    .game-card__title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin: 0 0 0.5rem;
+      line-height: 1.4;
+    }
+
+    .game-card__description {
+      color: var(--color-text-secondary);
+      font-size: 0.9rem;
+      margin: 0 0 1rem;
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .game-card__meta {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .game-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+      background: var(--color-bg-tertiary);
+      white-space: nowrap;
+    }
+
+    .game-badge--difficulty {
+      border-color: var(--color-warning);
+      color: var(--color-warning);
+      background: #fef3c7;
+    }
+
+    .game-card__actions {
+      margin-top: auto;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn--play {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--color-primary);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      text-align: center;
+    }
+
+    .btn--play:hover {
+      background: var(--color-primary-hover);
+    }
+
+    .btn--play:active {
+      transform: scale(0.97);
+    }
+
+    .btn--play:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .game-card__points {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    .games-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--color-text-secondary);
+    }
+
+    /* レスポンシブ */
+    @media (max-width: 640px) {
+      .games-grid {
+        grid-template-columns: 1fr;
+        padding: 1.5rem 1rem 2rem;
+      }
+
+      .games-hero {
+        padding: 1.5rem 1rem;
+      }
+
+      .games-hero__title {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* ダークモード対応 */
+    [data-theme="dark"] .games-hero {
+      background: var(--color-bg-secondary);
+      border-bottom-color: var(--color-border);
+    }
+
+    [data-theme="dark"] .game-card {
+      background: var(--color-card-bg);
+      border-color: var(--color-border);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー（全ページ共通） -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="index.html" class="header__brand" aria-label="MottoTools ホーム">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="header__title">MottoTools</div>
+          <div class="header__tagline">もっと便利に。もっと手軽に。</div>
+        </div>
+      </a>
+
+      <nav class="header__nav">
+        <a href="index.html" class="header__nav__link">ホーム</a>
+        <a href="tools.html" class="header__nav__link">ツール一覧</a>
+        <a href="categories.html" class="header__nav__link">カテゴリー</a>
+        <a href="games.html" class="header__nav__link header__nav__link--active">ゲームセンター</a>
+        <a href="shop.html" class="header__nav__link">ショップ</a>
+        <a href="inventory.html" class="header__nav__link">インベントリ</a>
+        <a href="achievements.html" class="header__nav__link">実績</a>
+        <a href="missions.html" class="header__nav__link">ミッション</a>
+        <a href="favorites.html" class="header__nav__link">お気に入り</a>
+        <a href="recent.html" class="header__nav__link">最近使用</a>
+      </nav>
+
+      <div class="header__actions">
+        <div class="header__points" id="header-points">
+          <span class="header__points-icon" aria-hidden="true">💎</span>
+          <span id="header-points-value">0</span> pt
+        </div>
+        <button id="tool-theme-toggle" class="header__theme-toggle" data-action="toggle-theme" aria-label="テーマを切り替え">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 1 21 12.79"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="main">
+    <section class="games-hero">
+      <div class="games-hero__inner">
+        <h1 class="games-hero__title">🎮 ゲームセンター</h1>
+        <p class="games-hero__subtitle">無料で遊べるブラウザゲーム。ポイントを獲得してショップやインベントリを楽しもう。</p>
+      </div>
+    </section>
+
+    <section class="games-section">
+      <div class="games-grid" id="games-grid">
+        <!-- ゲームカードは JavaScript で動的に生成 -->
+      </div>
+    </section>
+  </main>
+
+  <!-- フッター（全ページ共通） -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logo" aria-hidden="true">M</span>
+        <div class="footer__text">
+          <div class="footer__title">MottoTools</div>
+          <div class="footer__tagline">もっと便利に。もっと手軽に。</div>
+        </div>
+      </div>
+      <nav class="footer__nav">
+        <a href="index.html">ホーム</a>
+        <a href="tools.html">ツール一覧</a>
+        <a href="categories.html">カテゴリー</a>
+        <a href="games.html">ゲームセンター</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+      </nav>
+      <div class="footer__note">
+        無料・サーバーレス・ローカル保存。個人情報は外部に送信しません。
+      </div>
+      <div class="footer__copyright">
+        &copy; 2026 MottoTools
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/game-common.js"></script>
+  <script>
+    (() => {
+      // ゲームセンター用：共通ゲームシステムを初期化
+      MottoGame.initialize();
+
+      // ヘッダーポイント表示更新
+      function updateHeaderPoints() {
+        const el = document.getElementById("header-points-value");
+        if (el) el.textContent = MottoGame.getPoints().total.toLocaleString();
+      }
+      updateHeaderPoints();
+
+      const grid = document.getElementById("games-grid");
+
+      // ゲームデータを読み込む（data/games.json）
+      async function loadGames() {
+        try {
+          const res = await fetch("data/games.json");
+          if (!res.ok) throw new Error("games.json の読み込みに失敗");
+          const data = await res.json();
+          return data.games || [];
+        } catch (e) {
+          console.error("[GameCenter] loadGames failed:", e);
+          return [];
+        }
+      }
+
+      // ゲームカードを描画
+      function renderGames(games) {
+        grid.innerHTML = "";
+
+        if (!games || games.length === 0) {
+          grid.innerHTML = `
+            <div class="games-empty">
+              <p>現在、公開中のゲームはありません。</p>
+            </div>
+          `;
+          return;
+        }
+
+        games.forEach((game) => {
+          if (!game.available) return;
+
+          const card = document.createElement("article");
+          card.className = "game-card";
+          if (game.addedAt) {
+            card.classList.add("game-card--new");
+          }
+
+          // プレイ回数・ベストスコアを共通システムから取得
+          const progress = MottoGame.getGameProgress(game.id);
+          const plays = progress ? progress.plays : 0;
+          const bestScore = progress ? progress.bestScore : 0;
+
+          card.innerHTML = `
+            <div class="game-card__thumbnail" aria-hidden="true">${game.icon || "🎮"}</div>
+            <h2 class="game-card__title">${MottoTools.escapeHtml(game.title)}</h2>
+            <p class="game-card__description">${MottoTools.escapeHtml(game.description)}</p>
+            <div class="game-card__meta">
+              <span class="game-badge">${MottoTools.escapeHtml(game.genre)}</span>
+              <span class="game-badge game-badge--difficulty">${MottoTools.escapeHtml(game.difficulty)}</span>
+              ${game.points ? `<span class="game-card__points">+${game.points}pt</span>` : ""}
+            </div>
+            <div class="game-card__actions">
+              <button class="btn--play" data-game-id="${MottoTools.escapeHtml(game.id)}" data-game-file="${MottoTools.escapeHtml(game.file)}">
+                プレイする
+              </button>
+            </div>
+            ${plays > 0 || bestScore > 0 ? `
+              <div class="game-card__meta" style="margin-top: auto; font-size: 0.8rem; color: var(--color-text-muted); justify-content: space-between;">
+                <span>プレイ: ${plays}回</span>
+                ${bestScore > 0 ? `<span>ベスト: ${bestScore}</span>` : ""}
+              </div>
+            ` : ""}
+          `;
+
+          grid.appendChild(card);
+        });
+
+        // プレイボタンのイベントリスナー
+        document.querySelectorAll(".btn--play").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const gameId = btn.getAttribute("data-game-id");
+            const gameFile = btn.getAttribute("data-game-file");
+
+            if (!gameId || !gameFile) return;
+
+            // プレイ回数を共通システムに記録
+            MottoGame.incrementGamePlays(gameId);
+
+            // ポイント表示更新
+            updateHeaderPoints();
+
+            // ゲームページへ遷移
+            location.href = gameFile;
+          });
+        });
+      }
+
+      // 初期化
+      loadGames().then((games) => {
+        renderGames(games);
+      }).catch((e) => {
+        console.error("[GameCenter] init failed:", e);
+        grid.innerHTML = `
+          <div class="games-empty">
+            <p>ゲームの読み込みに失敗しました。</p>
+          </div>
+        `;
+      });
+    })();
+  </script>
+</body>
+</html>
