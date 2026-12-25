@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>乱数生成 | MottoTools - もっと便利に。もっと手軽に。</title>
+  <meta name="description" content="指定範囲内の乱数を生成します。">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232563eb' rx='8'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='20' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#ffffff">
+</head>
+<body data-tool-id="random-generator">
+
+  <!-- ヘッダー（全ページ共通） -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="../index.html" class="header__brand" aria-label="MottoTools ホーム">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="header__title">MottoTools</div>
+          <div class="header__tagline">もっと便利に。もっと手軽に。</div>
+        </div>
+      </a>
+      <div class="header__actions">
+        <button type="button" class="icon-button" data-action="toggle-theme" aria-label="ダークモードに切り替え" title="テーマ切り替え">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ナビゲーション（全ページ共通） -->
+  <nav class="nav" aria-label="メインナビゲーション">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__link">🏠 ホーム</a>
+      <a href="../tools.html" class="nav__link">📋 ツール一覧</a>
+      <a href="../categories.html" class="nav__link">📂 カテゴリー</a>
+      <a href="../favorites.html" class="nav__link">❤️ お気に入り</a>
+      <a href="../recent.html" class="nav__link">⏱️ 最近使用</a>
+      <a href="../about.html" class="nav__link">ℹ️ サイトについて</a>
+      <a href="../privacy.html" class="nav__link">🛡️ プライバシーポリシー</a>
+    </div>
+  </nav>
+
+  <!-- メインコンテンツ -->
+  <main class="main">
+
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="../index.html">ホーム</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <a href="../tools.html">ツール一覧</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page" data-tool-name>乱数生成</span>
+    </nav>
+
+    <div class="tool-header">
+      <div class="tool-header__main">
+        <span class="tool-header__icon" aria-hidden="true" data-tool-icon>🎲</span>
+        <div>
+          <h1 class="tool-header__title" data-tool-title>乱数生成</h1>
+          <p class="tool-header__description" data-tool-description>指定範囲内の乱数を生成します。</p>
+        </div>
+      </div>
+      <button type="button" class="btn--favorite tool-header__favorite" id="tool-favorite" data-action="toggle-favorite" data-tool-id="random-generator" aria-label="お気に入りに追加" title="お気に入りに追加" aria-pressed="false"></button>
+    </div>
+
+    <div class="tool-layout">
+      <div class="tool-layout__main">
+        <div class="card">
+          <div class="card__body">
+            <div class="field-row">
+              <div class="form-group">
+                <label for="rnd-min" class="form-label">最小値</label>
+                <input type="number" id="rnd-min" class="form-control" step="1" value="1" inputmode="numeric">
+              </div>
+              <div class="form-group">
+                <label for="rnd-max" class="form-label">最大値</label>
+                <input type="number" id="rnd-max" class="form-control" step="1" value="100" inputmode="numeric">
+              </div>
+              <div class="form-group">
+                <label for="rnd-count" class="form-label">個数（1〜1000）</label>
+                <input type="number" id="rnd-count" class="form-control" min="1" max="1000" step="1" value="10" inputmode="numeric">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-label" for="rnd-unique">
+                <input type="checkbox" id="rnd-unique">
+                <span>重複なし（同じ数値を複数回出力しない）</span>
+              </label>
+            </div>
+
+            <div id="rnd-error" class="mb-2" aria-live="assertive"></div>
+
+            <div class="action-bar">
+              <button type="button" class="btn btn--primary" id="rnd-generate">🎲 乱数を生成</button>
+              <button type="button" class="btn btn--secondary" id="rnd-copy" data-action="copy-to-clipboard" data-target="rnd-output" disabled>📋 結果をコピー</button>
+              <button type="button" class="btn btn--secondary" data-action="tool-reset">🔄 リセット</button>
+            </div>
+
+            <div class="output-header">
+              <label for="rnd-output" class="output-header__title">生成結果</label>
+              <span id="rnd-meta" class="form-hint" style="margin: 0;"></span>
+            </div>
+            <textarea id="rnd-output" class="form-control output-textarea" rows="7" readonly placeholder="「乱数を生成」を押すと、ここに結果が表示されます" spellcheck="false"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <aside class="tool-sidebar" aria-label="使い方と補足">
+        <div class="card">
+          <div class="card__body">
+            <h2 class="tool-sidebar__title">📖 使い方</h2>
+            <ol class="tool-sidebar__list">
+              <li>最小値・最大値・個数を入力します。</li>
+              <li>必要に応じて「重複なし」にチェックを入れます。</li>
+              <li>「乱数を生成」を押すと、結果が改行区切りで表示されます。</li>
+              <li>「結果をコピー」で生成した数値一覧をコピーできます。</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__body">
+            <h2 class="tool-sidebar__title">💡 補足</h2>
+<p class="tool-sidebar__note">
+              ・乱数は <code>crypto.getRandomValues()</code> を使用した暗号学的に安全な方法で生成し、偏りが出ないよう棄却サンプリングを行っています。<br>
+              ・最小値・最大値は整数で指定してください（最大 4,294,967,296 通りの範囲）。<br>
+              ・個数は1〜1,000個まで指定できます。<br>
+              ・「重複なし」の場合、個数が範囲内の整数の個数を超えるとエラーになります。<br>
+              ・入力内容はブラウザ内だけで処理され、外部に送信されません。
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- フッター（全ページ共通） -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="footer__title">MottoTools</div>
+          <div class="footer__subtitle">もっと便利に。もっと手軽に。</div>
+        </div>
+      </div>
+      <div class="footer__links">
+        <a href="../index.html" class="footer__link">ホーム</a>
+        <a href="../tools.html" class="footer__link">ツール一覧</a>
+        <a href="../categories.html" class="footer__link">カテゴリー</a>
+        <a href="../favorites.html" class="footer__link">お気に入り</a>
+        <a href="../recent.html" class="footer__link">最近使用</a>
+        <a href="../about.html" class="footer__link">サイトについて</a>
+        <a href="../privacy.html" class="footer__link">プライバシーポリシー</a>
+      </div>
+      <p class="footer__copyright">&copy; 2026 MottoTools. 無料で利用できる便利ツール集。</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/tool-common.js"></script>
+  <script>
+    (() => {
+      const ERROR_ID = "rnd-error";
+      const minEl = document.getElementById("rnd-min");
+      const maxEl = document.getElementById("rnd-max");
+      const countEl = document.getElementById("rnd-count");
+      const uniqueEl = document.getElementById("rnd-unique");
+      const outputEl = document.getElementById("rnd-output");
+      const copyBtn = document.getElementById("rnd-copy");
+      const metaEl = document.getElementById("rnd-meta");
+
+      const TWO_POW_32 = 4294967296;
+
+      const clearOutput = () => {
+        outputEl.value = "";
+        copyBtn.disabled = true;
+        metaEl.textContent = "";
+      };
+
+      const fail = (message) => {
+        clearOutput();
+        MottoTools.hideError(ERROR_ID);
+        MottoTools.showError(ERROR_ID, message);
+      };
+
+      const parseIntegerField = (el, name) => {
+        const raw = el.value.trim();
+        if (raw === "") throw new Error(name + "を入力してください。");
+        const num = Number(raw);
+        if (!Number.isFinite(num) || !Number.isSafeInteger(num)) {
+          throw new Error(name + "は整数で入力してください。");
+        }
+        return num;
+      };
+
+      // 暗号学的乱数（32bit）をまとめて取得し、偏りのない一様乱数を作る
+      const createRandomSource = () => {
+        const buf = new Uint32Array(256);
+        let index = buf.length;
+        return () => {
+          if (index >= buf.length) {
+            crypto.getRandomValues(buf);
+            index = 0;
+          }
+          return buf[index++];
+        };
+      };
+
+      const randomInt = (source, range) => {
+        // range: 1 〜 2^32
+        const limit = Math.floor(TWO_POW_32 / range) * range;
+        let value = source();
+        while (value >= limit) value = source();
+        return value % range;
+      };
+
+      const generate = () => {
+        MottoTools.hideError(ERROR_ID);
+        if (!window.crypto || typeof window.crypto.getRandomValues !== "function") {
+          fail("このブラウザでは安全な乱数を生成できません（crypto.getRandomValues が利用できません）。");
+          return;
+        }
+
+        let min, max, count;
+        try {
+          min = parseIntegerField(minEl, "最小値");
+          max = parseIntegerField(maxEl, "最大値");
+          count = parseIntegerField(countEl, "個数");
+        } catch (err) {
+          fail(err.message);
+          return;
+        }
+
+        if (min > max) {
+          fail("最小値は最大値以下にしてください。");
+          return;
+        }
+        if (count < 1 || count > 1000) {
+          fail("個数は1〜1000の範囲で入力してください。");
+          return;
+        }
+        const range = max - min + 1;
+        if (!Number.isSafeInteger(range) || range < 1) {
+          fail("範囲が大きすぎます。最小値と最大値を見直してください。");
+          return;
+        }
+        if (range > TWO_POW_32) {
+          fail("範囲が大きすぎます。最大値と最小値の差は 4,294,967,295 以下にしてください。");
+          return;
+        }
+        const unique = uniqueEl.checked;
+        if (unique && count > range) {
+          fail("重複なしで生成できません。個数（" + count + "）が範囲内の整数の個数（" + range + "）を超えています。");
+          return;
+        }
+
+        const source = createRandomSource();
+        const results = [];
+        if (unique) {
+          const used = new Set();
+          while (results.length < count) {
+            const value = min + randomInt(source, range);
+            if (!used.has(value)) {
+              used.add(value);
+              results.push(value);
+            }
+          }
+        } else {
+          for (let i = 0; i < count; i++) {
+            results.push(min + randomInt(source, range));
+          }
+        }
+
+        outputEl.value = results.join("\n");
+        copyBtn.disabled = false;
+        metaEl.textContent = min.toLocaleString("ja-JP") + " 〜 " + max.toLocaleString("ja-JP") + " / " + count.toLocaleString("ja-JP") + " 個" + (unique ? "（重複なし）" : "");
+      };
+
+      document.getElementById("rnd-generate").addEventListener("click", generate);
+
+      [minEl, maxEl, countEl, uniqueEl].forEach((el) => {
+        el.addEventListener("input", () => {
+          clearOutput();
+          MottoTools.hideError(ERROR_ID);
+        });
+        el.addEventListener("change", () => {
+          clearOutput();
+          MottoTools.hideError(ERROR_ID);
+        });
+      });
+
+      MottoToolPage.setup({
+        onReset: () => {
+          minEl.value = "1";
+          maxEl.value = "100";
+          countEl.value = "10";
+          uniqueEl.checked = false;
+          clearOutput();
+          MottoTools.hideError(ERROR_ID);
+          minEl.focus();
+        },
+      });
+    })();
+  </script>
+</body>
+</html>
