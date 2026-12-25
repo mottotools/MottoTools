@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ストップウォッチ | MottoTools - もっと便利に。もっと手軽に。</title>
+  <meta name="description" content="経過時間を測定するストップウォッチです。">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232563eb' rx='8'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='20' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#ffffff">
+</head>
+<body data-tool-id="stopwatch">
+
+  <!-- ヘッダー（全ページ共通） -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="../index.html" class="header__brand" aria-label="MottoTools ホーム">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="header__title">MottoTools</div>
+          <div class="header__tagline">もっと便利に。もっと手軽に。</div>
+        </div>
+      </a>
+      <div class="header__actions">
+        <button type="button" class="icon-button" data-action="toggle-theme" aria-label="ダークモードに切り替え" title="テーマ切り替え">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ナビゲーション（全ページ共通） -->
+  <nav class="nav" aria-label="メインナビゲーション">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__link">🏠 ホーム</a>
+      <a href="../tools.html" class="nav__link">📋 ツール一覧</a>
+      <a href="../categories.html" class="nav__link">📂 カテゴリー</a>
+      <a href="../favorites.html" class="nav__link">❤️ お気に入り</a>
+      <a href="../recent.html" class="nav__link">⏱️ 最近使用</a>
+      <a href="../about.html" class="nav__link">ℹ️ サイトについて</a>
+      <a href="../privacy.html" class="nav__link">🛡️ プライバシーポリシー</a>
+    </div>
+  </nav>
+
+  <!-- メインコンテンツ -->
+  <main class="main">
+
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="../index.html">ホーム</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <a href="../tools.html">ツール一覧</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page" data-tool-name>ストップウォッチ</span>
+    </nav>
+
+    <div class="tool-header">
+      <div class="tool-header__main">
+        <span class="tool-header__icon" aria-hidden="true" data-tool-icon>⏱️</span>
+        <div>
+          <h1 class="tool-header__title" data-tool-title>ストップウォッチ</h1>
+          <p class="tool-header__description" data-tool-description>経過時間を測定するストップウォッチです。</p>
+        </div>
+      </div>
+      <button type="button" class="btn--favorite tool-header__favorite" id="tool-favorite" data-action="toggle-favorite" data-tool-id="stopwatch" aria-label="お気に入りに追加" title="お気に入りに追加" aria-pressed="false"></button>
+    </div>
+
+    <div class="tool-layout">
+      <div class="tool-layout__main">
+        <div class="card">
+          <div class="card__body">
+            <div id="sw-display" class="time-display time-display--primary" role="timer" aria-live="off">00:00:00.00</div>
+            <p id="sw-status" class="time-status" aria-live="polite">「スタート」を押すと計測を開始します。</p>
+
+            <div class="action-bar" style="justify-content: center; margin-bottom: 0.75rem;">
+              <button type="button" class="btn btn--primary" id="sw-toggle">▶ スタート</button>
+              <button type="button" class="btn btn--secondary" id="sw-lap" disabled>🏁 ラップ</button>
+              <button type="button" class="btn btn--secondary" id="sw-copy" disabled>📋 結果をコピー</button>
+              <button type="button" class="btn btn--secondary" data-action="tool-reset">🔄 リセット</button>
+            </div>
+
+            <h2 class="output-header__title" style="margin-bottom: 0.5rem;">ラップ一覧</h2>
+            <div id="sw-laps" class="lap-list">
+              <p class="lap-list__empty">ラップはまだ記録されていません。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="tool-sidebar" aria-label="使い方と補足">
+        <div class="card">
+          <div class="card__body">
+            <h2 class="tool-sidebar__title">📖 使い方</h2>
+            <ol class="tool-sidebar__list">
+              <li>「スタート」で計測を開始します。</li>
+              <li>計測中に「ラップ」を押すと、その時点のタイムを記録できます。</li>
+              <li>「一時停止」「再開」で計測を中断・再開できます。</li>
+              <li>「結果をコピー」で合計タイムとラップの一覧をコピーできます。</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__body">
+            <h2 class="tool-sidebar__title">💡 補足</h2>
+<p class="tool-sidebar__note">
+              ・表示は「時:分:秒.1/100秒」です。<br>
+              ・計測には <code>performance.now()</code> を使用し、画面更新には <code>requestAnimationFrame</code> を使っています。<br>
+              ・ラップ一覧は新しいものから順に表示します。<br>
+              ・「リセット」で計測とラップをすべて消去します。ページを閉じると計測内容は失われます。<br>
+              ・ブラウザ内だけで動作し、外部に通信しません。
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- フッター（全ページ共通） -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="footer__title">MottoTools</div>
+          <div class="footer__subtitle">もっと便利に。もっと手軽に。</div>
+        </div>
+      </div>
+      <div class="footer__links">
+        <a href="../index.html" class="footer__link">ホーム</a>
+        <a href="../tools.html" class="footer__link">ツール一覧</a>
+        <a href="../categories.html" class="footer__link">カテゴリー</a>
+        <a href="../favorites.html" class="footer__link">お気に入り</a>
+        <a href="../recent.html" class="footer__link">最近使用</a>
+        <a href="../about.html" class="footer__link">サイトについて</a>
+        <a href="../privacy.html" class="footer__link">プライバシーポリシー</a>
+      </div>
+      <p class="footer__copyright">&copy; 2026 MottoTools. 無料で利用できる便利ツール集。</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/tool-common.js"></script>
+  <script>
+    (() => {
+      const displayEl = document.getElementById("sw-display");
+      const statusEl = document.getElementById("sw-status");
+      const toggleBtn = document.getElementById("sw-toggle");
+      const lapBtn = document.getElementById("sw-lap");
+      const copyBtn = document.getElementById("sw-copy");
+      const lapsEl = document.getElementById("sw-laps");
+
+      const pad2 = (n) => String(n).padStart(2, "0");
+
+      let running = false;
+      let elapsedMs = 0;
+      let segmentStart = 0;
+      let rafId = null;
+      let laps = [];
+
+      const formatTime = (ms) => {
+        const clamped = Math.max(0, ms);
+        const totalCs = Math.floor(clamped / 10);
+        const cs = totalCs % 100;
+        const totalSec = Math.floor(totalCs / 100);
+        const sec = totalSec % 60;
+        const totalMin = Math.floor(totalSec / 60);
+        const min = totalMin % 60;
+        const hour = Math.floor(totalMin / 60);
+        return pad2(hour) + ":" + pad2(min) + ":" + pad2(sec) + "." + pad2(cs);
+      };
+
+      const currentElapsed = () => {
+        if (running) return elapsedMs + (performance.now() - segmentStart);
+        return elapsedMs;
+      };
+
+      const updateDisplay = () => {
+        displayEl.textContent = formatTime(currentElapsed());
+      };
+
+      const updateButtons = () => {
+        if (running) {
+          toggleBtn.textContent = "⏸ 一時停止";
+          lapBtn.disabled = false;
+          statusEl.textContent = "計測中です…";
+        } else {
+          toggleBtn.textContent = elapsedMs > 0 ? "▶ 再開" : "▶ スタート";
+          lapBtn.disabled = true;
+        }
+        copyBtn.disabled = elapsedMs <= 0 && !running && laps.length === 0;
+      };
+
+      const renderLaps = () => {
+        if (laps.length === 0) {
+          lapsEl.innerHTML = '<p class="lap-list__empty">ラップはまだ記録されていません。</p>';
+          return;
+        }
+        let html = '<table class="table"><thead><tr><th scope="col">ラップ</th><th scope="col">ラップタイム</th><th scope="col">合計タイム</th></tr></thead><tbody>';
+        for (let i = laps.length - 1; i >= 0; i--) {
+          const total = laps[i];
+          const prev = i > 0 ? laps[i - 1] : 0;
+          html += "<tr><td>" + (i + 1) + "</td><td>" + formatTime(total - prev) + "</td><td>" + formatTime(total) + "</td></tr>";
+        }
+        html += "</tbody></table>";
+        lapsEl.innerHTML = html;
+      };
+
+      const frame = () => {
+        if (!running) return;
+        updateDisplay();
+        rafId = requestAnimationFrame(frame);
+      };
+
+      const stopFrame = () => {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      };
+
+      const start = () => {
+        segmentStart = performance.now();
+        running = true;
+        updateButtons();
+        updateDisplay();
+        rafId = requestAnimationFrame(frame);
+      };
+
+      const pause = () => {
+        elapsedMs += performance.now() - segmentStart;
+        running = false;
+        stopFrame();
+        updateDisplay();
+        updateButtons();
+        statusEl.textContent = "一時停止中です。「再開」で続きから計測します。";
+      };
+
+      toggleBtn.addEventListener("click", () => {
+        if (running) {
+          pause();
+        } else {
+          start();
+        }
+      });
+
+      lapBtn.addEventListener("click", () => {
+        if (!running) return;
+        const total = currentElapsed();
+        laps.push(total);
+        renderLaps();
+        updateButtons();
+      });
+
+      copyBtn.addEventListener("click", () => {
+        const total = currentElapsed();
+        const lines = ["ストップウォッチ計測結果", "合計タイム: " + formatTime(total)];
+        if (laps.length > 0) {
+          lines.push("ラップ:");
+          for (let i = 0; i < laps.length; i++) {
+            const prev = i > 0 ? laps[i - 1] : 0;
+            lines.push((i + 1) + ". " + formatTime(laps[i] - prev) + "（合計 " + formatTime(laps[i]) + "）");
+          }
+        }
+        MottoTools.copyToClipboard(lines.join("\n"));
+      });
+
+      MottoToolPage.setup({
+        onReady: () => {
+          running = false;
+          elapsedMs = 0;
+          laps = [];
+          displayEl.textContent = formatTime(0);
+          renderLaps();
+          updateButtons();
+        },
+        onReset: () => {
+          stopFrame();
+          running = false;
+          elapsedMs = 0;
+          laps = [];
+          displayEl.textContent = formatTime(0);
+          statusEl.textContent = "「スタート」を押すと計測を開始します。";
+          renderLaps();
+          updateButtons();
+          toggleBtn.focus();
+        },
+      });
+    })();
+  </script>
+</body>
+</html>

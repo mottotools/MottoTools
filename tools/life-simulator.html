@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>人生シミュレーター | MottoTools - もっと便利に。もっと手軽に。</title>
+  <meta name="description" content="MottoTools 人生シミュレーター。仕事・お金・生活・選択肢を自由に楽しめるゲームです。">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232563eb' rx='8'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='20' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#ffffff">
+</head>
+<body data-tool-id="life-simulator">
+
+  <!-- ヘッダー -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="../index.html" class="header__brand" aria-label="MottoTools ホーム">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="header__title">MottoTools</div>
+          <div class="header__tagline">もっと便利に。もっと手軽に。</div>
+        </div>
+      </a>
+      <div class="header__actions">
+        <button type="button" class="icon-button" data-action="toggle-theme" aria-label="ダークモードに切り替え" title="テーマ切り替え">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ナビゲーション -->
+  <nav class="nav" aria-label="メインナビゲーション">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__link">🏠 ホーム</a>
+      <a href="../tools.html" class="nav__link">📋 ツール一覧</a>
+      <a href="../categories.html" class="nav__link">📂 カテゴリー</a>
+      <a href="../games.html" class="nav__link">🎮 ゲームセンター</a>
+      <a href="../favorites.html" class="nav__link">❤️ お気に入り</a>
+      <a href="../recent.html" class="nav__link">⏱️ 最近使用</a>
+    </div>
+  </nav>
+
+  <!-- メインコンテンツ -->
+  <main class="main">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="../index.html">ホーム</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <a href="../games.html">ゲームセンター</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page" data-tool-name>人生シミュレーター</span>
+    </nav>
+
+    <div class="tool-header">
+      <div class="tool-header__main">
+        <span class="tool-header__icon" aria-hidden="true" data-tool-icon>🧬</span>
+        <div>
+          <h1 class="tool-header__title" data-tool-title>人生シミュレーター</h1>
+          <p class="tool-header__description" data-tool-description>仕事・お金・生活・選択肢を自由に楽しめる人生シミュレーションゲームです。</p>
+        </div>
+      </div>
+      <button type="button" class="btn--favorite tool-header__favorite" id="tool-favorite" data-action="toggle-favorite" data-tool-id="life-simulator" aria-label="お気に入りに追加" title="お気に入りに追加" aria-pressed="false"></button>
+    </div>
+
+    <div class="tool-layout">
+      <div class="tool-layout__main">
+        <div class="card">
+          <div class="card__body">
+            <div class="life-game" id="life-game-root">
+
+              <!-- HUD -->
+              <div class="life-hud">
+                <div class="life-hud__item">
+                  <span class="life-hud__label">日付</span>
+                  <span class="life-hud__value" id="life-day">1日目</span>
+                </div>
+                <div class="life-hud__item">
+                  <span class="life-hud__label">所持金</span>
+                  <span class="life-hud__value" id="life-money">0円</span>
+                </div>
+                <div class="life-hud__item">
+                  <span class="life-hud__label">職業</span>
+                  <span class="life-hud__value" id="life-job">無職</span>
+                </div>
+                <div class="life-hud__item">
+                  <span class="life-hud__label">評判</span>
+                  <span class="life-hud__value" id="life-reputation">50</span>
+                </div>
+                <div class="life-hud__item">
+                  <span class="life-hud__label">信用</span>
+                  <span class="life-hud__value" id="life-credit">50</span>
+                </div>
+                <div class="life-hud__item">
+                  <span class="life-hud__label">スマートフォン</span>
+                  <span class="life-hud__value" id="life-phone-status">未所持</span>
+                </div>
+                <div class="life-hud__item">
+                  <span class="life-hud__label">行動力</span>
+                  <span class="life-hud__value" id="life-energy">3</span>
+                </div>
+              </div>
+
+              <!-- タブ -->
+              <div class="life-tabs">
+                <button class="life-tab life-tab--active" data-tab="life">🏠 生活</button>
+                <button class="life-tab" data-tab="work">💼 仕事</button>
+                <button class="life-tab" data-tab="shop">🛒 買い物</button>
+                <button class="life-tab" data-tab="phone">📱 スマホ</button>
+                <button class="life-tab" data-tab="housing">🏡 住居</button>
+                <button class="life-tab" data-tab="furniture">🛋️ 家具</button>
+                <button class="life-tab" data-tab="npc">👥 NPC</button>
+                <button class="life-tab" data-tab="records">📊 記録</button>
+                <button class="life-tab" data-tab="log">📋 ログ</button>
+              </div>
+
+              <!-- 生活パネル -->
+              <div class="life-panel life-panel--active" id="panel-life">
+                <h2 class="life-section-title">🏠 生活</h2>
+                <div id="life-status-text" style="color:var(--color-text-secondary);margin-bottom:1rem;">
+                  今日も頑張りましょう！
+                </div>
+                <div class="form-actions">
+                  <button class="life-btn life-btn--primary" id="life-next-day">⏭️ 次の日へ</button>
+                  <button class="life-btn life-btn--success" id="life-work-btn">💼 働く</button>
+                  <button type="button" class="btn btn--secondary" data-action="tool-reset">🔄 リセット</button>
+                </div>
+                <div class="life-save-status" id="life-save-status">セーブ: 未保存</div>
+              </div>
+
+              <!-- 仕事パネル -->
+              <div class="life-panel" id="panel-work">
+                <h2 class="life-section-title">💼 仕事</h2>
+                <div id="life-jobs-list"></div>
+              </div>
+
+              <!-- 買い物パネル -->
+              <div class="life-panel" id="panel-shop">
+                <h2 class="life-section-title">🛒 買い物</h2>
+                <div id="life-shop-list"></div>
+              </div>
+
+              <!-- スマホパネル -->
+              <div class="life-panel" id="panel-phone">
+                <h2 class="life-section-title">📱 スマートフォン</h2>
+                <div id="life-phone-area"></div>
+              </div>
+
+              <!-- ログパネル -->
+              <div class="life-panel" id="panel-log">
+                <h2 class="life-section-title">📋 イベントログ</h2>
+                <div class="life-event-log" id="life-event-log"></div>
+              </div>
+
+              <!-- 住居パネル -->
+              <div class="life-panel" id="panel-housing">
+                <h2 class="life-section-title">🏡 住居</h2>
+                <div id="life-housing-list"></div>
+                <div id="life-current-housing" style="margin-top:1rem;padding:0.75rem;background:var(--color-bg-secondary);border-radius:8px;"></div>
+              </div>
+
+              <!-- 家具パネル -->
+              <div class="life-panel" id="panel-furniture">
+                <h2 class="life-section-title">🛋️ 家具</h2>
+                <div id="life-furniture-list"></div>
+                <div id="life-owned-furniture" style="margin-top:1rem;padding:0.75rem;background:var(--color-bg-secondary);border-radius:8px;"></div>
+              </div>
+
+              <!-- NPCパネル -->
+              <div class="life-panel" id="panel-npc">
+                <h2 class="life-section-title">👥 NPC</h2>
+                <div id="life-npc-list"></div>
+              </div>
+
+              <!-- 記録パネル -->
+              <div class="life-panel" id="panel-records">
+                <h2 class="life-section-title">📊 人生の記録</h2>
+                <div id="life-records-content"></div>
+                <div id="life-ending-status" style="margin-top:1rem;padding:0.75rem;background:var(--color-bg-secondary);border-radius:8px;"></div>
+              </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__body">
+            <h2 class="tool-sidebar__title">📖 遊び方</h2>
+            <ol class="tool-sidebar__list">
+              <li>「次の日へ」で日が進みます。生活費が差し引かれます。</li>
+              <li>「働く」で給料を得られます。</li>
+              <li>仕事タブで職業を選び、働くことでお金を稼ぎます。</li>
+              <li>500,000円貯めるとスマートフォンを購入できます。</li>
+              <li>スマートフォン購入後、求人アプリ・銀行アプリ等が利用可能になります。</li>
+              <li>選択肢によって評判や信用が変化します。</li>
+              <li>セーブは自動で行われます。</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ハンバーガー屋ミニゲーム -->
+  <div class="life-modal-overlay" id="burger-game-overlay" style="display:none;">
+    <div class="life-modal" id="burger-game-modal" style="max-width:600px;">
+      <h2 class="life-modal__title">🍔 ハンバーガー屋</h2>
+      <div id="burger-game-content"></div>
+    </div>
+  </div>
+
+  <!-- イベントモーダル -->
+  <div class="life-modal-overlay" id="life-modal-overlay">
+    <div class="life-modal" id="life-modal">
+      <h2 class="life-modal__title" id="life-modal-title">イベント</h2>
+      <div class="life-modal__body" id="life-modal-body"></div>
+      <div class="life-modal__choices" id="life-modal-choices"></div>
+    </div>
+  </div>
+
+  <!-- フッター -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="footer__title">MottoTools</div>
+          <div class="footer__subtitle">もっと便利に。もっと手軽に。</div>
+        </div>
+      </div>
+      <div class="footer__links">
+        <a href="../index.html" class="footer__link">ホーム</a>
+        <a href="../tools.html" class="footer__link">ツール一覧</a>
+        <a href="../categories.html" class="footer__link">カテゴリー</a>
+        <a href="../games.html" class="footer__link">ゲームセンター</a>
+        <a href="../favorites.html" class="footer__link">お気に入り</a>
+        <a href="../recent.html" class="footer__link">最近使用</a>
+        <a href="../about.html" class="footer__link">サイトについて</a>
+        <a href="../privacy.html" class="footer__link">プライバシーポリシー</a>
+      </div>
+      <p class="footer__copyright">&copy; 2026 MottoTools. 無料で利用できる便利ツール集。</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/tool-common.js"></script>
+  <script src="../assets/js/game-common.js"></script>
+  <script>
+    (() => {
+      // ============================================================
+      // 人生シミュレーター - Phase A 基盤
+      // ============================================================
+
+      const STORAGE_KEY = "motto_life_simulator_data";
+
+      // ---- ゲーム状態 ----
+      const state = {
+        day: 1,
+        money: 0,
+        job: null, // { id, name, salary, ... }
+        reputation: 50,
+        credit: 50,
+        hasPhone: false,
+        inventory: [],
+        housing: "apartment_small",
+        energy: 3, // 1日の行動力
+        events: [],
+        playCount: 0,
+        lastSaved: null,
+        // Phase C: スマートフォンシステム
+        notifications: [], // { id, title, body, read, day, type }
+        messages: [], // { id, from, body, read, day }
+        transactions: [], // { day, type, amount, description }
+        nextNotificationId: 1,
+        nextMessageId: 1,
+        // Phase D: イベント・広告システム
+        completedEvents: [], // 完了したイベントID
+        lastEventDay: 0, // 最後にイベントが発生した日
+        eventCooldown: {}, // イベントごとのクールダウン
+        suspiciousJobUnlocked: false, // 怪しい求人が解放されているか
+        eventHistory: [], // イベント履歴（最大20件）
+        // Phase E: 生活要素・NPC・エンディング
+        furniture: [], // 購入済み家具ID配列
+        npcRelations: {}, // NPC ID -> 関係値 (0-100)
+        lifeRecords: {
+          jobs: [], // 過去の職業
+          totalIncome: 0,
+          totalExpense: 0,
+          housingHistory: [], // 購入した住居
+          furnitureHistory: [], // 購入した家具
+          eventsEncountered: [], // 遭遇したイベント
+          npcsMet: [], // 会ったNPC
+          endingsReached: [], // 到達したエンディング
+          daysLived: 0,
+        },
+        endingTriggered: false,
+        endingId: null,
+      };
+
+      // ---- 職業定義 ----
+      const JOBS = [
+        { id: "convenience", name: "コンビニ店員", salary: 8000, difficulty: "初級", requirement: null, description: "コンビニでの接客・レジ業務", energyCost: 2 },
+        { id: "restaurant", name: "飲食店スタッフ", salary: 9000, difficulty: "初級", requirement: null, description: "飲食店での接客・調理補助", energyCost: 2 },
+        { id: "delivery", name: "配達員", salary: 10000, difficulty: "中級", requirement: null, description: "荷物の配達業務", energyCost: 3 },
+        { id: "factory", name: "工場作業員", salary: 11000, difficulty: "中級", requirement: null, description: "工場でのライン作業", energyCost: 3 },
+        { id: "programmer", name: "プログラマー", salary: 25000, difficulty: "上級", requirement: { reputation: 60 }, description: "ソフトウェア開発", energyCost: 2 },
+        { id: "office", name: "会社員", salary: 20000, difficulty: "中級", requirement: { reputation: 50 }, description: "オフィスワーク", energyCost: 2 },
+        { id: "self_employed", name: "自営業", salary: 30000, difficulty: "上級", requirement: { reputation: 70, credit: 60 }, description: "自分のビジネスを運営", energyCost: 3 },
+      ];
+
+      // ---- 住居定義 ----
+      const HOUSING = {
+        apartment_small: { name: "小規模アパート", dailyCost: 2000, description: "最低限の生活" },
+        apartment_medium: { name: "中規模アパート", dailyCost: 1500, description: "少し広い部屋" },
+      };
+
+      // ---- 買い物アイテム ----
+      const SHOP_ITEMS = [
+        { id: "phone", name: "スマートフォン", price: 500000, icon: "📱", description: "スマホを購入するとアプリが利用可能になります", oneTime: true },
+        { id: "food", name: "食料", price: 3000, icon: "🍚", description: "1日分の食料", consumable: true },
+        { id: "apartment_medium", name: "中規模アパート", price: 200000, icon: "🏠", description: "生活費が少し安くなります", oneTime: true },
+      ];
+
+      // ---- 通常の広告・求人 ----
+      const NORMAL_ADS = [
+        { id: "ad_convenience", title: "コンビニスタッフ募集", body: "時給1,000円。週3日からOK。", reward: 0, type: "info" },
+        { id: "ad_delivery", title: "配達パートナー募集", body: "自分のペースで働けます。報酬: 配達1件につき500円。", reward: 0, type: "info" },
+        { id: "ad_factory", title: "工場作業スタッフ募集", body: "日給11,000円。未経験OK。", reward: 0, type: "info" },
+        { id: "ad_office", title: "一般事務スタッフ募集", body: "月給200,000円。正社員登用あり。", reward: 0, type: "info" },
+        { id: "ad_programming", title: "プログラマー募集", body: "月給250,000円以上。リモートワーク可。", reward: 0, type: "info" },
+        { id: "ad_self_employed", title: "フリーランス案件", body: "報酬30,000円/件。スキル次第で高額報酬も。", reward: 0, type: "info" },
+      ];
+
+      // ---- 怪しい求人広告（低確率・条件付き） ----
+      const SUSPICIOUS_ADS = [
+        { id: "suspicious_delivery", title: "高額報酬の配達依頼", body: "報酬50,000円。荷物を指定場所に届けるだけ。詳細は面接にて。", minDay: 10, minReputation: 30, reward: 50000, penalty: 100000, successRate: 0.6, description: "荷物の運搬を依頼される" },
+        { id: "suspicious_safe", title: "金庫管理の手伝い", body: "報酬100,000円。金庫の鍵を預かるだけの簡単な仕事。", minDay: 15, minReputation: 40, reward: 100000, penalty: 200000, successRate: 0.5, description: "金庫に関係する危険な依頼" },
+        { id: "suspicious_highpay", title: "高額報酬の不審な仕事", body: "報酬200,000円。簡単な作業で高額報酬。詳細は後日連絡。", minDay: 20, minReputation: 50, reward: 200000, penalty: 300000, successRate: 0.4, description: "高額報酬を提示される不審な仕事" },
+      ];
+
+      // ---- NPC・ランダムイベント ----
+      const RANDOM_EVENTS = [
+        { id: "event_loan_request", title: "知人からの借金依頼", body: "友人から「お金を貸してほしい」と頼まれました。", choices: [
+          { text: "10,000円を貸す", effect: { money: -10000, reputation: 5, credit: 3 }, result: "友人に10,000円を貸しました。評判と信用が少し上がりました。" },
+          { text: "5,000円を貸す", effect: { money: -5000, reputation: 3, credit: 2 }, result: "友人に5,000円を貸しました。" },
+          { text: "断る", effect: { reputation: -2 }, result: "借金を断りました。友人は少し残念そうでした。" },
+        ], minDay: 5, cooldown: 7, oneTime: false },
+        { id: "event_trouble_work", title: "仕事でのトラブル", body: "仕事中にトラブルが発生しました。どう対応しますか？", choices: [
+          { text: "誠実に対応する", effect: { reputation: 5, credit: 3, money: -5000 }, result: "誠実に対応しました。評判と信用が上がりましたが、5,000円の費用がかかりました。" },
+          { text: "責任を回避する", effect: { reputation: -5, credit: -3 }, result: "責任を回避しました。評判と信用が下がりました。" },
+        ], minDay: 8, cooldown: 10, oneTime: false },
+        { id: "event_lucky_find", title: "臨時収入", body: "道で財布を拾いました。中にはお金が入っています。", choices: [
+          { text: "交番に届ける", effect: { reputation: 10, credit: 5 }, result: "交番に届けました。後日、持ち主からお礼が届きました。評判と信用が上がりました。" },
+          { text: "自分のものにする", effect: { money: 5000, reputation: -5, credit: -3 }, result: "5,000円を手に入れました。しかし評判と信用が下がりました。" },
+        ], minDay: 3, cooldown: 14, oneTime: false },
+        { id: "event_neighbor_help", title: "隣人の困りごと", body: "隣人が困っているようです。手伝いますか？", choices: [
+          { text: "手伝う", effect: { reputation: 5, credit: 2, energy: -1 }, result: "隣人を助けました。評判と信用が上がりました。" },
+          { text: "見ないふりをする", effect: { reputation: -2 }, result: "見ないふりをしました。少し罪悪感を感じます。" },
+        ], minDay: 2, cooldown: 5, oneTime: false },
+        { id: "event_investment", title: "投資の勧誘", body: "「確実に儲かる投資」という勧誘を受けました。", choices: [
+          { text: "投資する（50,000円）", effect: { money: -50000, reputation: 0 }, result: "投資しました。結果は後日わかります。", followUp: "investment_result" },
+          { text: "断る", effect: { reputation: 2 }, result: "投資を断りました。慎重な判断でした。" },
+        ], minDay: 12, cooldown: 20, oneTime: true },
+      ];
+
+      // ---- 住居定義（Phase E） ----
+      const HOUSING_TYPES = [
+        { id: "apartment_small", name: "小規模アパート", price: 0, dailyCost: 2000, description: "最低限の生活。家賃が高め。", icon: "🏠" },
+        { id: "apartment_medium", name: "中規模アパート", price: 200000, dailyCost: 1500, description: "少し広い部屋。家賃が安くなる。", icon: "🏢" },
+        { id: "house_small", name: "小さな一戸建て", price: 500000, dailyCost: 1000, description: "一戸建て。家賃がさらに安くなる。", icon: "🏡" },
+        { id: "mansion", name: "高級マンション", price: 2000000, dailyCost: 500, description: "高級マンション。家賃が最も安い。", icon: "🏰" },
+      ];
+
+      // ---- 家具定義（Phase E） ----
+      const FURNITURE = [
+        { id: "bed_basic", name: "基本ベッド", price: 5000, icon: "🛏️", description: "睡眠の質が少し向上", effect: { energyBonus: 0 }, consumable: false },
+        { id: "desk", name: "机", price: 8000, icon: "🪑", description: "仕事の効率が少し向上", effect: { salaryBonus: 0.05 }, consumable: false },
+        { id: "chair", name: "椅子", price: 3000, icon: "💺", description: "快適な座り心地", effect: {}, consumable: false },
+        { id: "tv", name: "テレビ", price: 15000, icon: "📺", description: "娯楽が増える", effect: { reputation: 2 }, consumable: false },
+        { id: "fridge", name: "冷蔵庫", price: 20000, icon: "🧊", description: "食費が少し安くなる", effect: { livingCostReduction: 200 }, consumable: false },
+        { id: "bookshelf", name: "本棚", price: 10000, icon: "📚", description: "知識が増える", effect: { credit: 2 }, consumable: false },
+        { id: "plant", name: "観葉植物", price: 2000, icon: "🪴", description: "部屋が明るくなる", effect: { reputation: 1 }, consumable: false },
+        { id: "gaming_pc", name: "ゲーミングPC", price: 50000, icon: "🖥️", description: "プログラマーの給料が上がる", effect: { salaryBonus: 0.1 }, consumable: false },
+      ];
+
+      // ---- NPC定義（Phase E） ----
+      const NPCS = [
+        { id: "tanaka", name: "田中さん", personality: "親切", description: "近所の親切なおじさん", initialRelation: 50 },
+        { id: "sato", name: "佐藤さん", personality: "厳格", description: "仕事仲間の厳格な先輩", initialRelation: 40 },
+        { id: "yamada", name: "山田さん", personality: "フレンドリー", description: "明るい友人", initialRelation: 60 },
+        { id: "suzuki", name: "鈴木さん", personality: "謎めいた", description: "謎の多い人物", initialRelation: 30 },
+      ];
+
+      // ---- エンディング定義（Phase E） ----
+      const ENDINGS = [
+        { id: "stable_life", name: "安定した生活", condition: (s) => s.day >= 30 && s.money >= 100000 && s.reputation >= 60, description: "30日以上生き、10万円以上の貯金と評判60以上を達成しました。安定した生活を築きました。" },
+        { id: "rich", name: "大きな資産を築く", condition: (s) => s.money >= 1000000, description: "100万円以上の資産を築きました。お金持ちの人生です。" },
+        { id: "social", name: "人間関係を大切にする", condition: (s) => Object.values(s.npcRelations).filter(v => v >= 80).length >= 2, description: "2人以上のNPCとの関係が80以上になりました。人間関係を大切にした人生です。" },
+        { id: "lost_credit", name: "信用を失う", condition: (s) => s.credit <= 10 && s.day >= 15, description: "信用が10以下になりました。信用を失ってしまった人生です。" },
+        { id: "poor", name: "生活が苦しくなる", condition: (s) => s.money <= 0 && s.day >= 20, description: "20日以上生き、所持金が0円になりました。生活が苦しい人生です。" },
+        { id: "hidden", name: "隠しエンディング", condition: (s) => s.day >= 50 && s.money >= 500000 && s.reputation >= 80 && s.credit >= 80 && s.hasPhone && s.furniture.length >= 5, description: "50日以上生き、50万円以上、評判80以上、信用80以上、スマホ所持、家具5個以上。特別な人生を送りました。" },
+      ];
+
+      // ---- DOM要素 ----
+      const dayEl = document.getElementById("life-day");
+      const moneyEl = document.getElementById("life-money");
+      const jobEl = document.getElementById("life-job");
+      const reputationEl = document.getElementById("life-reputation");
+      const creditEl = document.getElementById("life-credit");
+      const phoneStatusEl = document.getElementById("life-phone-status");
+      const energyEl = document.getElementById("life-energy");
+      const statusTextEl = document.getElementById("life-status-text");
+      const jobsListEl = document.getElementById("life-jobs-list");
+      const shopListEl = document.getElementById("life-shop-list");
+      const phoneAreaEl = document.getElementById("life-phone-area");
+      const eventLogEl = document.getElementById("life-event-log");
+      const saveStatusEl = document.getElementById("life-save-status");
+      const housingListEl = document.getElementById("life-housing-list");
+      const currentHousingEl = document.getElementById("life-current-housing");
+      const furnitureListEl = document.getElementById("life-furniture-list");
+      const ownedFurnitureEl = document.getElementById("life-owned-furniture");
+      const npcListEl = document.getElementById("life-npc-list");
+      const recordsContentEl = document.getElementById("life-records-content");
+      const endingStatusEl = document.getElementById("life-ending-status");
+      const modalOverlay = document.getElementById("life-modal-overlay");
+      const modalTitle = document.getElementById("life-modal-title");
+      const modalBody = document.getElementById("life-modal-body");
+      const modalChoices = document.getElementById("life-modal-choices");
+
+      // ---- UI更新 ----
+      function updateHUD() {
+        dayEl.textContent = state.day + "日目";
+        moneyEl.textContent = state.money.toLocaleString() + "円";
+        jobEl.textContent = state.job ? state.job.name : "無職";
+        reputationEl.textContent = state.reputation;
+        creditEl.textContent = state.credit;
+        phoneStatusEl.textContent = state.hasPhone ? "所持" : "未所持";
+        energyEl.textContent = state.energy;
+        // 住居をHUDに表示（既存の職業表示の横に追加）
+      }
+
+      function addLog(message) {
+        const entry = document.createElement("div");
+        entry.className = "life-event-log__entry";
+        entry.innerHTML = `<div class="life-event-log__time">${state.day}日目</div><div>${escapeHtml(message)}</div>`;
+        eventLogEl.prepend(entry);
+        state.events.unshift({ day: state.day, message });
+        if (state.events.length > 50) state.events = state.events.slice(0, 50);
+      }
+
+      function escapeHtml(str) {
+        return MottoTools.escapeHtml(str);
+      }
+
+      // ---- 仕事パネル ----
+      function renderJobs() {
+        jobsListEl.innerHTML = "";
+        JOBS.forEach((job) => {
+          let canWork = true;
+          if (job.requirement) {
+            if (job.requirement.reputation && state.reputation < job.requirement.reputation) canWork = false;
+            if (job.requirement.credit && state.credit < job.requirement.credit) canWork = false;
+          }
+
+          const card = document.createElement("div");
+          card.className = "life-job-card";
+          card.innerHTML = `
+            <div class="life-job-card__name">${escapeHtml(job.name)}</div>
+            <div class="life-job-card__info">${escapeHtml(job.description)} / 難易度: ${job.difficulty}</div>
+            <div class="life-job-card__salary">給料: ${job.salary.toLocaleString()}円 (行動力 ${job.energyCost}消費)</div>
+            <div style="margin-top:0.5rem;">
+              <button class="life-btn life-btn--primary" data-job-id="${job.id}" ${canWork ? "" : "disabled"}>
+                ${canWork ? "この仕事をする" : "条件未達"}
+              </button>
+            </div>
+          `;
+          const btn = card.querySelector("button");
+          btn.addEventListener("click", () => {
+            if (canWork) doWork(job);
+          });
+          jobsListEl.appendChild(card);
+        });
+      }
+
+      function doWork(job) {
+        if (job.id === "restaurant") {
+          // ハンバーガー屋ミニゲームを起動
+          startBurgerGame(job);
+          return;
+        }
+        if (state.energy < job.energyCost) {
+          addLog("行動力が足りません。次の日まで待ってください。");
+          statusTextEl.textContent = "行動力が足りません。";
+          return;
+        }
+        state.money += job.salary;
+        state.job = job;
+        state.energy -= job.energyCost;
+        // 取引履歴に追加
+        state.transactions.unshift({ day: state.day, type: "income", amount: job.salary, description: job.name + "の給料" });
+        if (state.transactions.length > 50) state.transactions = state.transactions.slice(0, 50);
+        addLog(`${job.name}で働いて ${job.salary.toLocaleString()}円 を獲得しました。 (行動力 -${job.energyCost})`);
+        updateHUD();
+        renderJobs();
+        saveGame();
+        statusTextEl.textContent = `${job.name}で働きました。給料 ${job.salary.toLocaleString()}円 を獲得！`;
+      }
+
+      // ---- ハンバーガー屋ミニゲーム ----
+      const BURGER_ORDERS = [
+        { name: "チーズバーガー", steps: ["bun-bottom", "patty", "cheese", "bun-top"] },
+        { name: "チーズ抜きバーガー", steps: ["bun-bottom", "patty", "bun-top"] },
+        { name: "レタスバーガー", steps: ["bun-bottom", "lettuce", "patty", "bun-top"] },
+        { name: "ダブルチーズバーガー", steps: ["bun-bottom", "patty", "cheese", "patty", "cheese", "bun-top"] },
+      ];
+
+      const INGREDIENT_NAMES = {
+        "bun-bottom": "バンズ(下)",
+        "patty": "パティ",
+        "cheese": "チーズ",
+        "lettuce": "レタス",
+        "bun-top": "バンズ(上)",
+      };
+
+      const burgerState = {
+        active: false,
+        job: null,
+        orders: [],
+        currentOrder: 0,
+        assembly: [],
+        toastPhase: "idle", // idle, toasting, flipped, done
+        toastStart: 0,
+        toastFlipTime: 0,
+        toastQuality: 0, // 0=raw, 1=perfect, 2=burnt
+        mistakes: 0,
+        orderMistakes: 0,
+        completed: 0,
+        timeLeft: 60,
+        timer: null,
+        toastTimer: null,
+        rewardGiven: false,
+        serving: false,
+        feedback: "",
+        lastAdded: null,
+        lastIngredientAddAt: 0,
+        nextOrderTimeout: null,
+      };
+
+      function startBurgerGame(job) {
+        if (state.energy < job.energyCost) {
+          addLog("行動力が足りません。次の日まで待ってください。");
+          statusTextEl.textContent = "行動力が足りません。";
+          return;
+        }
+        // 既存タイマーをクリア
+        if (burgerState.timer) clearInterval(burgerState.timer);
+        if (burgerState.toastTimer) clearInterval(burgerState.toastTimer);
+        if (burgerState.nextOrderTimeout) clearTimeout(burgerState.nextOrderTimeout);
+        burgerState.timer = null;
+        burgerState.toastTimer = null;
+        burgerState.nextOrderTimeout = null;
+
+        // ゲーム初期化
+        burgerState.active = true;
+        burgerState.job = job;
+        burgerState.orders = [];
+        for (let i = 0; i < 3; i++) {
+          burgerState.orders.push(BURGER_ORDERS[Math.floor((state.day * 7 + i * 13) % BURGER_ORDERS.length)]);
+        }
+        burgerState.currentOrder = 0;
+        burgerState.mistakes = 0;
+        burgerState.completed = 0;
+        burgerState.timeLeft = 60;
+        burgerState.rewardGiven = false;
+        resetBurgerOrderState();
+
+        // オーバーレイ表示
+        const overlay = document.getElementById("burger-game-overlay");
+        overlay.style.display = "flex";
+        renderBurgerGame();
+        startBurgerTimer();
+      }
+
+      function resetBurgerOrderState() {
+        if (burgerState.toastTimer) clearInterval(burgerState.toastTimer);
+        burgerState.toastTimer = null;
+        burgerState.assembly = [];
+        burgerState.toastPhase = "idle";
+        burgerState.toastQuality = 0;
+        burgerState.toastStart = 0;
+        burgerState.toastFlipTime = 0;
+        burgerState.serving = false;
+        burgerState.lastAdded = null;
+        burgerState.lastIngredientAddAt = 0;
+        burgerState.feedback = "";
+        burgerState.orderMistakes = 0;
+      }
+
+      function updateToastGauge() {
+        const fill = document.getElementById("burger-toast-fill");
+        if (!fill) return;
+        const elapsed = Date.now() - burgerState.toastStart;
+        const pct = Math.min(100, (elapsed / 3000) * 100);
+        fill.style.width = pct + "%";
+        let kind = "raw";
+        if (pct >= 70) kind = "burnt";
+        else if (pct >= 40) kind = "perfect";
+        fill.className = "burger-toast__fill burger-toast__fill--" + kind;
+      }
+
+      function renderBurgerGame() {
+        const content = document.getElementById("burger-game-content");
+        if (!content) return;
+
+        const order = burgerState.orders[burgerState.currentOrder];
+        if (!order) {
+          finishBurgerGame();
+          return;
+        }
+
+        let html = '<div class="burger-game">';
+        // タイマー
+        const timerClass = burgerState.timeLeft <= 10 ? "burger-timer burger-timer--warning" : "burger-timer";
+        const timerDiv = document.createElement("div");
+        timerDiv.className = timerClass;
+        timerDiv.textContent = "残り時間: " + burgerState.timeLeft + "秒";
+        html += timerDiv.outerHTML;
+        // 注文票
+        html += `<div class="burger-order">
+          <div class="burger-order__title">📋 注文: ${escapeHtml(order.name)}</div>
+          <div class="burger-order__steps">手順: ${order.steps.map((s) => INGREDIENT_NAMES[s]).join(" → ")}</div>
+        </div>`;
+        // 操作フィードバック
+        html += '<div class="burger-feedback" id="burger-feedback" role="status" aria-live="polite">' + escapeHtml(burgerState.feedback || "注文票の手順どおりに具材を置いてください。") + '</div>';
+        // 調理台（組み立て）
+        html += '<div class="burger-assembly" id="burger-assembly">';
+        burgerState.assembly.forEach((item, idx) => {
+          let itemClass = "burger-assembly__item burger-assembly__item--" + item;
+          if (idx === burgerState.assembly.length - 1 && item === burgerState.lastAdded) {
+            itemClass += " burger-assembly__item--new";
+          }
+          const iDiv = document.createElement("div");
+          iDiv.className = itemClass;
+          iDiv.textContent = INGREDIENT_NAMES[item];
+          html += iDiv.outerHTML;
+        });
+        html += '</div>';
+        // バンズ焼き
+        if (burgerState.toastPhase !== "done" || burgerState.assembly.length === 0) {
+          html += '<div class="burger-toast">';
+          html += '<div>🔥 バンズを焼く</div>';
+          if (burgerState.toastPhase === "idle") {
+            html += '<button type="button" class="life-btn life-btn--primary" data-burger-action="start-toast">焼き始める</button>';
+          } else if (burgerState.toastPhase === "toasting") {
+            html += '<div class="burger-toast__gauge"><div class="burger-toast__fill burger-toast__fill--raw" id="burger-toast-fill" style="width:0%"></div></div>';
+            html += '<button type="button" class="life-btn life-btn--warning" data-burger-action="flip">裏返す</button>';
+          } else if (burgerState.toastPhase === "flipped") {
+            html += '<div class="burger-toast__gauge"><div class="burger-toast__fill burger-toast__fill--perfect" id="burger-toast-fill" style="width:50%"></div></div>';
+            html += '<button type="button" class="life-btn life-btn--success" data-burger-action="finish-toast">完成</button>';
+          }
+          html += '</div>';
+        }
+        // 具材ボタン（下側のバンズは焼き工程で自動追加するため含めない）
+        html += '<div class="burger-ingredients">';
+        const ingredients = ["patty", "cheese", "lettuce", "bun-top"];
+        ingredients.forEach((ing) => {
+          html += `<button type="button" class="burger-ingredient-btn" data-burger-action="add-ingredient" data-ingredient="${ing}">${INGREDIENT_NAMES[ing]}</button>`;
+        });
+        html += '</div>';
+        // アクション
+        html += '<div class="burger-actions">';
+        html += '<button type="button" class="life-btn life-btn--success" data-burger-action="serve">提供する</button>';
+        html += '<button type="button" class="life-btn life-btn--danger" data-burger-action="quit">仕事をやめる</button>';
+        html += '</div>';
+        // ステータス
+        html += `<div style="text-align:center;font-size:0.85rem;color:var(--color-text-muted);">完成: ${burgerState.completed} / ミス: ${burgerState.mistakes}</div>`;
+        html += '</div>';
+
+        content.innerHTML = html;
+
+        // トーストゲージ更新
+        if (burgerState.toastPhase === "toasting") {
+          updateToastGauge();
+        }
+      }
+
+      window._burgerStartToast = function() {
+        if (burgerState.toastPhase !== "idle") return;
+        burgerState.toastPhase = "toasting";
+        burgerState.toastStart = Date.now();
+        burgerState.feedback = "バンズを焼いています…";
+        if (burgerState.toastTimer) clearInterval(burgerState.toastTimer);
+        burgerState.toastTimer = setInterval(() => {
+          const elapsed = Date.now() - burgerState.toastStart;
+          updateToastGauge();
+          if (elapsed > 4000) {
+            clearInterval(burgerState.toastTimer);
+            burgerState.toastTimer = null;
+            burgerState.toastPhase = "idle";
+            burgerState.toastQuality = 2; // burnt
+            burgerState.mistakes++;
+            burgerState.orderMistakes++;
+            burgerState.feedback = "焼きすぎてしまいました。もう一度焼いてください。";
+            renderBurgerGame();
+          }
+        }, 100);
+        renderBurgerGame();
+      };
+
+      window._burgerFlip = function() {
+        if (burgerState.toastPhase !== "toasting") return;
+        if (burgerState.toastTimer) clearInterval(burgerState.toastTimer);
+        burgerState.toastTimer = null;
+        const elapsed = Date.now() - burgerState.toastStart;
+        if (elapsed < 1200) {
+          burgerState.toastQuality = 0; // raw
+          burgerState.mistakes++;
+          burgerState.orderMistakes++;
+          burgerState.feedback = "まだ生焼けです。";
+        } else if (elapsed < 2200) {
+          burgerState.toastQuality = 1; // perfect
+          burgerState.feedback = "いい焼き加減です！";
+        } else {
+          burgerState.toastQuality = 2; // burnt
+          burgerState.mistakes++;
+          burgerState.orderMistakes++;
+          burgerState.feedback = "焼きすぎです…";
+        }
+        burgerState.toastPhase = "flipped";
+        burgerState.toastFlipTime = Date.now();
+        renderBurgerGame();
+      };
+
+      window._burgerFinishToast = function() {
+        if (burgerState.toastPhase !== "flipped") return;
+        const elapsed = Date.now() - burgerState.toastFlipTime;
+        let finishQ = 1;
+        if (elapsed < 800) {
+          finishQ = 0; // raw
+        } else if (elapsed > 1600) {
+          finishQ = 2; // burnt
+        }
+        if (finishQ !== 1) {
+          burgerState.mistakes++;
+          burgerState.orderMistakes++;
+        }
+        // 表と裏の両方の焼き加減を統合（悪い方を採用）
+        if (burgerState.toastQuality === 2 || finishQ === 2) {
+          burgerState.toastQuality = 2;
+        } else if (burgerState.toastQuality === 0 || finishQ === 0) {
+          burgerState.toastQuality = 0;
+        } else {
+          burgerState.toastQuality = 1;
+        }
+        burgerState.toastPhase = "done";
+        // 自動追加: 下側のバンズ（重複しないように1回だけ）
+        if (!burgerState.assembly.includes("bun-bottom")) {
+          burgerState.assembly.push("bun-bottom");
+          burgerState.lastAdded = "bun-bottom";
+        }
+        if (burgerState.toastQuality === 1) burgerState.feedback = "きれいに焼けました！具材を順番に置いてください。";
+        else if (burgerState.toastQuality === 0) burgerState.feedback = "生焼けの部分があります。具材を順番に置いてください。";
+        else burgerState.feedback = "焦げてしまいました…。具材を順番に置いてください。";
+        renderBurgerGame();
+      };
+
+      window._burgerAddIngredient = function(ing) {
+        if (!burgerState.active || burgerState.serving) return;
+        if (!INGREDIENT_NAMES[ing] || ing === "bun-bottom") return;
+        if (burgerState.toastPhase !== "done") {
+          burgerState.feedback = "先にバンズを焼いてください。";
+          renderBurgerGame();
+          return;
+        }
+        // 連打による二重配置を防止（80ms以内の連続追加を無視）
+        const now = Date.now();
+        if (now - (burgerState.lastIngredientAddAt || 0) < 80) return;
+        burgerState.lastIngredientAddAt = now;
+        burgerState.assembly.push(ing);
+        burgerState.lastAdded = ing;
+        burgerState.feedback = INGREDIENT_NAMES[ing] + "を追加しました。";
+        renderBurgerGame();
+      };
+
+      window._burgerServe = function() {
+        if (!burgerState.active || burgerState.serving) return;
+        const order = burgerState.orders[burgerState.currentOrder];
+        if (!order) return;
+        if (burgerState.toastPhase !== "done") {
+          burgerState.feedback = "先にバンズを焼いてください。";
+          renderBurgerGame();
+          return;
+        }
+        burgerState.serving = true;
+
+        // 正解データと配置データを同一形式（ID文字列の配列）で比較
+        const expected = order.steps.slice();
+        const actual = burgerState.assembly.slice();
+        const maxLen = Math.max(expected.length, actual.length);
+        let firstMismatch = -1;
+        for (let i = 0; i < maxLen; i++) {
+          if (expected[i] !== actual[i]) {
+            firstMismatch = i;
+            break;
+          }
+        }
+        const isMatch = firstMismatch === -1;
+
+        // 評価
+        // 焼き加減のミスは flip / finish の時点で mistakes に計上済み。
+        // この注文の焼き工程でミスが1回でもあった場合、または焼き上がりが「完璧」でない場合は「良好」とする。
+        let grade;
+        if (isMatch) {
+          grade = (burgerState.toastQuality === 1 && burgerState.orderMistakes === 0) ? "perfect" : "good";
+        } else {
+          burgerState.mistakes++;
+          grade = "fail";
+        }
+
+        // デバッグログ
+        const debugInfo = {
+          orderName: order.name,
+          expected: expected.slice(),
+          actual: actual.slice(),
+          expectedLength: expected.length,
+          actualLength: actual.length,
+          firstMismatchIndex: firstMismatch,
+          expectedAtMismatch: firstMismatch >= 0 ? expected[firstMismatch] : null,
+          actualAtMismatch: firstMismatch >= 0 ? actual[firstMismatch] : null,
+          matched: isMatch,
+          toastQuality: burgerState.toastQuality,
+          orderMistakes: burgerState.orderMistakes,
+          grade: grade,
+          gradeText: { perfect: "完璧", good: "良好", ok: "普通", fail: "失敗" }[grade],
+          mistakes: burgerState.mistakes,
+        };
+        console.log("[BurgerGame] 注文判定", JSON.stringify(debugInfo));
+
+        // 評価表示
+        const gradeText = { perfect: "完璧", good: "良好", ok: "普通", fail: "失敗" }[grade];
+        const gradeClass = "burger-result__grade burger-result__grade--" + grade;
+        const content = document.getElementById("burger-game-content");
+        if (content) {
+          content.innerHTML = "";
+          const resultDiv = document.createElement("div");
+          resultDiv.className = "burger-result";
+          const gradeDiv = document.createElement("div");
+          gradeDiv.className = gradeClass;
+          gradeDiv.textContent = gradeText;
+          resultDiv.appendChild(gradeDiv);
+          const orderP = document.createElement("p");
+          orderP.textContent = "注文: " + order.name;
+          resultDiv.appendChild(orderP);
+          const judgeP = document.createElement("p");
+          judgeP.textContent = isMatch ? "注文どおりに完成しました。" : "注文と一致しませんでした。（不一致位置: " + (firstMismatch + 1) + "番目）";
+          resultDiv.appendChild(judgeP);
+          const mistakeP = document.createElement("p");
+          mistakeP.textContent = "ミス: " + burgerState.mistakes + "回";
+          resultDiv.appendChild(mistakeP);
+          content.appendChild(resultDiv);
+        }
+
+        // 正しく完成できた注文のみ完成数に加算
+        if (isMatch) burgerState.completed++;
+        burgerState.currentOrder++;
+
+        // 次の注文または終了
+        if (burgerState.nextOrderTimeout) clearTimeout(burgerState.nextOrderTimeout);
+        burgerState.nextOrderTimeout = setTimeout(() => {
+          burgerState.nextOrderTimeout = null;
+          if (!burgerState.active) return;
+          if (burgerState.currentOrder < burgerState.orders.length && burgerState.timeLeft > 0) {
+            resetBurgerOrderState();
+            renderBurgerGame();
+          } else {
+            finishBurgerGame();
+          }
+        }, 1500);
+      };
+
+      window._burgerQuit = function() {
+        if (!burgerState.active) return;
+        finishBurgerGame(true);
+      };
+
+      function startBurgerTimer() {
+        if (burgerState.timer) clearInterval(burgerState.timer);
+        burgerState.timer = setInterval(() => {
+          burgerState.timeLeft--;
+          if (burgerState.timeLeft <= 0) {
+            clearInterval(burgerState.timer);
+            burgerState.timer = null;
+            finishBurgerGame();
+          } else {
+            // タイマー表示のみ更新（DOM再構築を避ける）
+            const timerEl = document.querySelector(".burger-timer");
+            if (timerEl) {
+              timerEl.textContent = "残り時間: " + burgerState.timeLeft + "秒";
+              if (burgerState.timeLeft <= 10) {
+                timerEl.classList.add("burger-timer--warning");
+              }
+            }
+          }
+        }, 1000);
+      }
+
+      function finishBurgerGame(quit) {
+        if (burgerState.rewardGiven) return;
+        burgerState.rewardGiven = true;
+        burgerState.active = false;
+        burgerState.serving = false;
+        if (burgerState.timer) {
+          clearInterval(burgerState.timer);
+          burgerState.timer = null;
+        }
+        if (burgerState.toastTimer) {
+          clearInterval(burgerState.toastTimer);
+          burgerState.toastTimer = null;
+        }
+        if (burgerState.nextOrderTimeout) {
+          clearTimeout(burgerState.nextOrderTimeout);
+          burgerState.nextOrderTimeout = null;
+        }
+
+        const job = burgerState.job;
+        const baseSalary = job.salary;
+        const completed = burgerState.completed;
+        const mistakes = burgerState.mistakes;
+        const totalOrders = burgerState.orders.length;
+
+        // 評価による追加報酬
+        let bonus = 0;
+        if (completed === totalOrders && mistakes === 0) bonus = Math.floor(baseSalary * 0.5);
+        else if (completed >= totalOrders * 0.66) bonus = Math.floor(baseSalary * 0.2);
+        else if (completed >= 1) bonus = 0;
+        else bonus = -Math.floor(baseSalary * 0.3);
+
+        const totalPay = Math.max(0, baseSalary + bonus);
+
+        // 給料支払い
+        state.money += totalPay;
+        state.energy -= job.energyCost;
+        state.job = job;
+
+        // 取引履歴
+        state.transactions.unshift({ day: state.day, type: "income", amount: totalPay, description: job.name + "の給料 (完了:" + completed + "/" + totalOrders + ", ミス:" + mistakes + ")" });
+        if (state.transactions.length > 50) state.transactions = state.transactions.slice(0, 50);
+
+        // 評判変化
+        if (completed === totalOrders && mistakes === 0) state.reputation = Math.min(100, state.reputation + 3);
+        else if (mistakes > 3) state.reputation = Math.max(0, state.reputation - 2);
+
+        addLog(`${job.name}で働きました。完了: ${completed}/${totalOrders}, ミス: ${mistakes}回, 給料: ${totalPay.toLocaleString()}円`);
+
+        // オーバーレイを閉じる
+        const overlay = document.getElementById("burger-game-overlay");
+        overlay.style.display = "none";
+
+        updateHUD();
+        renderJobs();
+        saveGame();
+
+        let resultMsg = `${job.name}終了。完了: ${completed}/${totalOrders}, ミス: ${mistakes}回, 給料: ${totalPay.toLocaleString()}円`;
+        if (quit) resultMsg += " (途中で終了)";
+        statusTextEl.textContent = resultMsg;
+      }
+
+      // クリック処理はイベント委譲で一度だけ登録（二重登録防止・マウス/タッチ両対応）
+      const burgerContentEl = document.getElementById("burger-game-content");
+      if (burgerContentEl) {
+        burgerContentEl.addEventListener("click", (e) => {
+          const target = e.target.closest ? e.target.closest("[data-burger-action]") : null;
+          if (!target || target.disabled) return;
+          const action = target.getAttribute("data-burger-action");
+          if (action === "start-toast") window._burgerStartToast();
+          else if (action === "flip") window._burgerFlip();
+          else if (action === "finish-toast") window._burgerFinishToast();
+          else if (action === "add-ingredient") window._burgerAddIngredient(target.getAttribute("data-ingredient"));
+          else if (action === "serve") window._burgerServe();
+          else if (action === "quit") window._burgerQuit();
+        });
+      }
+
+      // ---- 買い物パネル ----
+      function renderShop() {
+        shopListEl.innerHTML = "";
+        SHOP_ITEMS.forEach((item) => {
+          if (item.oneTime && state.inventory.includes(item.id)) return;
+
+          const canBuy = state.money >= item.price;
+          const card = document.createElement("div");
+          card.className = "life-job-card";
+
+          const nameEl = document.createElement("div");
+          nameEl.className = "life-job-card__name";
+          nameEl.textContent = item.icon + " " + item.name;
+
+          const infoEl = document.createElement("div");
+          infoEl.className = "life-job-card__info";
+          infoEl.textContent = item.description;
+
+          const priceEl = document.createElement("div");
+          priceEl.className = "life-job-card__salary";
+          priceEl.textContent = "価格: " + item.price.toLocaleString() + "円";
+
+          const btn = document.createElement("button");
+          btn.className = "life-btn " + (canBuy ? "life-btn--success" : "life-btn--primary");
+          btn.textContent = canBuy ? "購入" : "お金が足りません";
+          btn.disabled = !canBuy;
+          btn.addEventListener("click", () => {
+            if (canBuy) buyItem(item);
+          });
+
+          const actionsEl = document.createElement("div");
+          actionsEl.style.marginTop = "0.5rem";
+          actionsEl.appendChild(btn);
+
+          card.appendChild(nameEl);
+          card.appendChild(infoEl);
+          card.appendChild(priceEl);
+          card.appendChild(actionsEl);
+          shopListEl.appendChild(card);
+        });
+      }
+
+      function buyItem(item) {
+        if (state.money < item.price) {
+          addLog("お金が足りません。");
+          return;
+        }
+        if (item.oneTime && state.inventory.includes(item.id)) {
+          addLog("すでに所持しています。");
+          return;
+        }
+        state.money -= item.price;
+        state.transactions.unshift({ day: state.day, type: "expense", amount: item.price, description: item.name + "を購入" });
+        if (state.transactions.length > 50) state.transactions = state.transactions.slice(0, 50);
+        if (item.oneTime) state.inventory.push(item.id);
+        if (item.id === "phone") {
+          state.hasPhone = true;
+          addLog("スマートフォンを購入しました！アプリが利用可能になりました。");
+          // ウェルカム通知
+          state.notifications.unshift({ id: state.nextNotificationId++, title: "スマートフォンを購入しました", body: "アプリが利用可能になりました。求人アプリで仕事を探しましょう。", read: false, day: state.day, type: "system" });
+          // ウェルカムメッセージ
+          state.messages.unshift({ id: state.nextMessageId++, from: "システム", body: "スマートフォンの購入ありがとうございます。各アプリをご利用ください。", read: false, day: state.day });
+        } else if (item.id === "apartment_medium") {
+          state.housing = "apartment_medium";
+          addLog("中規模アパートに引っ越しました。生活費が安くなりました。");
+        } else {
+          addLog(`${item.name} を購入しました。`);
+        }
+        updateHUD();
+        renderShop();
+        renderPhone();
+        saveGame();
+        statusTextEl.textContent = `${item.name} を購入しました。`;
+      }
+
+      // ---- スマホパネル ----
+      function renderPhone() {
+        phoneAreaEl.innerHTML = "";
+        if (!state.hasPhone) {
+          phoneAreaEl.innerHTML = `
+            <div class="life-phone life-phone__locked">
+              <div class="life-phone__screen">
+                <div class="life-phone__header">📱 スマートフォン</div>
+                <p style="text-align:center;color:var(--color-text-secondary);margin-top:2rem;">
+                  スマートフォンを所持していません。<br>
+                  買い物タブで500,000円で購入できます。
+                </p>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        phoneAreaEl.innerHTML = `
+          <div class="life-phone">
+            <div class="life-phone__screen">
+              <div class="life-phone__header">📱 スマートフォン
+                <span id="life-notif-badge" style="background:var(--color-error);color:#fff;border-radius:50%;padding:0.1rem 0.4rem;font-size:0.7rem;margin-left:0.5rem;${state.notifications.filter(n=>!n.read).length > 0 ? '' : 'display:none;'}">${state.notifications.filter(n=>!n.read).length}</span>
+              </div>
+              <div class="life-phone__app" data-app="jobs">
+                <span class="life-phone__app-icon">📋</span>
+                <span class="life-phone__app-name">求人アプリ</span>
+              </div>
+              <div class="life-phone__app" data-app="bank">
+                <span class="life-phone__app-icon">🏦</span>
+                <span class="life-phone__app-name">銀行アプリ</span>
+              </div>
+              <div class="life-phone__app" data-app="news">
+                <span class="life-phone__app-icon">📰</span>
+                <span class="life-phone__app-name">ニュースアプリ</span>
+              </div>
+              <div class="life-phone__app" data-app="ads">
+                <span class="life-phone__app-icon">📢</span>
+                <span class="life-phone__app-name">広告アプリ</span>
+              </div>
+              <div class="life-phone__app" data-app="messages">
+                <span class="life-phone__app-icon">💬</span>
+                <span class="life-phone__app-name">メッセージアプリ</span>
+                ${state.messages.filter(m=>!m.read).length > 0 ? '<span style="background:var(--color-error);color:#fff;border-radius:50%;padding:0.1rem 0.4rem;font-size:0.7rem;margin-left:auto;">' + state.messages.filter(m=>!m.read).length + '</span>' : ''}
+              </div>
+              <div class="life-phone__app" data-app="notifications">
+                <span class="life-phone__app-icon">🔔</span>
+                <span class="life-phone__app-name">通知</span>
+                ${state.notifications.filter(n=>!n.read).length > 0 ? '<span style="background:var(--color-error);color:#fff;border-radius:50%;padding:0.1rem 0.4rem;font-size:0.7rem;margin-left:auto;">' + state.notifications.filter(n=>!n.read).length + '</span>' : ''}
+              </div>
+            </div>
+          </div>
+        `;
+
+        // アプリクリックイベント
+        phoneAreaEl.querySelectorAll(".life-phone__app").forEach((app) => {
+          app.addEventListener("click", () => {
+            const appName = app.getAttribute("data-app");
+            openPhoneApp(appName);
+          });
+        });
+      }
+
+      // ---- 住居パネル ----
+      function renderHousing() {
+        housingListEl.innerHTML = "";
+        const currentHousing = HOUSING_TYPES.find((h) => h.id === state.housing) || HOUSING_TYPES[0];
+        HOUSING_TYPES.forEach((housing) => {
+          const owned = state.housing === housing.id || state.lifeRecords.housingHistory.includes(housing.id);
+          const canBuy = state.money >= housing.price && !owned;
+          const card = document.createElement("div");
+          card.className = "life-job-card";
+          card.innerHTML = `
+            <div class="life-job-card__name">${housing.icon} ${escapeHtml(housing.name)}</div>
+            <div class="life-job-card__info">${escapeHtml(housing.description)}</div>
+            <div class="life-job-card__salary">価格: ${housing.price.toLocaleString()}円 / 日額費用: ${housing.dailyCost.toLocaleString()}円</div>
+            <div style="margin-top:0.5rem;">
+              <button class="life-btn life-btn--primary"></button>
+            </div>
+          `;
+          const btn = card.querySelector("button");
+          btn.textContent = owned ? "所持済み" : (canBuy ? "購入" : "お金が足りません");
+          btn.disabled = !(canBuy || owned);
+          btn.className = "life-btn " + (canBuy ? "life-btn--success" : "life-btn--primary");
+          btn.addEventListener("click", () => {
+            if (owned) {
+              state.housing = housing.id;
+              addLog(`${housing.name}に引っ越しました。`);
+              updateHUD();
+              renderHousing();
+              saveGame();
+              statusTextEl.textContent = `${housing.name}に引っ越しました。`;
+            } else if (canBuy) {
+              state.money -= housing.price;
+              state.housing = housing.id;
+              if (!state.lifeRecords.housingHistory.includes(housing.id)) {
+                state.lifeRecords.housingHistory.push(housing.id);
+              }
+              state.transactions.unshift({ day: state.day, type: "expense", amount: housing.price, description: housing.name + "を購入" });
+              if (state.transactions.length > 50) state.transactions = state.transactions.slice(0, 50);
+              addLog(`${housing.name}を購入し、引っ越しました。`);
+              updateHUD();
+              renderHousing();
+              renderShop();
+              saveGame();
+              statusTextEl.textContent = `${housing.name}を購入しました。`;
+            }
+          });
+          housingListEl.appendChild(card);
+        });
+        currentHousingEl.innerHTML = `<strong>現在の住居:</strong> ${currentHousing.icon} ${escapeHtml(currentHousing.name)} (日額費用: ${currentHousing.dailyCost.toLocaleString()}円)`;
+      }
+
+      // ---- 家具パネル ----
+      function renderFurniture() {
+        furnitureListEl.innerHTML = "";
+        FURNITURE.forEach((item) => {
+          const owned = state.furniture.includes(item.id);
+          const canBuy = state.money >= item.price && !owned;
+          const card = document.createElement("div");
+          card.className = "life-job-card";
+          card.innerHTML = `
+            <div class="life-job-card__name">${item.icon} ${escapeHtml(item.name)}</div>
+            <div class="life-job-card__info">${escapeHtml(item.description)}</div>
+            <div class="life-job-card__salary">価格: ${item.price.toLocaleString()}円</div>
+            <div style="margin-top:0.5rem;">
+              <button class="life-btn life-btn--primary"></button>
+            </div>
+          `;
+          const btn = card.querySelector("button");
+          btn.textContent = owned ? "所持済み" : (canBuy ? "購入" : "お金が足りません");
+          btn.disabled = !canBuy;
+          btn.className = "life-btn " + (canBuy ? "life-btn--success" : "life-btn--primary");
+          btn.addEventListener("click", () => {
+            if (canBuy) {
+              state.money -= item.price;
+              state.furniture.push(item.id);
+              if (!state.lifeRecords.furnitureHistory.includes(item.id)) {
+                state.lifeRecords.furnitureHistory.push(item.id);
+              }
+              state.transactions.unshift({ day: state.day, type: "expense", amount: item.price, description: item.name + "を購入" });
+              if (state.transactions.length > 50) state.transactions = state.transactions.slice(0, 50);
+              addLog(`${item.name}を購入しました。`);
+              updateHUD();
+              renderFurniture();
+              saveGame();
+              statusTextEl.textContent = `${item.name}を購入しました。`;
+            }
+          });
+          furnitureListEl.appendChild(card);
+        });
+        // 所持家具の表示
+        if (state.furniture.length === 0) {
+          ownedFurnitureEl.innerHTML = "<p style='color:var(--color-text-muted);'>家具を所持していません。</p>";
+        } else {
+          let html = "<strong>所持家具:</strong><br>";
+          state.furniture.forEach((id) => {
+            const item = FURNITURE.find((f) => f.id === id);
+            if (item) html += `${item.icon} ${escapeHtml(item.name)} `;
+          });
+          ownedFurnitureEl.innerHTML = html;
+        }
+      }
+
+      // ---- NPCパネル ----
+      function renderNPC() {
+        npcListEl.innerHTML = "";
+        NPCS.forEach((npc) => {
+          if (!state.npcRelations[npc.id]) {
+            state.npcRelations[npc.id] = npc.initialRelation;
+            if (!state.lifeRecords.npcsMet.includes(npc.id)) {
+              state.lifeRecords.npcsMet.push(npc.id);
+            }
+          }
+          const relation = state.npcRelations[npc.id];
+          const card = document.createElement("div");
+          card.className = "life-job-card";
+          card.innerHTML = `
+            <div class="life-job-card__name">${escapeHtml(npc.name)}</div>
+            <div class="life-job-card__info">${escapeHtml(npc.description)} / 性格: ${npc.personality}</div>
+            <div class="life-job-card__salary">関係性: ${relation}/100</div>
+            <div style="margin-top:0.5rem;">
+              <button class="life-btn life-btn--primary" data-npc-id="${npc.id}">話しかける</button>
+            </div>
+          `;
+          const btn = card.querySelector("button");
+          btn.addEventListener("click", () => {
+            talkToNPC(npc);
+          });
+          npcListEl.appendChild(card);
+        });
+      }
+
+      function talkToNPC(npc) {
+        const relation = state.npcRelations[npc.id] || npc.initialRelation;
+        let body = `<p>${escapeHtml(npc.description)}</p>`;
+        body += `<p>関係性: ${relation}/100</p>`;
+
+        const choices = [
+          { text: "挨拶する", effect: { relation: 2 }, result: `${npc.name}と挨拶しました。` },
+          { text: "世間話をする", effect: { relation: 3, energy: -1 }, result: `${npc.name}と世間話をしました。` },
+        ];
+
+        if (relation >= 50) {
+          choices.push({ text: "相談する", effect: { relation: 5, credit: 2 }, result: `${npc.name}に相談しました。信用が少し上がりました。` });
+        }
+        if (relation >= 80) {
+          choices.push({ text: "親友になる", effect: { relation: 10, reputation: 5 }, result: `${npc.name}と親友になりました！` });
+        }
+
+        choices.push({ text: "別れる", effect: {}, result: "" });
+
+        const modalChoices = choices.map((choice) => ({
+          text: choice.text,
+          action: () => {
+            closeModal();
+            if (choice.effect.relation) {
+              state.npcRelations[npc.id] = Math.min(100, (state.npcRelations[npc.id] || npc.initialRelation) + choice.effect.relation);
+            }
+            if (choice.effect.energy) state.energy = Math.max(0, state.energy + choice.effect.energy);
+            if (choice.effect.credit) state.credit = Math.min(100, state.credit + choice.effect.credit);
+            if (choice.effect.reputation) state.reputation = Math.min(100, state.reputation + choice.effect.reputation);
+            if (choice.result) addLog(choice.result);
+            // NPCメッセージ送信（関係性が高い場合）
+            if (state.hasPhone && state.npcRelations[npc.id] >= 60) {
+              state.messages.unshift({ id: state.nextMessageId++, from: npc.name, body: `${npc.name}からメッセージが届きました。`, read: false, day: state.day });
+            }
+            updateHUD();
+            renderNPC();
+            saveGame();
+            if (choice.result) statusTextEl.textContent = choice.result;
+          },
+        }));
+
+        showModal(npc.name + "との会話", body, modalChoices);
+      }
+
+      // ---- 人生の記録パネル ----
+      function renderRecords() {
+        const lr = state.lifeRecords;
+        let html = "";
+        html += `<div style="margin-bottom:1rem;"><strong>📅 生きた日数:</strong> ${state.day}日</div>`;
+        html += `<div style="margin-bottom:1rem;"><strong>💼 総収入:</strong> ${lr.totalIncome.toLocaleString()}円</div>`;
+        html += `<div style="margin-bottom:1rem;"><strong>💸 総支出:</strong> ${lr.totalExpense.toLocaleString()}円</div>`;
+        html += `<div style="margin-bottom:1rem;"><strong>🏠 現在の住居:</strong> ${(HOUSING_TYPES.find(h => h.id === state.housing) || HOUSING_TYPES[0]).name}</div>`;
+        html += `<div style="margin-bottom:1rem;"><strong>🛋️ 所持家具:</strong> ${state.furniture.length}個</div>`;
+        html += `<div style="margin-bottom:1rem;"><strong>👥 NPC関係:</strong><br>`;
+        NPCS.forEach((npc) => {
+          const rel = state.npcRelations[npc.id] || npc.initialRelation;
+          html += `  ${escapeHtml(npc.name)}: ${rel}/100<br>`;
+        });
+        html += `</div>`;
+        html += `<div style="margin-bottom:1rem;"><strong>🏆 到達エンディング:</strong> ${lr.endingsReached.length > 0 ? lr.endingsReached.map(e => ENDINGS.find(en => en.id === e)?.name || e).join(", ") : "なし"}</div>`;
+        
+        // エンディング条件チェック
+        let endingHtml = "";
+        ENDINGS.forEach((ending) => {
+          const reached = lr.endingsReached.includes(ending.id);
+          const canReach = ending.condition(state);
+          endingHtml += `<div style="margin-bottom:0.5rem;padding:0.5rem;border:1px solid var(--color-border);border-radius:6px;${reached ? 'background:var(--color-success);color:#fff;' : (canReach ? 'border-color:var(--color-primary);' : 'opacity:0.6;')}">
+            <strong>${escapeHtml(ending.name)}</strong>${reached ? " ✅" : (canReach ? " ⚡達成可能" : "")}<br>
+            <span style="font-size:0.8rem;">${escapeHtml(ending.description)}</span>
+          </div>`;
+        });
+        endingStatusEl.innerHTML = endingHtml;
+
+        // エンディング発生チェック
+        if (!state.endingTriggered) {
+          const reachedEnding = ENDINGS.find((e) => e.condition(state) && !lr.endingsReached.includes(e.id));
+          if (reachedEnding) {
+            state.endingTriggered = true;
+            state.endingId = reachedEnding.id;
+            if (!lr.endingsReached.includes(reachedEnding.id)) {
+              lr.endingsReached.push(reachedEnding.id);
+            }
+            // エンディング表示
+            setTimeout(() => {
+              showModal("🏆 エンディング: " + reachedEnding.name, `<p>${escapeHtml(reachedEnding.description)}</p><p style="margin-top:1rem;">おめでとうございます！</p>`, [
+                { text: "新しい人生を始める", action: () => { closeModal(); resetGame(); } },
+                { text: "記録を確認する", action: () => closeModal() },
+              ]);
+            }, 500);
+          }
+        }
+
+        recordsContentEl.innerHTML = html;
+      }
+
+      // ---- 人生の記録を更新 ----
+      function updateLifeRecords() {
+        const lr = state.lifeRecords;
+        lr.daysLived = state.day;
+        // 総収入・総支出を計算
+        lr.totalIncome = state.transactions.filter(t => t.type === "income").reduce((sum, t) => sum + t.amount, 0);
+        lr.totalExpense = state.transactions.filter(t => t.type === "expense").reduce((sum, t) => sum + t.amount, 0);
+        // 職業履歴
+        if (state.job && !lr.jobs.includes(state.job.id)) {
+          lr.jobs.push(state.job.id);
+        }
+      }
+
+      function openPhoneApp(appName) {
+        if (!state.hasPhone) {
+          showModal("📱 スマートフォン", "スマートフォンを所持していません。買い物タブで500,000円で購入できます。", [{ text: "閉じる", action: () => closeModal() }]);
+          return;
+        }
+
+        const apps = {
+          jobs: function() {
+            let body = "<h3>📋 求人情報</h3>";
+            const availableJobs = JOBS.filter((job) => {
+              if (!job.requirement) return true;
+              if (job.requirement.reputation && state.reputation < job.requirement.reputation) return false;
+              if (job.requirement.credit && state.credit < job.requirement.credit) return false;
+              return true;
+            });
+            if (availableJobs.length === 0) {
+              body += "<p>現在利用可能な求人情報はありません。</p>";
+            } else {
+              availableJobs.forEach((job) => {
+                body += `<div style="margin-bottom:0.75rem;padding:0.5rem;border:1px solid var(--color-border);border-radius:6px;">
+                  <strong>${escapeHtml(job.name)}</strong><br>
+                  <span style="font-size:0.85rem;color:var(--color-text-secondary);">${escapeHtml(job.description)}</span><br>
+                  <span style="color:var(--color-success);font-weight:600;">給料: ${job.salary.toLocaleString()}円</span> / 難易度: ${job.difficulty}
+                </div>`;
+              });
+            }
+            showModal("📋 求人アプリ", body, [{ text: "閉じる", action: () => closeModal() }]);
+          },
+          bank: function() {
+            let body = "<h3>🏦 銀行アプリ</h3>";
+            body += `<p><strong>現在の残高:</strong> ${state.money.toLocaleString()}円</p>`;
+            body += "<h4>取引履歴</h4>";
+            if (state.transactions.length === 0) {
+              body += "<p style='color:var(--color-text-muted);'>取引履歴はありません。</p>";
+            } else {
+              body += "<div style='max-height:200px;overflow-y:auto;'>";
+              state.transactions.slice(0, 20).forEach((t) => {
+                const color = t.type === "income" ? "var(--color-success)" : "var(--color-error)";
+                const sign = t.type === "income" ? "+" : "-";
+                body += `<div style="padding:0.25rem 0;border-bottom:1px solid var(--color-border);font-size:0.85rem;">
+                  <span style="color:var(--color-text-muted);">${t.day}日目</span> 
+                  <span style="color:${color};font-weight:600;">${sign}${t.amount.toLocaleString()}円</span> 
+                  ${escapeHtml(t.description)}
+                </div>`;
+              });
+              body += "</div>";
+            }
+            showModal("🏦 銀行アプリ", body, [{ text: "閉じる", action: () => closeModal() }]);
+          },
+          news: function() {
+            let body = "<h3>📰 ニュースアプリ</h3>";
+            const newsItems = [
+              { title: "経済好調、求人増加", body: "景気の回復により、各業界で求人が増加しています。" },
+              { title: "物価上昇に注意", body: "最近の物価上昇により、生活費が増加する可能性があります。" },
+              { title: "プログラマー需要拡大", body: "IT業界の人手不足が続いており、プログラマーの需要が高まっています。" },
+            ];
+            newsItems.forEach((item) => {
+              body += `<div style="margin-bottom:0.75rem;padding:0.5rem;border:1px solid var(--color-border);border-radius:6px;">
+                <strong>${escapeHtml(item.title)}</strong><br>
+                <span style="font-size:0.85rem;color:var(--color-text-secondary);">${escapeHtml(item.body)}</span>
+              </div>`;
+            });
+            showModal("📰 ニュースアプリ", body, [{ text: "閉じる", action: () => closeModal() }]);
+          },
+          ads: function() {
+            let body = "<h3>📢 広告アプリ</h3>";
+            
+            // 通常広告
+            body += "<h4> usual ads</h4>";
+            // 通常広告（日付ベースでシャッフル）
+            const shuffledAds = [...NORMAL_ADS].sort((a, b) => {
+              const hashA = a.id.split("").reduce((acc, c) => acc + c.charCodeAt(0), state.day);
+              const hashB = b.id.split("").reduce((acc, c) => acc + c.charCodeAt(0), state.day);
+              return hashA - hashB;
+            }).slice(0, 3);
+            shuffledAds.forEach((ad) => {
+              body += `<div style="margin-bottom:0.75rem;padding:0.5rem;border:1px solid var(--color-border);border-radius:6px;">
+                <strong>${escapeHtml(ad.title)}</strong><br>
+                <span style="font-size:0.85rem;color:var(--color-text-secondary);">${escapeHtml(ad.body)}</span>
+              </div>`;
+            });
+
+            // 怪しい求人広告（低確率・条件付き）
+            if (state.hasPhone && state.day >= 5) {
+              const availableSuspicious = SUSPICIOUS_ADS.filter((ad) => {
+                if (state.completedEvents.includes(ad.id)) return false;
+                if (state.day < ad.minDay) return false;
+                if (state.reputation < ad.minReputation) return false;
+                // 低確率で表示（日付ベースの疑似乱数）
+                const pseudoRandom = (state.day * 31 + ad.id.length * 7) % 100;
+                return pseudoRandom < 15; // 15%の確率
+              });
+              
+              if (availableSuspicious.length > 0) {
+                body += "<h4 style='color:var(--color-warning);margin-top:1rem;'>⚠️ 特別な求人</h4>";
+                availableSuspicious.forEach((ad) => {
+                  body += `<div style="margin-bottom:0.75rem;padding:0.5rem;border:2px solid var(--color-warning);border-radius:6px;background:var(--color-bg-secondary);">
+                    <strong style="color:var(--color-warning);">${escapeHtml(ad.title)}</strong><br>
+                    <span style="font-size:0.85rem;color:var(--color-text-secondary);">${escapeHtml(ad.body)}</span><br>
+                    <button class="life-btn life-btn--warning" style="margin-top:0.5rem;" onclick="window._lifeShowSuspicious('${ad.id}')">詳細を見る</button>
+                  </div>`;
+                });
+              }
+            }
+
+            showModal("📢 広告アプリ", body, [{ text: "閉じる", action: () => closeModal() }]);
+          },
+          messages: function() {
+            let body = "<h3>💬 メッセージ</h3>";
+            if (state.messages.length === 0) {
+              body += "<p style='color:var(--color-text-muted);'>メッセージはありません。</p>";
+            } else {
+              body += "<div style='max-height:300px;overflow-y:auto;'>";
+              state.messages.forEach((msg) => {
+                if (!msg.read) msg.read = true;
+                body += `<div style="margin-bottom:0.75rem;padding:0.5rem;border:1px solid var(--color-border);border-radius:6px;${msg.read ? 'opacity:0.8;' : ''}">
+                  <div style="font-weight:600;color:var(--color-primary);">${escapeHtml(msg.from)}</div>
+                  <div style="font-size:0.8rem;color:var(--color-text-muted);">${msg.day}日目</div>
+                  <div style="margin-top:0.25rem;">${escapeHtml(msg.body)}</div>
+                </div>`;
+              });
+              body += "</div>";
+            }
+            showModal("💬 メッセージアプリ", body, [{ text: "閉じる", action: () => { closeModal(); renderPhone(); } }]);
+          },
+          notifications: function() {
+            let body = "<h3>🔔 通知</h3>";
+            if (state.notifications.length === 0) {
+              body += "<p style='color:var(--color-text-muted);'>通知はありません。</p>";
+            } else {
+              body += "<div style='max-height:300px;overflow-y:auto;'>";
+              state.notifications.forEach((notif) => {
+                if (!notif.read) notif.read = true;
+                body += `<div style="margin-bottom:0.75rem;padding:0.5rem;border:1px solid var(--color-border);border-radius:6px;${notif.read ? 'opacity:0.8;' : 'border-color:var(--color-primary);'}">
+                  <div style="font-weight:600;">${escapeHtml(notif.title)}</div>
+                  <div style="font-size:0.8rem;color:var(--color-text-muted);">${notif.day}日目</div>
+                  <div style="margin-top:0.25rem;">${escapeHtml(notif.body)}</div>
+                </div>`;
+              });
+              body += "</div>";
+            }
+            showModal("🔔 通知", body, [{ text: "すべて既読", action: () => { state.notifications.forEach(n => n.read = true); saveGame(); renderPhone(); closeModal(); } }, { text: "閉じる", action: () => { closeModal(); renderPhone(); } }]);
+          },
+        };
+
+        const app = apps[appName];
+        if (app) {
+          app();
+          saveGame();
+        }
+      }
+
+      // ---- 怪しい求人の詳細表示 ----
+      window._lifeShowSuspicious = function(adId) {
+        const ad = SUSPICIOUS_ADS.find((a) => a.id === adId);
+        if (!ad) return;
+        const body = `
+          <h3 style="color:var(--color-warning);">${escapeHtml(ad.title)}</h3>
+          <p>${escapeHtml(ad.body)}</p>
+          <p style="font-size:0.85rem;color:var(--color-text-muted);">${escapeHtml(ad.description)}</p>
+          <p style="font-weight:600;">報酬: ${ad.reward.toLocaleString()}円</p>
+          <p style="font-size:0.8rem;color:var(--color-error);">※ 失敗した場合、${ad.penalty.toLocaleString()}円のペナルティが発生する可能性があります。</p>
+        `;
+        showModal(ad.title, body, [
+          { text: "引き受ける", action: () => { closeModal(); processSuspiciousJob(ad); } },
+          { text: "断る", action: () => { closeModal(); addLog(`${ad.title}を断りました。`); } },
+        ]);
+      };
+
+      // ---- 怪しい仕事を処理 ----
+      function processSuspiciousJob(ad) {
+        // 成功/失敗の判定（日付ベースの疑似乱数）
+        const pseudoRandom = (state.day * 17 + ad.id.length * 13) % 100;
+        const success = pseudoRandom < (ad.successRate * 100);
+
+        if (success) {
+          state.money += ad.reward;
+          state.reputation = Math.min(100, state.reputation + 5);
+          state.credit = Math.min(100, state.credit + 3);
+          state.completedEvents.push(ad.id);
+          state.transactions.unshift({ day: state.day, type: "income", amount: ad.reward, description: ad.title + "（成功）" });
+          if (state.transactions.length > 50) state.transactions = state.transactions.slice(0, 50);
+          addLog(`${ad.title}を引き受け、成功しました！ ${ad.reward.toLocaleString()}円を獲得。評判と信用が上がりました。`);
+          if (state.hasPhone) {
+            state.notifications.unshift({ id: state.nextNotificationId++, title: "仕事成功", body: `${ad.title}が成功しました。報酬 ${ad.reward.toLocaleString()}円を獲得。`, read: false, day: state.day, type: "success" });
+          }
+          statusTextEl.textContent = `成功！ ${ad.reward.toLocaleString()}円を獲得しました。`;
+        } else {
+          const penalty = Math.min(ad.penalty, state.money);
+          state.money = Math.max(0, state.money - ad.penalty);
+          state.reputation = Math.max(0, state.reputation - 10);
+          state.credit = Math.max(0, state.credit - 5);
+          state.completedEvents.push(ad.id);
+          state.transactions.unshift({ day: state.day, type: "expense", amount: ad.penalty, description: ad.title + "（失敗・ペナルティ）" });
+          if (state.transactions.length > 50) state.transactions = state.transactions.slice(0, 50);
+          addLog(`${ad.title}を引き受けましたが、失敗しました。 ${ad.penalty.toLocaleString()}円のペナルティが発生。評判と信用が下がりました。`);
+          if (state.hasPhone) {
+            state.notifications.unshift({ id: state.nextNotificationId++, title: "仕事失敗", body: `${ad.title}が失敗しました。ペナルティ ${ad.penalty.toLocaleString()}円。`, read: false, day: state.day, type: "error" });
+          }
+          statusTextEl.textContent = `失敗... ${ad.penalty.toLocaleString()}円のペナルティが発生しました。`;
+        }
+        updateHUD();
+        saveGame();
+        renderPhone();
+      };
+
+      // ---- ランダムイベントの処理 ----
+      function triggerRandomEvent() {
+        if (!state.hasPhone) return;
+        if (state.day - state.lastEventDay < 2) return; // 最低2日間隔
+        
+        const availableEvents = RANDOM_EVENTS.filter((ev) => {
+          if (state.completedEvents.includes(ev.id) && ev.oneTime) return false;
+          if (state.day < ev.minDay) return false;
+          if (state.eventCooldown[ev.id] && state.day < state.eventCooldown[ev.id]) return false;
+          return true;
+        });
+
+        if (availableEvents.length === 0) return;
+
+        // 日付ベースでイベントを選択
+        const idx = (state.day * 7 + state.reputation) % availableEvents.length;
+        const event = availableEvents[idx];
+
+        // クールダウン設定
+        state.eventCooldown[event.id] = state.day + event.cooldown;
+        state.lastEventDay = state.day;
+
+        // イベントを表示
+        const body = `<p>${escapeHtml(event.body)}</p>`;
+        const choices = event.choices.map((choice) => ({
+          text: choice.text,
+          action: () => {
+            closeModal();
+            applyEventChoice(event, choice);
+          },
+        }));
+
+        showModal(event.title, body, choices);
+      }
+
+      // ---- イベント選択の適用 ----
+      function applyEventChoice(event, choice) {
+        const effect = choice.effect || {};
+        if (effect.money) state.money = Math.max(0, state.money + effect.money);
+        if (effect.reputation) state.reputation = Math.max(0, Math.min(100, state.reputation + effect.reputation));
+        if (effect.credit) state.credit = Math.max(0, Math.min(100, state.credit + effect.credit));
+        if (effect.energy) state.energy = Math.max(0, Math.min(3, state.energy + effect.energy));
+
+        if (choice.result) {
+          addLog(choice.result);
+        }
+
+        if (event.oneTime) {
+          state.completedEvents.push(event.id);
+        }
+
+        // イベント履歴に記録
+        state.eventHistory.unshift({ day: state.day, eventId: event.id, choice: choice.text, result: choice.result });
+        if (state.eventHistory.length > 20) state.eventHistory = state.eventHistory.slice(0, 20);
+
+        // 通知
+        if (state.hasPhone) {
+          state.notifications.unshift({ id: state.nextNotificationId++, title: event.title, body: choice.result || "イベントが完了しました。", read: false, day: state.day, type: "event" });
+        }
+
+        updateHUD();
+        renderJobs();
+        renderShop();
+        renderPhone();
+        saveGame();
+        statusTextEl.textContent = choice.result || "イベントが完了しました。";
+      }
+      // ---- モーダル ----
+      function showModal(title, body, choices) {
+        modalTitle.textContent = title;
+        modalBody.innerHTML = body;
+        modalChoices.innerHTML = "";
+        (choices || []).forEach((choice) => {
+          const btn = document.createElement("button");
+          btn.className = "life-choice-btn";
+          btn.textContent = choice.text;
+          btn.addEventListener("click", () => {
+            if (choice.action) choice.action();
+          });
+          modalChoices.appendChild(btn);
+        });
+        modalOverlay.style.display = "flex";
+      }
+
+      function closeModal() {
+        modalOverlay.style.display = "none";
+      }
+
+      // ---- タブ切り替え ----
+      document.querySelectorAll(".life-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".life-tab").forEach((t) => t.classList.remove("life-tab--active"));
+          tab.classList.add("life-tab--active");
+          const tabName = tab.getAttribute("data-tab");
+          document.querySelectorAll(".life-panel").forEach((p) => p.classList.remove("life-panel--active"));
+          document.getElementById("panel-" + tabName).classList.add("life-panel--active");
+          // パネルに応じてレンダリング
+          if (tabName === "housing") renderHousing();
+          if (tabName === "furniture") renderFurniture();
+          if (tabName === "npc") renderNPC();
+          if (tabName === "records") renderRecords();
+        });
+      });
+
+      // ---- 次の日 ----
+      document.getElementById("life-next-day").addEventListener("click", () => {
+        state.day++;
+        // エネルギー回復
+        state.energy = 3;
+        // 生活費（住居に応じて変動）
+        const housing = HOUSING[state.housing] || HOUSING.apartment_small;
+        const livingCost = housing.dailyCost;
+        const beforeMoney = state.money;
+        state.money = Math.max(0, state.money - livingCost);
+        const actualCost = beforeMoney - state.money;
+        addLog(`${state.day}日目になりました。${housing.name}の生活費 ${livingCost.toLocaleString()}円 を支払いました。`);
+        if (actualCost < livingCost) {
+          addLog("お金が足りず、生活費を全額支払えませんでした。");
+          if (state.hasPhone) {
+            state.notifications.unshift({ id: state.nextNotificationId++, title: "生活費不足", body: "生活費を全額支払えませんでした。所持金を確認してください。", read: false, day: state.day, type: "warning" });
+          }
+        }
+        // 日替わりメッセージ（スマホ購入済みの場合）
+        if (state.hasPhone && state.day % 3 === 0) {
+          state.messages.unshift({ id: state.nextMessageId++, from: "システム", body: `${state.day}日目になりました。今日も頑張りましょう！`, read: false, day: state.day });
+        }
+        updateHUD();
+        renderJobs();
+        renderShop();
+        renderPhone();
+        saveGame();
+        statusTextEl.textContent = `${state.day}日目。生活費 ${livingCost.toLocaleString()}円 を支払いました。`;
+        // 人生の記録を更新
+        updateLifeRecords();
+        // ランダムイベントの発生
+        setTimeout(() => { triggerRandomEvent(); }, 500);
+      });
+
+      // ---- 働くボタン ----
+      document.getElementById("life-work-btn").addEventListener("click", () => {
+        if (state.job) {
+          doWork(state.job);
+        } else {
+          statusTextEl.textContent = "まず仕事タブで職業を選んでください。";
+        }
+      });
+
+      // ---- セーブ・ロード ----
+      function saveGame() {
+        state.lastSaved = Date.now();
+        MottoTools.setStoredItem(STORAGE_KEY, state);
+        saveStatusEl.textContent = "セーブ: " + new Date(state.lastSaved).toLocaleTimeString("ja-JP");
+      }
+
+      function loadGame() {
+        const data = MottoTools.getStoredItem(STORAGE_KEY, null);
+        if (data && typeof data === "object") {
+          Object.assign(state, data);
+          // 検証
+          if (typeof state.money !== "number") state.money = 0;
+          if (typeof state.day !== "number" || state.day < 1) state.day = 1;
+          if (typeof state.reputation !== "number") state.reputation = 50;
+          if (typeof state.credit !== "number") state.credit = 50;
+          if (typeof state.hasPhone !== "boolean") state.hasPhone = false;
+          if (typeof state.energy !== "number" || state.energy < 0 || state.energy > 3) state.energy = 3;
+          if (!Array.isArray(state.inventory)) state.inventory = [];
+          if (!Array.isArray(state.events)) state.events = [];
+          if (!Array.isArray(state.notifications)) state.notifications = [];
+          if (!Array.isArray(state.messages)) state.messages = [];
+          if (!Array.isArray(state.transactions)) state.transactions = [];
+          if (typeof state.nextNotificationId !== "number") state.nextNotificationId = 1;
+          if (typeof state.nextMessageId !== "number") state.nextMessageId = 1;
+          if (!Array.isArray(state.completedEvents)) state.completedEvents = [];
+          if (typeof state.lastEventDay !== "number") state.lastEventDay = 0;
+          if (!state.eventCooldown || typeof state.eventCooldown !== "object") state.eventCooldown = {};
+          if (typeof state.suspiciousJobUnlocked !== "boolean") state.suspiciousJobUnlocked = false;
+          if (!Array.isArray(state.eventHistory)) state.eventHistory = [];
+          if (!Array.isArray(state.furniture)) state.furniture = [];
+          if (!state.npcRelations || typeof state.npcRelations !== "object") state.npcRelations = {};
+          if (!state.lifeRecords || typeof state.lifeRecords !== "object") {
+            state.lifeRecords = { jobs: [], totalIncome: 0, totalExpense: 0, housingHistory: [], furnitureHistory: [], eventsEncountered: [], npcsMet: [], endingsReached: [], daysLived: 0 };
+          }
+          if (typeof state.endingTriggered !== "boolean") state.endingTriggered = false;
+          if (state.endingId !== null && typeof state.endingId !== "string") state.endingId = null;
+          return true;
+        }
+        return false;
+      }
+
+      function resetGame() {
+        state.day = 1;
+        state.money = 0;
+        state.job = null;
+        state.reputation = 50;
+        state.credit = 50;
+        state.hasPhone = false;
+        state.inventory = [];
+        state.housing = "apartment_small";
+        state.events = [];
+        state.notifications = [];
+        state.messages = [];
+        state.transactions = [];
+        state.nextNotificationId = 1;
+        state.nextMessageId = 1;
+        state.completedEvents = [];
+        state.lastEventDay = 0;
+        state.eventCooldown = {};
+        state.suspiciousJobUnlocked = false;
+        state.eventHistory = [];
+        state.furniture = [];
+        state.npcRelations = {};
+        state.lifeRecords = { jobs: [], totalIncome: 0, totalExpense: 0, housingHistory: [], furnitureHistory: [], eventsEncountered: [], npcsMet: [], endingsReached: [], daysLived: 0 };
+        state.endingTriggered = false;
+        state.endingId = null;
+        state.playCount = 0;
+        state.energy = 3;
+        state.lastSaved = null;
+        updateHUD();
+        renderJobs();
+        renderShop();
+        renderPhone();
+        eventLogEl.innerHTML = "";
+        saveStatusEl.textContent = "セーブ: 未保存";
+        statusTextEl.textContent = "新しい人生を始めました。";
+        MottoTools.setStoredItem(STORAGE_KEY, state);
+      }
+
+      // ---- 初期化 ----
+      const loaded = loadGame();
+      if (loaded) {
+        statusTextEl.textContent = "セーブデータを読み込みました。";
+      } else {
+        statusTextEl.textContent = "新しい人生を始めました。";
+      }
+      updateHUD();
+      renderJobs();
+      renderShop();
+      renderPhone();
+      updateLifeRecords();
+      // イベントログ復元
+      state.events.forEach((e) => {
+        const entry = document.createElement("div");
+        entry.className = "life-event-log__entry";
+        entry.innerHTML = `<div class="life-event-log__time">${e.day}日目</div><div>${escapeHtml(e.message)}</div>`;
+        eventLogEl.appendChild(entry);
+      });
+      if (state.lastSaved) {
+        saveStatusEl.textContent = "セーブ: " + new Date(state.lastSaved).toLocaleTimeString("ja-JP");
+      }
+
+      // ゲームプレイ回数を共通システムに記録
+      MottoGame.initialize();
+      MottoGame.incrementGamePlays("life-simulator");
+
+      // モーダル外クリックで閉じる
+      modalOverlay.addEventListener("click", (e) => {
+        if (e.target === modalOverlay) closeModal();
+      });
+
+      MottoToolPage.setup({
+        onReady: () => {},
+        onReset: () => {
+          if (confirm("本当にリセットしますか？すべての進行状況が失われます。")) {
+            resetGame();
+          }
+        },
+      });
+    })();
+  </script>
+</body>
+</html>
