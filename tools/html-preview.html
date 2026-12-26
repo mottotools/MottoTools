@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTMLプレビュー | MottoTools - もっと便利に。もっと手軽に。</title>
+  <meta name="description" content="HTMLコードをプレビュー表示します。iframe sandbox で隔離されます。">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232563eb' rx='8'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='20' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#ffffff">
+</head>
+<body data-tool-id="html-preview">
+
+  <!-- ヘッダー（全ページ共通） -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="../index.html" class="header__brand" aria-label="MottoTools ホーム">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="header__title">MottoTools</div>
+          <div class="header__tagline">もっと便利に。もっと手軽に。</div>
+        </div>
+      </a>
+      <div class="header__actions">
+        <button type="button" class="icon-button" data-action="toggle-theme" aria-label="ダークモードに切り替え" title="テーマ切り替え">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ナビゲーション（全ページ共通） -->
+  <nav class="nav" aria-label="メインナビゲーション">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__link">🏠 ホーム</a>
+      <a href="../tools.html" class="nav__link">📋 ツール一覧</a>
+      <a href="../categories.html" class="nav__link">📂 カテゴリー</a>
+      <a href="../favorites.html" class="nav__link">❤️ お気に入り</a>
+      <a href="../recent.html" class="nav__link">⏱️ 最近使用</a>
+      <a href="../about.html" class="nav__link">ℹ️ サイトについて</a>
+      <a href="../privacy.html" class="nav__link">🛡️ プライバシーポリシー</a>
+    </div>
+  </nav>
+
+  <!-- メインコンテンツ -->
+  <main class="main">
+
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="../index.html">ホーム</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <a href="../tools.html">ツール一覧</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page" data-tool-name>HTMLプレビュー</span>
+    </nav>
+
+    <div class="tool-header">
+      <div class="tool-header__main">
+        <span class="tool-header__icon" aria-hidden="true" data-tool-icon>🖥️</span>
+        <div>
+          <h1 class="tool-header__title" data-tool-title>HTMLプレビュー</h1>
+          <p class="tool-header__description" data-tool-description>HTMLコードをプレビュー表示します。iframe sandbox で隔離されます。</p>
+        </div>
+      </div>
+      <button type="button" class="btn--favorite tool-header__favorite" id="tool-favorite" data-action="toggle-favorite" data-tool-id="html-preview" aria-label="お気に入りに追加" title="お気に入りに追加" aria-pressed="false"></button>
+    </div>
+
+    <div class="tool-layout">
+      <div class="tool-layout__main">
+        <div class="card">
+          <div class="card__body">
+            <div class="form-group">
+              <label for="hp-input" class="form-label">HTMLコード</label>
+              <textarea id="hp-input" class="form-control" rows="10" placeholder="&lt;h1&gt;こんにちは&lt;/h1&gt;&#10;&lt;p&gt;ここにHTMLを入力してください。&lt;/p&gt;" spellcheck="false"></textarea>
+              <p class="form-hint">入力内容は自動では反映されません。「プレビューを更新」を押してください。</p>
+            </div>
+
+            <div id="hp-error" class="mb-2" aria-live="assertive"></div>
+
+            <div class="action-bar">
+              <button type="button" class="btn btn--primary" id="hp-update">🖥️ プレビューを更新</button>
+              <button type="button" class="btn btn--secondary" id="hp-sample">📝 サンプルを入力</button>
+              <button type="button" class="btn btn--secondary" id="hp-copy" data-action="copy-to-clipboard" data-target="hp-input" disabled>📋 HTMLをコピー</button>
+              <button type="button" class="btn btn--secondary" data-action="tool-reset">🔄 リセット</button>
+            </div>
+
+            <div class="output-header">
+              <h2 class="output-header__title">プレビュー</h2>
+              <span id="hp-status" class="form-hint" style="margin: 0;" aria-live="polite"></span>
+            </div>
+            <iframe id="hp-frame" class="preview-frame" title="HTMLプレビュー" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <aside class="tool-sidebar" aria-label="使い方と補足">
+        <div class="card">
+          <div class="card__body">
+            <h2 class="tool-sidebar__title">📖 使い方</h2>
+            <ol class="tool-sidebar__list">
+              <li>HTMLコードを入力します。</li>
+              <li>「プレビューを更新」を押すと、下の領域に結果が表示されます。</li>
+              <li>「サンプル」で動作確認用のHTMLを入力できます。</li>
+              <li>「リセット」で入力とプレビューを初期状態に戻します。</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__body">
+            <h2 class="tool-sidebar__title">💡 補足</h2>
+<p class="tool-sidebar__note">
+              ・プレビューは <code>iframe sandbox="allow-scripts"</code> 内で表示され、このページの操作やデータにはアクセスできません。<br>
+              ・安全のため、プレビュー内から外部の画像・スクリプト・スタイルなどを読み込む通信はブロックされます（<code>data:</code> URL は利用できます）。<br>
+              ・入力したHTML・CSS・JavaScript はブラウザ内だけで実行され、外部に送信されません。<br>
+              ・自動では更新されません。「プレビューを更新」を押したときだけ反映されます。
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- フッター（全ページ共通） -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="footer__title">MottoTools</div>
+          <div class="footer__subtitle">もっと便利に。もっと手軽に。</div>
+        </div>
+      </div>
+      <div class="footer__links">
+        <a href="../index.html" class="footer__link">ホーム</a>
+        <a href="../tools.html" class="footer__link">ツール一覧</a>
+        <a href="../categories.html" class="footer__link">カテゴリー</a>
+        <a href="../favorites.html" class="footer__link">お気に入り</a>
+        <a href="../recent.html" class="footer__link">最近使用</a>
+        <a href="../about.html" class="footer__link">サイトについて</a>
+        <a href="../privacy.html" class="footer__link">プライバシーポリシー</a>
+      </div>
+      <p class="footer__copyright">&copy; 2026 MottoTools. 無料で利用できる便利ツール集。</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/tool-common.js"></script>
+  <script>
+    (() => {
+      const ERROR_ID = "hp-error";
+      const inputEl = document.getElementById("hp-input");
+      const frameEl = document.getElementById("hp-frame");
+      const statusEl = document.getElementById("hp-status");
+      const updateBtn = document.getElementById("hp-update");
+      const sampleBtn = document.getElementById("hp-sample");
+      const copyBtn = document.getElementById("hp-copy");
+
+      const EMPTY_DOC = '<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><style>body{margin:0;padding:24px;font-family:system-ui,sans-serif;color:#64748b;background:#f8fafc;display:flex;align-items:center;justify-content:center;min-height:70vh;box-sizing:border-box;text-align:center;font-size:14px;line-height:1.8}div{border:1px dashed #cbd5e1;border-radius:8px;padding:20px 28px;background:#fff}</style></head><body><div>HTMLコードを入力して「プレビューを更新」を押すと、<br>ここにプレビューが表示されます。</div></body></html>';
+
+      const CSP_META = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: blob:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; font-src data:; media-src data: blob:;">';
+
+      const SAMPLE_HTML = [
+        '<!DOCTYPE html>',
+        '<html lang="ja">',
+        '<head>',
+        '  <meta charset="UTF-8">',
+        '  <title>サンプル</title>',
+        '  <style>',
+        '    body { font-family: sans-serif; padding: 20px; color: #1e293b; background: #f8fafc; }',
+        '    h1 { color: #2563eb; font-size: 24px; }',
+        '    .card { padding: 16px; border-radius: 10px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.08); }',
+        '    button { padding: 8px 16px; border: none; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }',
+        '  </style>',
+        '</head>',
+        '<body>',
+        '  <div class="card">',
+        '    <h1>こんにちは、MottoTools！</h1>',
+        '    <p>このプレビューは sandbox 付き iframe の中で動作しています。</p>',
+        '    <button onclick="this.textContent=\'クリックしました！\'">クリックしてみてください</button>',
+        '  </div>',
+        '</body>',
+        '</html>',
+      ].join("\n");
+
+      // 外部リソースの読み込みを防ぐ CSP を <head> の先頭に挿入する
+      const buildSrcDoc = (html) => {
+        if (/<head(\s[^>]*)?>/i.test(html)) {
+          return html.replace(/<head(\s[^>]*)?>/i, (m) => m + CSP_META);
+        }
+        if (/<html(\s[^>]*)?>/i.test(html)) {
+          return html.replace(/<html(\s[^>]*)?>/i, (m) => m + "<head>" + CSP_META + "</head>");
+        }
+        return '<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">' + CSP_META + '</head><body>' + html + "</body></html>";
+      };
+
+      const showError = (message) => {
+        MottoTools.hideError(ERROR_ID);
+        MottoTools.showError(ERROR_ID, message);
+      };
+
+      const update = () => {
+        MottoTools.hideError(ERROR_ID);
+        const html = inputEl.value;
+        if (html.trim() === "") {
+          frameEl.srcdoc = EMPTY_DOC;
+          statusEl.textContent = "HTMLが入力されていません";
+          return;
+        }
+        frameEl.srcdoc = buildSrcDoc(html);
+        statusEl.textContent = "プレビューを更新しました（" + html.length.toLocaleString("ja-JP") + " 文字）";
+      };
+
+      frameEl.srcdoc = EMPTY_DOC;
+
+      updateBtn.addEventListener("click", () => {
+        if (inputEl.value.trim() === "") {
+          frameEl.srcdoc = EMPTY_DOC;
+          statusEl.textContent = "";
+          showError("プレビューするHTMLを入力してください。");
+          return;
+        }
+        update();
+      });
+
+      sampleBtn.addEventListener("click", () => {
+        inputEl.value = SAMPLE_HTML;
+        update();
+        inputEl.focus();
+      });
+
+      copyBtn.disabled = true;
+
+      inputEl.addEventListener("input", () => {
+        copyBtn.disabled = inputEl.value === "";
+        statusEl.textContent = "内容が変更されました。「プレビューを更新」を押すと反映されます。";
+      });
+
+      sampleBtn.addEventListener("click", () => {
+        copyBtn.disabled = false;
+      });
+
+      MottoToolPage.setup({
+        onReset: () => {
+          inputEl.value = "";
+          copyBtn.disabled = true;
+          frameEl.srcdoc = EMPTY_DOC;
+          statusEl.textContent = "";
+          MottoTools.hideError(ERROR_ID);
+          inputEl.focus();
+        },
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>割合計算 | MottoTools - もっと便利に。もっと手軽に。</title>
+  <meta name="description" content="割合・パーセント計算を行います。">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232563eb' rx='8'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='20' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#ffffff">
+</head>
+<body data-tool-id="percentage-calculator">
+
+  <!-- ヘッダー（全ページ共通） -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="../index.html" class="header__brand" aria-label="MottoTools ホーム">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="header__title">MottoTools</div>
+          <div class="header__tagline">もっと便利に。もっと手軽に。</div>
+        </div>
+      </a>
+      <div class="header__actions">
+        <button type="button" class="icon-button" data-action="toggle-theme" aria-label="ダークモードに切り替え" title="テーマ切り替え">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ナビゲーション（全ページ共通） -->
+  <nav class="nav" aria-label="メインナビゲーション">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__link">🏠 ホーム</a>
+      <a href="../tools.html" class="nav__link">📋 ツール一覧</a>
+      <a href="../categories.html" class="nav__link">📂 カテゴリー</a>
+      <a href="../favorites.html" class="nav__link">❤️ お気に入り</a>
+      <a href="../recent.html" class="nav__link">⏱️ 最近使用</a>
+      <a href="../about.html" class="nav__link">ℹ️ サイトについて</a>
+      <a href="../privacy.html" class="nav__link">🛡️ プライバシーポリシー</a>
+    </div>
+  </nav>
+
+  <!-- メインコンテンツ -->
+  <main class="main">
+
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="../index.html">ホーム</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <a href="../tools.html">ツール一覧</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page" data-tool-name>割合計算</span>
+    </nav>
+
+    <div class="tool-header">
+      <div class="tool-header__main">
+        <span class="tool-header__icon" aria-hidden="true" data-tool-icon>📊</span>
+        <div>
+          <h1 class="tool-header__title" data-tool-title>割合計算</h1>
+          <p class="tool-header__description" data-tool-description>割合・パーセント計算を行います。</p>
+        </div>
+      </div>
+      <button type="button" class="btn--favorite tool-header__favorite" id="tool-favorite" data-action="toggle-favorite" data-tool-id="percentage-calculator" aria-label="お気に入りに追加" title="お気に入りに追加" aria-pressed="false"></button>
+    </div>
+
+    <div class="tool-layout">
+      <div class="tool-layout__main">
+        <div class="card">
+          <div class="card__body">
+            <div class="field-row" style="max-width: 420px;">
+              <div class="form-group">
+                <label for="pc-mode" class="form-label">計算の種類</label>
+                <select id="pc-mode" class="form-control">
+                  <option value="ratio" selected>AはBの何%？</option>
+                  <option value="value">BのA%はいくつ？</option>
+                  <option value="increase">AをB%増やすと？</option>
+                  <option value="decrease">AをB%減らすと？</option>
+                  <option value="change">AからBへの増減率は？</option>
+                  <option value="discount">AからB%割引すると？</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="form-group">
+                <label for="pc-a" id="pc-label-a" class="form-label">A: 比較する値</label>
+                <input type="number" id="pc-a" class="form-control" inputmode="decimal" step="any" placeholder="例: 50">
+              </div>
+              <div class="form-group">
+                <label for="pc-b" id="pc-label-b" class="form-label">B: 基準となる値</label>
+                <input type="number" id="pc-b" class="form-control" inputmode="decimal" step="any" placeholder="例: 200">
+              </div>
+            </div>
+
+            <div id="pc-error" class="mb-2" aria-live="assertive"></div>
+
+            <div class="output-header">
+              <h2 class="output-header__title">計算結果</h2>
+            </div>
+            <p id="pc-placeholder" class="tool-placeholder">AとBに数値を入力すると、リアルタイムで結果が表示されます。</p>
+
+            <div id="pc-result-box" hidden>
+              <p class="result-label">結果</p>
+              <div class="result-value"><span id="pc-result-value"></span><span class="result-unit" id="pc-unit"></span></div>
+              <p class="result-sub" id="pc-detail"></p>
+            </div>
+
+            <textarea id="pc-copy-text" class="visually-hidden" readonly tabindex="-1" aria-hidden="true"></textarea>
+
+            <div class="action-bar" style="margin: 1rem 0 0;">
+              <button type="button" class="btn btn--secondary" id="pc-copy" data-action="copy-to-clipboard" data-target="pc-copy-text" disabled>📋 結果をコピー</button>
+              <button type="button" class="btn btn--secondary" data-action="tool-reset">🔄 リセット</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="tool-sidebar" aria-label="使い方と補足">
+        <div class="card">
+          <div class="card__body">
+            <h2 class="tool-sidebar__title">📖 使い方</h2>
+            <ol class="tool-sidebar__list">
+              <li>計算の種類を選択します。</li>
+              <li>AとBに数値を入力すると、リアルタイムで結果が表示されます。</li>
+              <li>「結果をコピー」で結果と計算式をコピーできます。</li>
+              <li>「リセット」で入力と結果を初期状態に戻します。</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__body">
+            <h2 class="tool-sidebar__title">💡 補足</h2>
+<p class="tool-sidebar__note">
+              ・「AはBの何%？」は <code>A ÷ B × 100</code> で計算します。<br>
+              ・「BのA%は？」は <code>B × A ÷ 100</code> で計算します。<br>
+              ・増減・割引は <code>A × (1 ± B ÷ 100)</code> で計算します。<br>
+              ・増減率は <code>(B − A) ÷ A × 100</code> で計算します。<br>
+              ・割合の基準になる値が0の場合は、0で割れないためエラーになります。<br>
+              ・計算結果は小数第6位までに丸めて表示します。
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- フッター（全ページ共通） -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="footer__title">MottoTools</div>
+          <div class="footer__subtitle">もっと便利に。もっと手軽に。</div>
+        </div>
+      </div>
+      <div class="footer__links">
+        <a href="../index.html" class="footer__link">ホーム</a>
+        <a href="../tools.html" class="footer__link">ツール一覧</a>
+        <a href="../categories.html" class="footer__link">カテゴリー</a>
+        <a href="../favorites.html" class="footer__link">お気に入り</a>
+        <a href="../recent.html" class="footer__link">最近使用</a>
+        <a href="../about.html" class="footer__link">サイトについて</a>
+        <a href="../privacy.html" class="footer__link">プライバシーポリシー</a>
+      </div>
+      <p class="footer__copyright">&copy; 2026 MottoTools. 無料で利用できる便利ツール集。</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/tool-common.js"></script>
+  <script>
+    (() => {
+      const ERROR_ID = "pc-error";
+      const modeEl = document.getElementById("pc-mode");
+      const aEl = document.getElementById("pc-a");
+      const bEl = document.getElementById("pc-b");
+      const labelA = document.getElementById("pc-label-a");
+      const labelB = document.getElementById("pc-label-b");
+      const placeholderEl = document.getElementById("pc-placeholder");
+      const resultBox = document.getElementById("pc-result-box");
+      const resultValueEl = document.getElementById("pc-result-value");
+      const unitEl = document.getElementById("pc-unit");
+      const detailEl = document.getElementById("pc-detail");
+      const copyBtn = document.getElementById("pc-copy");
+      const copyText = document.getElementById("pc-copy-text");
+
+      const MODES = {
+        ratio: { labelA: "A: 比較する値", labelB: "B: 基準となる値", placeholderA: "例: 50", placeholderB: "例: 200" },
+        value: { labelA: "A: 割合（%）", labelB: "B: 元になる値", placeholderA: "例: 25", placeholderB: "例: 200" },
+        increase: { labelA: "A: 元の値", labelB: "B: 増加率（%）", placeholderA: "例: 100", placeholderB: "例: 20" },
+        decrease: { labelA: "A: 元の値", labelB: "B: 減少率（%）", placeholderA: "例: 100", placeholderB: "例: 20" },
+        change: { labelA: "A: 変更前の値", labelB: "B: 変更後の値", placeholderA: "例: 100", placeholderB: "例: 120" },
+        discount: { labelA: "A: 元の価格", labelB: "B: 割引率（%）", placeholderA: "例: 1000", placeholderB: "例: 20" },
+      };
+
+      const applyModeLabels = () => {
+        const conf = MODES[modeEl.value] || MODES.ratio;
+        labelA.textContent = conf.labelA;
+        labelB.textContent = conf.labelB;
+        aEl.placeholder = conf.placeholderA;
+        bEl.placeholder = conf.placeholderB;
+      };
+
+      const formatNumber = (n) => {
+        const rounded = Number(n.toFixed(6));
+        const normalized = Object.is(rounded, -0) ? 0 : rounded;
+        return normalized.toLocaleString("ja-JP", { maximumFractionDigits: 6 });
+      };
+
+      const clearResult = () => {
+        resultBox.hidden = true;
+        placeholderEl.hidden = false;
+        resultValueEl.textContent = "";
+        unitEl.textContent = "";
+        detailEl.textContent = "";
+        copyText.value = "";
+        copyBtn.disabled = true;
+      };
+
+      const fail = (message) => {
+        clearResult();
+        MottoTools.hideError(ERROR_ID);
+        MottoTools.showError(ERROR_ID, message);
+      };
+
+      const update = () => {
+        MottoTools.hideError(ERROR_ID);
+        applyModeLabels();
+
+        const aRaw = aEl.value.trim();
+        const bRaw = bEl.value.trim();
+        if (aRaw === "" || bRaw === "") {
+          clearResult();
+          return;
+        }
+        const a = Number(aRaw);
+        const b = Number(bRaw);
+        if (!Number.isFinite(a) || !Number.isFinite(b)) {
+          fail("数値を入力してください。");
+          return;
+        }
+        if (aRaw.length > 40 || bRaw.length > 40) {
+          fail("入力できる数値の桁数が多すぎます。");
+          return;
+        }
+
+        const mode = modeEl.value;
+        let value;
+        let unit = "";
+        let display;
+        let summary;
+        let formula;
+
+        if (mode === "ratio") {
+          if (b === 0) { fail("基準となる値（B）が0のため計算できません。"); return; }
+          value = (a / b) * 100;
+          unit = "%";
+          display = formatNumber(value);
+          formula = formatNumber(a) + " ÷ " + formatNumber(b) + " × 100 = " + display + "%";
+          summary = formatNumber(a) + "は" + formatNumber(b) + "の" + display + "%です。";
+        } else if (mode === "value") {
+          value = b * (a / 100);
+          display = formatNumber(value);
+          formula = formatNumber(b) + " × " + formatNumber(a) + "% = " + display;
+          summary = formatNumber(b) + "の" + formatNumber(a) + "%は" + display + "です。";
+        } else if (mode === "increase") {
+          value = a * (1 + b / 100);
+          display = formatNumber(value);
+          formula = formatNumber(a) + " × (1 + " + formatNumber(b) + " ÷ 100) = " + display;
+          summary = formatNumber(a) + "を" + formatNumber(b) + "%増やすと" + display + "です。";
+        } else if (mode === "decrease") {
+          value = a * (1 - b / 100);
+          display = formatNumber(value);
+          formula = formatNumber(a) + " × (1 − " + formatNumber(b) + " ÷ 100) = " + display;
+          summary = formatNumber(a) + "を" + formatNumber(b) + "%減らすと" + display + "です。";
+        } else if (mode === "change") {
+          if (a === 0) { fail("変更前の値（A）が0のため増減率を計算できません。"); return; }
+          value = ((b - a) / a) * 100;
+          unit = "%";
+          const rounded = Number(value.toFixed(6));
+          const normalized = Object.is(rounded, -0) ? 0 : rounded;
+          display = (normalized > 0 ? "+" : "") + formatNumber(normalized);
+          formula = "(" + formatNumber(b) + " − " + formatNumber(a) + ") ÷ " + formatNumber(a) + " × 100 = " + display + "%";
+          summary = formatNumber(a) + "から" + formatNumber(b) + "への増減率は" + display + "%です。";
+        } else {
+          value = a * (1 - b / 100);
+          display = formatNumber(value);
+          formula = formatNumber(a) + " × (1 − " + formatNumber(b) + " ÷ 100) = " + display;
+          summary = formatNumber(a) + "の" + formatNumber(b) + "%割引後の価格は" + display + "です。";
+        }
+
+        if (!Number.isFinite(value)) {
+          fail("計算結果が大きすぎるか、無限大になりました。");
+          return;
+        }
+
+        resultValueEl.textContent = display;
+        unitEl.textContent = unit;
+        detailEl.textContent = "計算式: " + formula;
+        placeholderEl.hidden = true;
+        resultBox.hidden = false;
+        copyText.value = summary;
+        copyBtn.disabled = false;
+      };
+
+      [aEl, bEl].forEach((el) => el.addEventListener("input", update));
+      modeEl.addEventListener("change", () => {
+        MottoTools.hideError(ERROR_ID);
+        applyModeLabels();
+        update();
+      });
+
+      MottoToolPage.setup({
+        onReady: () => {
+          applyModeLabels();
+          update();
+        },
+        onReset: () => {
+          modeEl.value = "ratio";
+          aEl.value = "";
+          bEl.value = "";
+          applyModeLabels();
+          clearResult();
+          MottoTools.hideError(ERROR_ID);
+          aEl.focus();
+        },
+      });
+    })();
+  </script>
+</body>
+</html>
