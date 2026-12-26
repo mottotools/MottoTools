@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文章比較 | MottoTools - もっと便利に。もっと手軽に。</title>
+  <meta name="description" content="2つの文章の違いを比較し、共通部分や相違点を表示します。">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232563eb' rx='8'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='20' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#ffffff">
+</head>
+<body data-tool-id="text-comparison">
+
+  <!-- ヘッダー（全ページ共通） -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="../index.html" class="header__brand" aria-label="MottoTools ホーム">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="header__title">MottoTools</div>
+          <div class="header__tagline">もっと便利に。もっと手軽に。</div>
+        </div>
+      </a>
+      <div class="header__actions">
+        <button type="button" class="icon-button" data-action="toggle-theme" aria-label="ダークモードに切り替え" title="テーマ切り替え">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ナビゲーション（全ページ共通） -->
+  <nav class="nav" aria-label="メインナビゲーション">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__link">🏠 ホーム</a>
+      <a href="../tools.html" class="nav__link">📋 ツール一覧</a>
+      <a href="../categories.html" class="nav__link">📂 カテゴリー</a>
+      <a href="../favorites.html" class="nav__link">❤️ お気に入り</a>
+      <a href="../recent.html" class="nav__link">⏱️ 最近使用</a>
+      <a href="../about.html" class="nav__link">ℹ️ サイトについて</a>
+      <a href="../privacy.html" class="nav__link">🛡️ プライバシーポリシー</a>
+    </div>
+  </nav>
+
+  <!-- メインコンテンツ -->
+  <main class="main">
+
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="../index.html">ホーム</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <a href="../tools.html">ツール一覧</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page" data-tool-name>文章比較</span>
+    </nav>
+
+    <div class="tool-header">
+      <div class="tool-header__main">
+        <span class="tool-header__icon" aria-hidden="true" data-tool-icon>🔍</span>
+        <div>
+          <h1 class="tool-header__title" data-tool-title>文章比較</h1>
+          <p class="tool-header__description" data-tool-description>2つの文章の違いを比較し、共通部分や相違点を表示します。</p>
+        </div>
+      </div>
+      <button type="button" class="btn--favorite tool-header__favorite" id="tool-favorite" data-action="toggle-favorite" data-tool-id="text-comparison" aria-label="お気に入りに追加" title="お気に入りに追加" aria-pressed="false"></button>
+    </div>
+
+    <div class="tool-layout">
+      <div class="tool-layout__main">
+        <div class="card">
+          <div class="card__body">
+            <div class="field-row">
+              <div class="form-group">
+                <label for="diff-a" class="form-label">比較元（A）</label>
+                <textarea id="diff-a" class="form-control" rows="7" placeholder="比較元の文章を入力" spellcheck="false"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="diff-b" class="form-label">比較先（B）</label>
+                <textarea id="diff-b" class="form-control" rows="7" placeholder="比較先の文章を入力" spellcheck="false"></textarea>
+              </div>
+            </div>
+
+            <div class="field-row" style="max-width: 420px;">
+              <div class="form-group">
+                <label for="diff-mode" class="form-label">比較方法</label>
+                <select id="diff-mode" class="form-control">
+                  <option value="line" selected>行単位で比較</option>
+                  <option value="char">文字単位で比較</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="diff-error" class="mb-2" aria-live="assertive"></div>
+
+            <div class="action-bar">
+              <button type="button" class="btn btn--primary" id="diff-run">🔍 比較する</button>
+              <button type="button" class="btn btn--secondary" id="diff-swap">⇄ 左右を入れ替え</button>
+              <button type="button" class="btn btn--secondary" id="diff-copy" disabled>📋 結果をコピー</button>
+              <button type="button" class="btn btn--secondary" data-action="tool-reset">🔄 リセット</button>
+            </div>
+
+            <p id="diff-placeholder" class="tool-placeholder">2つの文章を入力して「比較する」を押すと、差分がここに表示されます。</p>
+
+            <div id="diff-result" hidden>
+              <div class="diff-stats" aria-live="polite">
+                <span class="diff-stat diff-stat--added">追加 <span id="diff-added">0</span></span>
+                <span class="diff-stat diff-stat--removed">削除 <span id="diff-removed">0</span></span>
+                <span class="diff-stat">共通 <span id="diff-equal">0</span></span>
+                <span class="diff-stat" id="diff-mode-label">行単位</span>
+              </div>
+              <div id="diff-view" class="diff-view"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="tool-sidebar" aria-label="使い方と補足">
+        <div class="card">
+          <div class="card__body">
+            <h2 class="tool-sidebar__title">📖 使い方</h2>
+            <ol class="tool-sidebar__list">
+              <li>比較元（A）と比較先（B）に文章を入力します。</li>
+              <li>「行単位」または「文字単位」を選びます。</li>
+              <li>「比較する」を押すと、追加・削除された部分が色付きで表示されます。</li>
+              <li>「結果をコピー」で比較結果の要約をコピーできます。</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__body">
+            <h2 class="tool-sidebar__title">💡 補足</h2>
+<p class="tool-sidebar__note">
+              ・行単位では行ごとの追加・削除、文字単位では1文字ごとの違いを表示します。<br>
+              ・追加された部分は緑、削除された部分は赤で表示されます。<br>
+              ・長すぎる文章は処理負荷を抑えるため制限しています（行単位: 各3,000行まで、文字単位: 各2,000文字まで）。<br>
+              ・入力内容はブラウザ内だけで処理され、外部に送信されません。
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- フッター（全ページ共通） -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="header__logo" aria-hidden="true">M</span>
+        <div>
+          <div class="footer__title">MottoTools</div>
+          <div class="footer__subtitle">もっと便利に。もっと手軽に。</div>
+        </div>
+      </div>
+      <div class="footer__links">
+        <a href="../index.html" class="footer__link">ホーム</a>
+        <a href="../tools.html" class="footer__link">ツール一覧</a>
+        <a href="../categories.html" class="footer__link">カテゴリー</a>
+        <a href="../favorites.html" class="footer__link">お気に入り</a>
+        <a href="../recent.html" class="footer__link">最近使用</a>
+        <a href="../about.html" class="footer__link">サイトについて</a>
+        <a href="../privacy.html" class="footer__link">プライバシーポリシー</a>
+      </div>
+      <p class="footer__copyright">&copy; 2026 MottoTools. 無料で利用できる便利ツール集。</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/tool-common.js"></script>
+  <script>
+    (() => {
+      const ERROR_ID = "diff-error";
+      const inputA = document.getElementById("diff-a");
+      const inputB = document.getElementById("diff-b");
+      const modeEl = document.getElementById("diff-mode");
+      const runBtn = document.getElementById("diff-run");
+      const swapBtn = document.getElementById("diff-swap");
+      const copyBtn = document.getElementById("diff-copy");
+      const placeholderEl = document.getElementById("diff-placeholder");
+      const resultEl = document.getElementById("diff-result");
+      const viewEl = document.getElementById("diff-view");
+      const addedEl = document.getElementById("diff-added");
+      const removedEl = document.getElementById("diff-removed");
+      const equalEl = document.getElementById("diff-equal");
+      const modeLabelEl = document.getElementById("diff-mode-label");
+
+      let summaryText = "";
+      let hasResult = false;
+
+      const clearResult = () => {
+        hasResult = false;
+        summaryText = "";
+        resultEl.hidden = true;
+        placeholderEl.hidden = false;
+        copyBtn.disabled = true;
+        viewEl.className = "diff-view";
+        viewEl.textContent = "";
+      };
+
+      const fail = (message) => {
+        clearResult();
+        MottoTools.hideError(ERROR_ID);
+        MottoTools.showError(ERROR_ID, message);
+      };
+
+      // LCS（最長共通部分列）による差分
+      const lcsDiff = (a, b) => {
+        const n = a.length;
+        const m = b.length;
+        const width = m + 1;
+        const dp = new Uint16Array((n + 1) * width);
+        for (let i = n - 1; i >= 0; i--) {
+          for (let j = m - 1; j >= 0; j--) {
+            if (a[i] === b[j]) {
+              dp[i * width + j] = dp[(i + 1) * width + j + 1] + 1;
+            } else {
+              const x = dp[(i + 1) * width + j];
+              const y = dp[i * width + j + 1];
+              dp[i * width + j] = x >= y ? x : y;
+            }
+          }
+        }
+        const ops = [];
+        let i = 0;
+        let j = 0;
+        while (i < n && j < m) {
+          if (a[i] === b[j]) {
+            ops.push({ type: "equal", value: a[i] });
+            i++;
+            j++;
+          } else if (dp[(i + 1) * width + j] >= dp[i * width + j + 1]) {
+            ops.push({ type: "removed", value: a[i] });
+            i++;
+          } else {
+            ops.push({ type: "added", value: b[j] });
+            j++;
+          }
+        }
+        while (i < n) {
+          ops.push({ type: "removed", value: a[i] });
+          i++;
+        }
+        while (j < m) {
+          ops.push({ type: "added", value: b[j] });
+          j++;
+        }
+        return ops;
+      };
+
+      const splitLines = (text) => {
+        if (text === "") return [];
+        return text.replace(/\r\n?/g, "\n").split("\n");
+      };
+
+      const countOps = (ops) => {
+        const counts = { added: 0, removed: 0, equal: 0 };
+        for (const op of ops) counts[op.type]++;
+        return counts;
+      };
+
+      const renderLineDiff = (ops) => {
+        viewEl.className = "diff-view";
+        viewEl.textContent = "";
+        const fragment = document.createDocumentFragment();
+        for (const op of ops) {
+          const row = document.createElement("div");
+          row.className = "diff-line diff-line--" + op.type;
+          const marker = document.createElement("span");
+          marker.className = "diff-line__marker";
+          marker.textContent = op.type === "added" ? "+" : op.type === "removed" ? "-" : " ";
+          const text = document.createElement("span");
+          text.textContent = op.value === "" ? " " : op.value;
+          row.appendChild(marker);
+          row.appendChild(text);
+          fragment.appendChild(row);
+        }
+        viewEl.appendChild(fragment);
+      };
+
+      const renderCharDiff = (ops) => {
+        viewEl.className = "diff-inline";
+        viewEl.textContent = "";
+        // 同じ種類の操作が続く場合はまとめて表示する
+        const groups = [];
+        for (const op of ops) {
+          const last = groups[groups.length - 1];
+          if (last && last.type === op.type) {
+            last.value += op.value;
+          } else {
+            groups.push({ type: op.type, value: op.value });
+          }
+        }
+        const fragment = document.createDocumentFragment();
+        for (const group of groups) {
+          if (group.type === "equal") {
+            fragment.appendChild(document.createTextNode(group.value));
+          } else {
+            const el = document.createElement(group.type === "added" ? "ins" : "del");
+            el.textContent = group.value;
+            fragment.appendChild(el);
+          }
+        }
+        viewEl.appendChild(fragment);
+      };
+
+      const compare = () => {
+        MottoTools.hideError(ERROR_ID);
+        const a = inputA.value;
+        const b = inputB.value;
+        if (a === "" && b === "") {
+          fail("比較する文章を入力してください。");
+          return;
+        }
+
+        const mode = modeEl.value;
+        let ops;
+        if (mode === "line") {
+          const linesA = splitLines(a);
+          const linesB = splitLines(b);
+          if (linesA.length > 3000 || linesB.length > 3000) {
+            fail("行数が多すぎます。行単位の比較は各3,000行までです。");
+            return;
+          }
+          ops = lcsDiff(linesA, linesB);
+          renderLineDiff(ops);
+          modeLabelEl.textContent = "行単位";
+        } else {
+          const charsA = Array.from(a);
+          const charsB = Array.from(b);
+          if (charsA.length > 2000 || charsB.length > 2000) {
+            fail("文字数が多すぎます。文字単位の比較は各2,000文字までです。");
+            return;
+          }
+          ops = lcsDiff(charsA, charsB);
+          renderCharDiff(ops);
+          modeLabelEl.textContent = "文字単位";
+        }
+
+        const counts = countOps(ops);
+        addedEl.textContent = counts.added.toLocaleString("ja-JP");
+        removedEl.textContent = counts.removed.toLocaleString("ja-JP");
+        equalEl.textContent = counts.equal.toLocaleString("ja-JP");
+        summaryText = [
+          "文章比較の結果（" + (mode === "line" ? "行単位" : "文字単位") + "）",
+          "追加: " + counts.added,
+          "削除: " + counts.removed,
+          "共通: " + counts.equal,
+        ].join("\n");
+
+        placeholderEl.hidden = true;
+        resultEl.hidden = false;
+        copyBtn.disabled = false;
+        hasResult = true;
+      };
+
+      runBtn.addEventListener("click", compare);
+
+      swapBtn.addEventListener("click", () => {
+        const a = inputA.value;
+        inputA.value = inputB.value;
+        inputB.value = a;
+        clearResult();
+        MottoTools.hideError(ERROR_ID);
+        if (inputA.value !== "" || inputB.value !== "") {
+          compare();
+        }
+      });
+
+      copyBtn.addEventListener("click", () => {
+        if (!hasResult) return;
+        MottoTools.copyToClipboard(summaryText);
+      });
+
+      [inputA, inputB, modeEl].forEach((el) => {
+        el.addEventListener("input", () => {
+          clearResult();
+          MottoTools.hideError(ERROR_ID);
+        });
+        el.addEventListener("change", () => {
+          clearResult();
+          MottoTools.hideError(ERROR_ID);
+        });
+      });
+
+      MottoToolPage.setup({
+        onReset: () => {
+          inputA.value = "";
+          inputB.value = "";
+          modeEl.value = "line";
+          clearResult();
+          MottoTools.hideError(ERROR_ID);
+          inputA.focus();
+        },
+      });
+    })();
+  </script>
+</body>
+</html>
